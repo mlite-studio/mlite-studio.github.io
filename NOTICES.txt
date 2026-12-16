@@ -1,6 +1,6 @@
 Third-party software in mlite studio (preview)
 
-The page's WebAssembly contains the following 13 crates, under their own licences.
+The app's WebAssembly contains the following 13 crates, under their own licences.
 mlite's own code is under the terms in LICENSE.txt.
 
 - adler2 2.0.1: 0BSD OR MIT OR Apache-2.0
