@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-cli" content="0.1.0">
+<title>mlite command line · preview</title>
+<style>
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; background: #fff;
+         max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #d0d7de; padding-bottom: .2rem; }
+  code, pre { font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  pre { background: #f6f8fa; padding: .7rem 1rem; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #d0d7de; vertical-align: top; }
+  td.sum { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; word-break: break-all; color: #57606a; }
+  a { color: #0969da; }
+  .note { color: #57606a; }
+</style>
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · command line</p>
+<h1>mlite command line 0.1.0 · preview</h1>
+
+<p>mlite reads, checks and draws Modelio Open Source 6.2 projects without Modelio running. Point it at a Modelio
+project folder (a Git clone of one fragment or several) or at an mlite exchange file: it lists and finds elements,
+follows links, runs Modelio's rules, draws twelve kinds of diagram as SVG (class, component, deployment, BPMN,
+ArchiMate, use case, state machine, sequence, activity, SysML), edits class diagrams and ArchiMate views and saves the
+edits into the project's own files, and starts a new, empty project. It runs on your machine and sends nothing
+anywhere. It is a preview: an independent experiment, not a Modelio product.</p>
+
+<h2>Download</h2>
+<p>One program, three builds. Check the one you take against
+<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/SHA256SUMS">SHA256SUMS</a>.</p>
+<table>
+<tr><th>System</th><th>Download</th><th>SHA-256</th></tr>
+<tr><td>macOS on Apple silicon</td>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/mlite-0.1.0-macos-arm64.tar.gz">mlite-0.1.0-macos-arm64.tar.gz</a><br>2.0 MB</td>
+<td class="sum">f8ad34cc9045ec673bacf19b13969ac109496a20b568d7528c4ecb2323f9a4e9</td></tr>
+<tr><td>Windows x86-64<br><span class="note">preview, untested on Windows</span></td>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/mlite-0.1.0-windows-x86_64.zip">mlite-0.1.0-windows-x86_64.zip</a><br>2.4 MB</td>
+<td class="sum">df88f0311db53f410123ff2cb8f4bb05095c7c2ef5e4ca018582f39032cb3173</td></tr>
+<tr><td>Linux, and anything else that runs Node 22 or later</td>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/mlite-0.1.0-wasm.zip">mlite-0.1.0-wasm.zip</a><br>1.3 MB</td>
+<td class="sum">dc4b014d73598ded288e18b40ceb5ca8bc9a0375adad3c3c1b7dba5d7768a650</td></tr>
+</table>
+<p class="note">Each archive holds the program, its terms (LICENSE.txt) and the third-party notices (NOTICES.txt).
+The same install steps as text: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/INSTALL.md">INSTALL.md</a>.</p>
+
+<h2>Install and run</h2>
+<p><b>Check the download</b> (in the folder that holds it and SHA256SUMS):</p>
+<pre><code>shasum -a 256 -c SHA256SUMS --ignore-missing      # macOS and Linux (sha256sum -c works too)
+Get-FileHash mlite-0.1.0-windows-x86_64.zip   # Windows PowerShell: compare with SHA256SUMS</code></pre>
+
+<p><b>macOS</b> (Apple silicon). The program is not signed, so remove the download mark before the first run:</p>
+<pre><code>tar xzf mlite-0.1.0-macos-arm64.tar.gz
+xattr -d com.apple.quarantine mlite-0.1.0-macos-arm64/mlite 2&gt;/dev/null
+mkdir -p ~/.local/bin &amp;&amp; cp mlite-0.1.0-macos-arm64/mlite ~/.local/bin/   # any folder on your PATH
+mlite --version</code></pre>
+
+<p><b>Windows</b> (preview). Unzip <code>mlite-0.1.0-windows-x86_64.zip</code>, put <code>mlite.exe</code> in a
+folder on your <code>PATH</code>, and run <code>mlite --version</code> in PowerShell or the Command Prompt.
+SmartScreen may warn about an unknown publisher: the program is not signed. It was built on a Mac and has not been
+run on Windows by us yet; please tell us what works and what does not (below).</p>
+
+<p><b>Linux and other systems</b> (WebAssembly, needs Node 22 or later). Keep <code>mlite.wasm</code> beside
+<code>mlite.mjs</code>:</p>
+<pre><code>unzip mlite-0.1.0-wasm.zip &amp;&amp; cd mlite-0.1.0-wasm
+node mlite.mjs --version
+printf '#!/bin/sh\nexec node "%s/mlite.mjs" "$@"\n' "$PWD" &gt; ~/.local/bin/mlite &amp;&amp; chmod +x ~/.local/bin/mlite</code></pre>
+<p>It is the same program as the native ones and gives the same output, a little slower.</p>
+
+<p><b>First steps.</b> <code>mlite --version</code> prints <code>mlite 0.1.0 (&lt;commit&gt;)</code>;
+<code>mlite --help</code> lists every verb and option.</p>
+<pre><code>mlite open   "path/to/project"                 # what is in it
+mlite check  "path/to/project"                 # Modelio's rules; exit 1 on an error
+mlite find   "path/to/project" --kind Class
+mlite render "path/to/project" "Root/pkg/My diagram" -o diagram.svg</code></pre>
+<p>The project folder is the one that holds <code>data/fragments/</code>. mlite never changes a project unless you
+run <code>mlite save</code>; keep a copy or a Git commit before you do.</p>
+
+<h2>With an AI agent: the mlite skill</h2>
+<p>The mlite skill teaches an agent (Claude Code, and other agents that read skills) to use this command line: how
+to explore a model, draw a diagram, edit in small checked steps and save. With <code>mlite</code> on the
+<code>PATH</code>, install the skill and ask the agent to look at, check or draw a Modelio diagram.</p>
+<p><b>The skill is not published yet.</b> It is part of mlite's source, which is private, and it is not among these
+downloads. Until it is offered here, an agent can still use mlite on its own: tell it to run
+<code>mlite --help</code> first.</p>
+
+<h2>Terms</h2>
+<p>Free to use for evaluation, including through an AI agent; no redistribution, no modification:
+<a href="LICENSE.txt">the command line's preview terms</a>. Third-party software in it and its licences:
+<a href="NOTICES.txt">NOTICES.txt</a>. Modelio is a trademark of its owner; mlite is not affiliated with or endorsed
+by it.</p>
+
+<h2>Report a problem</h2>
+<p>There is no public issue tracker yet. If you got this page from the authors, send them what you saw: the output
+of <code>mlite --version</code>, your system, the command you ran and what it printed. Reports from Windows are
+especially welcome.</p>
+</body>
+</html>
