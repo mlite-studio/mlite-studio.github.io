@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started with mlite</title>
+  <style>
+    :root { color-scheme: light; --ink: #17212b; --muted: #52606d; --line: #d8e0e7; --blue: #1463b4; --wash: #f3f7fb; --code: #101820; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 72px; }
+    header { border-bottom: 3px solid var(--blue); padding-bottom: 20px; margin-bottom: 32px; }
+    h1 { margin: 0 0 6px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; }
+    .lede { margin: 0; color: var(--muted); font-size: 1.12rem; }
+    section { margin: 36px 0; scroll-margin-top: 16px; }
+    h2 { margin: 0 0 10px; color: var(--blue); font-size: 1.48rem; }
+    h3 { margin: 22px 0 6px; font-size: 1.08rem; }
+    p { margin: 8px 0; }
+    code { background: var(--wash); border-radius: 4px; padding: .08em .3em; font-size: .92em; }
+    pre { overflow: auto; margin: 10px 0 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--code); color: #eef6ff; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre code { background: none; padding: 0; color: inherit; font: inherit; }
+    .out { background: var(--wash); color: var(--ink); }
+    .diagram { margin: 16px 0 22px; padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .diagram svg { display: block; width: 100%; min-width: 360px; height: auto; }
+    .diagram.compact svg { max-width: 620px; }
+    .caption { margin-top: 7px; color: var(--muted); font-size: .92rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .callout { margin: 14px 0; padding: 12px 15px; border-left: 4px solid #e49b1f; background: #fff8e8; }
+    .prompt { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fbfdff; }
+    .prompt p { margin: 4px 0; }
+    ul { padding-left: 22px; }
+    li { margin: 7px 0; }
+    a { color: var(--blue); }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>mlite: a 10-minute start</h1>
+    <p class="lede">For Modelio users who want to read, draw, check, and edit a Modelio 6.2 project from the command line.</p>
+  </header>
+
+  <section id="what">
+    <h2>1. What mlite is</h2>
+    <p>mlite reads Modelio 6.2 projects without opening Modelio.</p>
+    <p>It draws diagrams and checks common model problems.</p>
+    <p>It can edit supported parts of a project; this is a preview, not a Modelio product.</p>
+    <p>Install mlite 0.1.1 and put it on your <code>PATH</code>: <a href="https://mlite-studio.github.io/cli/">mlite command line</a>.</p>
+    <pre><code>$ mlite --help</code></pre>
+    <pre class="out"><code>usage: mlite &lt;verb&gt; &lt;source&gt; [options]
+  mlite open &lt;source&gt;                     summary: counts, skipped content, diagrams
+  mlite check &lt;source&gt;                    check results; exit 1 on an error
+  mlite find &lt;source&gt; [--name T] [--kind K] ...</code></pre>
+  </section>
+
+  <section id="open">
+    <h2>2. Open a project</h2>
+    <p>Copy the Modelio project to a safe working folder first. This example uses <code>Discount Travel for ArchiMate/</code>.</p>
+    <pre><code>$ mlite open 'Discount Travel for ArchiMate/'</code></pre>
+    <pre class="out"><code>mlite read ... elements=1393 links=463 diagrams=78
+Package 21
+Class 21
+Component 7
+BusinessFunction 33
+ArchimateView 45</code></pre>
+
+    <h3>Find diagrams by kind</h3>
+    <pre><code>$ mlite find 'Discount Travel for ArchiMate/' --kind ClassDiagram
+$ mlite find 'Discount Travel for ArchiMate/' --kind ArchimateView</code></pre>
+    <pre class="out"><code>mlite find ... matches=13
+ClassDiagram 05b39066-be4c-43d7-9a2d-15e2a746bfc7 "Invoice Class diagram" ...
+mlite find ... matches=45
+ArchimateView 1126961e-bc4d-487f-ae20-3d6f4831ad3b "Application communication" ...</code></pre>
+
+    <h3>Find one diagram by name</h3>
+    <pre><code>$ mlite find 'Discount Travel for ArchiMate/' --name 'Invoice Class diagram'
+$ mlite find 'Discount Travel for ArchiMate/' --name 'Project context'</code></pre>
+    <pre class="out"><code>ClassDiagram 05b39066-be4c-43d7-9a2d-15e2a746bfc7 "Invoice Class diagram" owner ... "Invoice"
+ArchimateView 1cd62fd0-34fe-47e1-9be3-66c0968cab35 "Project context" owner ... "Opportunities and Solutions"</code></pre>
+    <p>Use the ID printed by <code>find</code> when a name has spaces or is not unique.</p>
+  </section>
+
+  <section id="draw">
+    <h2>3. Draw</h2>
+    <p>Render a diagram to SVG. SVG keeps the drawing clear when you zoom.</p>
+    <pre><code>$ mlite render 'Discount Travel for ArchiMate/' 05b39066-be4c-43d7-9a2d-15e2a746bfc7 -o uml-before-final.svg
+$ mlite render 'Discount Travel for ArchiMate/' 1cd62fd0-34fe-47e1-9be3-66c0968cab35 -o arch-before-final.svg</code></pre>
+    <pre class="out"><code>mlite render ... diagram="05b39066-be4c-43d7-9a2d-15e2a746bfc7" bytes=1808
+mlite render ... diagram="1cd62fd0-34fe-47e1-9be3-66c0968cab35" bytes=19811</code></pre>
+    <div class="diagram compact">
+      <svg xmlns="http://www.w3.org/2000/svg" width="351" height="83" viewBox="70 49 351 83" font-family="Arial, Helvetica, sans-serif" font-size="9">
+<title>Invoice Class diagram</title>
+<defs><linearGradient id="mlite-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf0d2"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect x="70" y="49" width="351" height="83" fill="#ffffff"/>
+<g data-element="4a8e9373-c349-421e-a006-240b19e40b1a" data-figure="structured" data-bounds="311 59 100 63">
+<rect x="311" y="59" width="100" height="63" fill="#faf0d2" stroke="#968255"/>
+<line x1="311" y1="78" x2="411" y2="78" stroke="#968255"/>
+<text x="322" y="89" text-anchor="start" fill="#000000">+ id : string</text>
+<text x="322" y="101" text-anchor="start" fill="#000000">+ date : date</text>
+<text x="361" y="70" text-anchor="middle" fill="#000000" font-weight="bold">Invoice</text>
+</g>
+<g data-element="4fc3b2a1-952f-436f-b939-7943f486e209" data-figure="simple" data-bounds="80 66 100 50">
+<rect x="80" y="66" width="100" height="50" fill="url(#mlite-fill)" stroke="#968255"/>
+<text x="130" y="92" text-anchor="middle" fill="#000000" font-weight="bold">Order</text>
+</g>
+<g data-link="b06f1122-53d3-434b-a52d-c2a465c0358c">
+<polyline points="180,98 311,98" fill="none" stroke="#413723"/>
+<text x="199.5" y="90.5" text-anchor="middle" fill="#000000" data-label="source_role">+ order</text>
+<text x="193" y="111.5" text-anchor="middle" fill="#000000" data-label="source_multiplicity">0..1</text>
+<polyline points="302,102 311,98 302,94" fill="none" stroke="#413723"/>
+<text x="288" y="90.5" text-anchor="middle" fill="#000000" data-label="target_role">+ invoice</text>
+<text x="298" y="111.5" text-anchor="middle" fill="#000000" data-label="target_multiplicity">0..1</text>
+</g>
+</svg>
+      <div class="caption">Invoice Class diagram</div>
+    </div>
+    <div class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" width="701" height="351" viewBox="30 34 701 351" font-family="Arial, Helvetica, sans-serif" font-size="9">
+<title>Project context</title>
+<defs><linearGradient id="mlite-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf0d2"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect x="30" y="34" width="701" height="351" fill="#ffffff"/>
+<g data-element="1df9128c-34de-4fd6-825b-c800aa97a0c9" data-figure="structured" data-bounds="40 200 121 60">
+<path d="M54 200L146 200L146 200A14 14 0 0 1 160 214L160 245L160 245A14 14 0 0 1 146 259L54 259L54 259A14 14 0 0 1 40 245L40 214L40 214A14 14 0 0 1 54 200Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="86.5" y="214" text-anchor="middle" fill="#000000">Cancel order</text>
+<path d="M130 204m13 1h1v1h-1zm3 3h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.098" shape-rendering="crispEdges"/>
+<path d="M130 204m13 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.850" shape-rendering="crispEdges"/>
+<path d="M130 204m14 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.101" shape-rendering="crispEdges"/>
+<path d="M130 204m13 3h1v4h-1zm-13 4h14v1h-14zm0 1h1v8h-1zm0 8h14v1h-14zm13 1h1v4h-1z" fill="#000000" shape-rendering="crispEdges"/>
+<path d="M130 204m14 4h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#8a8a60" shape-rendering="crispEdges"/>
+<path d="M130 204m15 4h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.843" shape-rendering="crispEdges"/>
+<path d="M130 204m14 5h1v1h-1zm0 1h2v1h-2zm0 1h3v1h-3zm-13 1h17v1h-17zm0 1h18v1h-18zm0 1h19v1h-19zm0 1h20v2h-20zm0 2h19v1h-19zm0 1h18v1h-18zm0 1h17v1h-17zm13 1h3v1h-3zm0 1h2v1h-2zm0 1h1v1h-1z" fill="#fefeb0" shape-rendering="crispEdges"/>
+<path d="M130 204m21 12h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z" fill="#7c7c56" shape-rendering="crispEdges"/>
+<path d="M130 204m22 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1z" fill="#000000" fill-opacity="0.811" shape-rendering="crispEdges"/>
+<path d="M130 204m23 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1zm-3 3h1v1h-1z" fill="#000000" fill-opacity="0.074" shape-rendering="crispEdges"/>
+<path d="M130 204m21 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.815" shape-rendering="crispEdges"/>
+<path d="M130 204m22 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.078" shape-rendering="crispEdges"/>
+<path d="M130 204m14 19h1v1h-1z" fill="#797954" shape-rendering="crispEdges"/>
+</g>
+<g data-element="807edf14-3bc4-4eba-9708-7705cff3c92b" data-figure="simple" data-bounds="360 90 60 40">
+<path d="M383.5 97.5L383.5 97.5A6.5 6.5 0 0 0 396.5 97.5L396.5 97.5A6.5 6.5 0 0 0 383.5 97.5Z" fill="#f9f6b2" stroke="#000000"/>
+<path d="M390 104L390 117M377 130L390 117L403 130M377 107L403 107" fill="none" stroke="#000000"/>
+<text x="389.5" y="74" text-anchor="middle" fill="#000000">Client</text>
+</g>
+<g data-element="8d2df094-1c93-46b9-8273-bee5b99eea25" data-figure="simple" data-bounds="280 90 60 40">
+<path d="M303.5 97.5L303.5 97.5A6.5 6.5 0 0 0 316.5 97.5L316.5 97.5A6.5 6.5 0 0 0 303.5 97.5Z" fill="#f9f6b2" stroke="#000000"/>
+<path d="M310 104L310 117M297 130L310 117L323 130M297 107L323 107" fill="none" stroke="#000000"/>
+<text x="310" y="60" text-anchor="middle" fill="#000000">Account</text>
+<text x="310" y="71" text-anchor="middle" fill="#000000">manager</text>
+</g>
+<g data-element="955e47c9-3fdd-479a-9ab5-e71fe87d3fe4" data-figure="simple" data-bounds="260 200 170 60">
+<path d="M271 200L429 200L429 259L271 259L271 244L260 244L260 233L271 233L271 222L260 222L260 211L271 211Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M271 244L282 244L282 233L271 233M271 222L282 222L282 211L271 211" fill="none" stroke="#000000"/>
+<text x="356" y="217" text-anchor="middle" fill="#000000">Trip Reservation Site</text>
+</g>
+<g data-element="cca6f1a6-fcfe-49fa-9f15-183dad03035e" data-figure="structured" data-bounds="540 84 181 291">
+<path d="M540 84L720 84L720 374L540 374Z" fill="none" stroke="#000000" stroke-dasharray="3 3"/>
+<text x="617.5" y="98" text-anchor="middle" fill="#000000">External systems</text>
+<path d="M694 96L694 93L702 93L702 96M694 96L714 96L714 108L694 108Z" fill="none" stroke="#000000" stroke-dasharray="3 3"/>
+</g>
+<g data-element="d087e63a-e748-4b11-90ce-23aaef5d110e" data-figure="simple" data-bounds="429 50 101 41">
+<path d="M435 50L529 50L523 90L429 90Z" fill="#cdcbe6" stroke="#000000"/>
+<text x="479.5" y="62" text-anchor="middle" fill="#000000">IS access via</text>
+<text x="479.5" y="73" text-anchor="middle" fill="#000000">website</text>
+</g>
+<g data-element="f546b915-decc-4602-9ea6-36fa436f3259" data-figure="structured" data-bounds="40 280 121 60">
+<path d="M54 280L146 280L146 280A14 14 0 0 1 160 294L160 325L160 325A14 14 0 0 1 146 339L54 339L54 339A14 14 0 0 1 40 325L40 294L40 294A14 14 0 0 1 54 280Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="86.5" y="294" text-anchor="middle" fill="#000000">Reserve trip</text>
+<path d="M130 284m13 1h1v1h-1zm3 3h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.098" shape-rendering="crispEdges"/>
+<path d="M130 284m13 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.850" shape-rendering="crispEdges"/>
+<path d="M130 284m14 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.101" shape-rendering="crispEdges"/>
+<path d="M130 284m13 3h1v4h-1zm-13 4h14v1h-14zm0 1h1v8h-1zm0 8h14v1h-14zm13 1h1v4h-1z" fill="#000000" shape-rendering="crispEdges"/>
+<path d="M130 284m14 4h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#8a8a60" shape-rendering="crispEdges"/>
+<path d="M130 284m15 4h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.843" shape-rendering="crispEdges"/>
+<path d="M130 284m14 5h1v1h-1zm0 1h2v1h-2zm0 1h3v1h-3zm-13 1h17v1h-17zm0 1h18v1h-18zm0 1h19v1h-19zm0 1h20v2h-20zm0 2h19v1h-19zm0 1h18v1h-18zm0 1h17v1h-17zm13 1h3v1h-3zm0 1h2v1h-2zm0 1h1v1h-1z" fill="#fefeb0" shape-rendering="crispEdges"/>
+<path d="M130 284m21 12h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z" fill="#7c7c56" shape-rendering="crispEdges"/>
+<path d="M130 284m22 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1z" fill="#000000" fill-opacity="0.811" shape-rendering="crispEdges"/>
+<path d="M130 284m23 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1zm-3 3h1v1h-1z" fill="#000000" fill-opacity="0.074" shape-rendering="crispEdges"/>
+<path d="M130 284m21 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.815" shape-rendering="crispEdges"/>
+<path d="M130 284m22 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.078" shape-rendering="crispEdges"/>
+<path d="M130 284m14 19h1v1h-1z" fill="#797954" shape-rendering="crispEdges"/>
+</g>
+<g data-element="f87f472a-5f84-4576-90fa-59cd7ddedafd" data-figure="structured" data-bounds="40 120 121 60">
+<path d="M54 120L146 120L146 120A14 14 0 0 1 160 134L160 165L160 165A14 14 0 0 1 146 179L54 179L54 179A14 14 0 0 1 40 165L40 134L40 134A14 14 0 0 1 54 120Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="86.5" y="134" text-anchor="middle" fill="#000000">Invoicing</text>
+<path d="M130 124m11 0h1v1h-1zm-9 23h1v1h-1z" fill="#000000" fill-opacity="0.035" shape-rendering="crispEdges"/>
+<path d="M130 124m12 0h1v1h-1zm8 23h1v1h-1z" fill="#000000" fill-opacity="0.043" shape-rendering="crispEdges"/>
+<path d="M130 124m10 1h1v1h-1z" fill="#000000" fill-opacity="0.172" shape-rendering="crispEdges"/>
+<path d="M130 124m11 1h1v1h-1z" fill="#000000" fill-opacity="0.819" shape-rendering="crispEdges"/>
+<path d="M130 124m12 1h1v1h-1z" fill="#000000" fill-opacity="0.847" shape-rendering="crispEdges"/>
+<path d="M130 124m13 1h1v1h-1z" fill="#000000" fill-opacity="0.168" shape-rendering="crispEdges"/>
+<path d="M130 124m8 2h1v1h-1zm-3 19h1v1h-1z" fill="#000000" fill-opacity="0.011" shape-rendering="crispEdges"/>
+<path d="M130 124m9 2h1v1h-1zm-5 19h1v1h-1z" fill="#000000" fill-opacity="0.470" shape-rendering="crispEdges"/>
+<path d="M130 124m10 2h1v1h-1zm4 15h1v1h-1z" fill="#0f0f0a" fill-opacity="0.976" shape-rendering="crispEdges"/>
+<path d="M130 124m11 2h2v1h-2z" fill="#a1a170" shape-rendering="crispEdges"/>
+<path d="M130 124m13 2h1v1h-1z" fill="#0b0b07" fill-opacity="0.949" shape-rendering="crispEdges"/>
+<path d="M130 124m14 2h1v1h-1zm4 19h1v1h-1z" fill="#000000" fill-opacity="0.325" shape-rendering="crispEdges"/>
+<path d="M130 124m7 3h1v1h-1zm-1 17h1v1h-1z" fill="#000000" fill-opacity="0.125" shape-rendering="crispEdges"/>
+<path d="M130 124m8 3h1v1h-1zm8 1h1v1h-1zm-11 16h1v1h-1z" fill="#000000" fill-opacity="0.760" shape-rendering="crispEdges"/>
+<path d="M130 124m9 3h1v1h-1z" fill="#42422e" shape-rendering="crispEdges"/>
+<path d="M130 124m10 3h1v1h-1zm8 4h1v1h-1zm-15 13h1v1h-1z" fill="#e1e19c" shape-rendering="crispEdges"/>
+<path d="M130 124m11 3h2v1h-2zm-1 1h4v1h-4zm-2 1h7v1h-7zm-1 1h10v1h-10zm-2 1h13v1h-13zm-1 1h15v1h-15zm-2 1h19v6h-19zm0 6h8v1h-8zm12 0h7v1h-7zm-12 1h7v1h-7zm13 0h6v1h-6zm-13 1h5v1h-5zm14 0h5v1h-5zm-14 1h4v1h-4zm16 0h3v1h-3zm-16 1h2v1h-2zm17 0h2v1h-2zm-17 1h1v1h-1zm18 0h1v1h-1z" fill="#fefeb0" shape-rendering="crispEdges"/>
+<path d="M130 124m13 3h1v1h-1z" fill="#cdcd8e" shape-rendering="crispEdges"/>
+<path d="M130 124m14 3h1v1h-1z" fill="#222217" fill-opacity="0.996" shape-rendering="crispEdges"/>
+<path d="M130 124m15 3h1v1h-1zm2 17h1v1h-1z" fill="#000000" fill-opacity="0.545" shape-rendering="crispEdges"/>
+<path d="M130 124m16 3h1v1h-1zm0 17h1v1h-1z" fill="#000000" fill-opacity="0.015" shape-rendering="crispEdges"/>
+<path d="M130 124m6 4h1v1h-1z" fill="#000000" fill-opacity="0.333" shape-rendering="crispEdges"/>
+<path d="M130 124m7 4h1v1h-1z" fill="#080805" fill-opacity="0.933" shape-rendering="crispEdges"/>
+<path d="M130 124m8 4h1v1h-1zm8 1h1v1h-1z" fill="#87875e" shape-rendering="crispEdges"/>
+<path d="M130 124m9 4h1v1h-1zm8 14h1v1h-1z" fill="#fcfcaf" shape-rendering="crispEdges"/>
+<path d="M130 124m14 4h1v1h-1zm-4 11h1v1h-1z" fill="#efefa6" shape-rendering="crispEdges"/>
+<path d="M130 124m15 4h1v1h-1z" fill="#505037" shape-rendering="crispEdges"/>
+<path d="M130 124m17 4h1v1h-1z" fill="#000000" fill-opacity="0.098" shape-rendering="crispEdges"/>
+<path d="M130 124m4 5h1v1h-1z" fill="#000000" fill-opacity="0.062" shape-rendering="crispEdges"/>
+<path d="M130 124m5 5h1v1h-1z" fill="#000000" fill-opacity="0.647" shape-rendering="crispEdges"/>
+<path d="M130 124m6 5h1v1h-1z" fill="#2b2b1e" shape-rendering="crispEdges"/>
+<path d="M130 124m7 5h1v1h-1z" fill="#cece8f" shape-rendering="crispEdges"/>
+<path d="M130 124m15 5h1v1h-1zm-11 14h1v1h-1z" fill="#fdfdaf" shape-rendering="crispEdges"/>
+<path d="M130 124m17 5h1v1h-1z" fill="#020201" fill-opacity="0.913" shape-rendering="crispEdges"/>
+<path d="M130 124m18 5h1v1h-1z" fill="#000000" fill-opacity="0.254" shape-rendering="crispEdges"/>
+<path d="M130 124m3 6h1v1h-1z" fill="#000000" fill-opacity="0.266" shape-rendering="crispEdges"/>
+<path d="M130 124m4 6h1v1h-1z" fill="#010101" fill-opacity="0.894" shape-rendering="crispEdges"/>
+<path d="M130 124m5 6h1v1h-1zm15 2h1v1h-1z" fill="#6f6f4d" shape-rendering="crispEdges"/>
+<path d="M130 124m6 6h1v1h-1zm13 2h1v1h-1zm-12 9h1v1h-1z" fill="#f7f7ab" shape-rendering="crispEdges"/>
+<path d="M130 124m17 6h1v1h-1zm-13 1h1v1h-1z" fill="#bdbd83" shape-rendering="crispEdges"/>
+<path d="M130 124m18 6h1v1h-1z" fill="#16160f" fill-opacity="0.984" shape-rendering="crispEdges"/>
+<path d="M130 124m19 6h1v1h-1z" fill="#000000" fill-opacity="0.466" shape-rendering="crispEdges"/>
+<path d="M130 124m1 7h1v1h-1z" fill="#000000" fill-opacity="0.031" shape-rendering="crispEdges"/>
+<path d="M130 124m2 7h1v1h-1z" fill="#000000" fill-opacity="0.533" shape-rendering="crispEdges"/>
+<path d="M130 124m3 7h1v1h-1z" fill="#1d1d14" fill-opacity="0.992" shape-rendering="crispEdges"/>
+<path d="M130 124m19 7h1v1h-1z" fill="#373726" shape-rendering="crispEdges"/>
+<path d="M130 124m20 7h1v1h-1z" fill="#000000" fill-opacity="0.686" shape-rendering="crispEdges"/>
+<path d="M130 124m21 7h1v1h-1z" fill="#000000" fill-opacity="0.058" shape-rendering="crispEdges"/>
+<path d="M130 124m1 8h1v1h-1zm1 14h1v1h-1z" fill="#000000" fill-opacity="0.839" shape-rendering="crispEdges"/>
+<path d="M130 124m2 8h1v1h-1z" fill="#55553b" shape-rendering="crispEdges"/>
+<path d="M130 124m3 8h1v1h-1z" fill="#ececa4" shape-rendering="crispEdges"/>
+<path d="M130 124m21 8h1v1h-1z" fill="#000000" fill-opacity="0.831" shape-rendering="crispEdges"/>
+<path d="M130 124m1 9h1v14h-1zm20 0h1v14h-1z" fill="#000000" shape-rendering="crispEdges"/>
+<path d="M130 124m11 15h2v1h-2z" fill="#5e5e41" shape-rendering="crispEdges"/>
+<path d="M130 124m13 15h1v1h-1z" fill="#f5f5aa" fill-opacity="0.996" shape-rendering="crispEdges"/>
+<path d="M130 124m9 16h1v1h-1z" fill="#bcbc82" shape-rendering="crispEdges"/>
+<path d="M130 124m10 16h1v1h-1zm8 4h1v1h-1z" fill="#1d1d14" fill-opacity="0.996" shape-rendering="crispEdges"/>
+<path d="M130 124m11 16h1v1h-1zm-10 7h1v1h-1z" fill="#000000" fill-opacity="0.572" shape-rendering="crispEdges"/>
+<path d="M130 124m12 16h1v1h-1zm9 7h1v1h-1z" fill="#000000" fill-opacity="0.654" shape-rendering="crispEdges"/>
+<path d="M130 124m13 16h1v1h-1z" fill="#313122" shape-rendering="crispEdges"/>
+<path d="M130 124m14 16h1v1h-1z" fill="#dcdc99" shape-rendering="crispEdges"/>
+<path d="M130 124m8 17h1v1h-1zm8 1h1v1h-1z" fill="#777752" shape-rendering="crispEdges"/>
+<path d="M130 124m9 17h1v1h-1z" fill="#020201" fill-opacity="0.909" shape-rendering="crispEdges"/>
+<path d="M130 124m10 17h1v1h-1z" fill="#000000" fill-opacity="0.294" shape-rendering="crispEdges"/>
+<path d="M130 124m13 17h1v1h-1z" fill="#000000" fill-opacity="0.400" shape-rendering="crispEdges"/>
+<path d="M130 124m15 17h1v1h-1z" fill="#aeae79" shape-rendering="crispEdges"/>
+<path d="M130 124m6 18h1v1h-1z" fill="#d3d392" shape-rendering="crispEdges"/>
+<path d="M130 124m7 18h1v1h-1z" fill="#303021" shape-rendering="crispEdges"/>
+<path d="M130 124m8 18h1v1h-1z" fill="#000000" fill-opacity="0.678" shape-rendering="crispEdges"/>
+<path d="M130 124m9 18h1v1h-1z" fill="#000000" fill-opacity="0.074" shape-rendering="crispEdges"/>
+<path d="M130 124m14 18h1v1h-1z" fill="#000000" fill-opacity="0.203" shape-rendering="crispEdges"/>
+<path d="M130 124m15 18h1v1h-1z" fill="#010101" fill-opacity="0.878" shape-rendering="crispEdges"/>
+<path d="M130 124m5 19h1v1h-1z" fill="#909064" shape-rendering="crispEdges"/>
+<path d="M130 124m6 19h1v1h-1z" fill="#070705" fill-opacity="0.945" shape-rendering="crispEdges"/>
+<path d="M130 124m7 19h1v1h-1z" fill="#000000" fill-opacity="0.372" shape-rendering="crispEdges"/>
+<path d="M130 124m15 19h1v1h-1z" fill="#000000" fill-opacity="0.090" shape-rendering="crispEdges"/>
+<path d="M130 124m16 19h1v1h-1z" fill="#000000" fill-opacity="0.749" shape-rendering="crispEdges"/>
+<path d="M130 124m17 19h1v1h-1zm-13 1h1v1h-1z" fill="#41412d" shape-rendering="crispEdges"/>
+<path d="M130 124m18 19h1v1h-1z" fill="#e8e8a1" shape-rendering="crispEdges"/>
+<path d="M130 124m19 20h1v1h-1z" fill="#c7c78a" shape-rendering="crispEdges"/>
+<path d="M130 124m2 21h1v1h-1z" fill="#a5a573" shape-rendering="crispEdges"/>
+<path d="M130 124m3 21h1v1h-1z" fill="#10100b" fill-opacity="0.976" shape-rendering="crispEdges"/>
+<path d="M130 124m19 21h1v1h-1z" fill="#080806" fill-opacity="0.945" shape-rendering="crispEdges"/>
+<path d="M130 124m20 21h1v1h-1z" fill="#9b9b6c" shape-rendering="crispEdges"/>
+<path d="M130 124m3 22h1v1h-1z" fill="#000000" fill-opacity="0.196" shape-rendering="crispEdges"/>
+<path d="M130 124m19 22h1v1h-1z" fill="#000000" fill-opacity="0.145" shape-rendering="crispEdges"/>
+<path d="M130 124m20 22h1v1h-1z" fill="#000000" fill-opacity="0.823" shape-rendering="crispEdges"/>
+</g>
+<g data-element="5ac7bd6b-d6c4-4717-ba4b-425ea65c421a" data-figure="simple" data-bounds="562 218 141 60">
+<path d="M573 218L702 218L702 277L573 277L573 262L562 262L562 251L573 251L573 240L562 240L562 229L573 229Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M573 262L584 262L584 251L573 251M573 240L584 240L584 229L573 229" fill="none" stroke="#000000"/>
+<text x="643.5" y="235" text-anchor="middle" fill="#000000">Accounting ERP</text>
+</g>
+<g data-element="bc33ed59-afba-4e09-8c81-de603c07ecee" data-figure="simple" data-bounds="562 138 141 60">
+<path d="M573 138L702 138L702 197L573 197L573 182L562 182L562 171L573 171L573 160L562 160L562 149L573 149Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M573 182L584 182L584 171L573 171M573 160L584 160L584 149L573 149" fill="none" stroke="#000000"/>
+<text x="643.5" y="155" text-anchor="middle" fill="#000000">Partners</text>
+</g>
+<g data-element="c789c193-670f-4b30-aa0c-1ee20cb6f9bb" data-figure="simple" data-bounds="562 298 141 60">
+<path d="M573 298L702 298L702 357L573 357L573 342L562 342L562 331L573 331L573 320L562 320L562 309L573 309Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M573 342L584 342L584 331L573 331M573 320L584 320L584 309L573 309" fill="none" stroke="#000000"/>
+<text x="643.5" y="315" text-anchor="middle" fill="#000000">Portfolio Repository</text>
+</g>
+<g data-link="04a94086-2920-4804-ad28-bd62c4329f6f">
+<polyline points="272.6,260 161,314.6" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="166,306.6 161,314.6 170.4,315.6" fill="#ffffff" stroke="#000000"/>
+</g>
+<g data-link="12740178-156b-4f33-9f9a-b2ba2c6d2973">
+<polyline points="265,200 161,152.9" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="170.4,151.6 161,152.9 166.2,160.7" fill="#ffffff" stroke="#000000"/>
+</g>
+<g data-link="1b73ffba-2f0b-4176-ae4e-ee309035989a">
+<polyline points="430,247.6 562,316.3" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="552.6,317.1 562,316.3 557.2,308.2" fill="#000000" stroke="#000000"/>
+<text x="504.9" y="313.3" text-anchor="middle" fill="#000000" data-label="name">Trip</text>
+</g>
+<g data-link="8a616c46-4038-4903-8403-73a28bc37918">
+<polyline points="430,211.2 562,161.1" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="556.3,168.6 562,161.1 552.7,159.2" fill="#000000" stroke="#000000"/>
+<text x="503.1" y="207.8" text-anchor="middle" fill="#000000" data-label="name">Booking</text>
+</g>
+<g data-link="8f7fb60d-d76a-419e-b61e-347aa02633ee">
+<polyline points="260,229 160,229" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="168,224 160,229 168,234" fill="#ffffff" stroke="#000000"/>
+</g>
+<g data-link="abce6721-e871-4846-8cd8-9369f83f6b4f">
+<polyline points="310,200 310,130" fill="none" stroke="#000000"/>
+<polyline points="315,135 310,130 305,135" fill="none" stroke="#000000"/>
+</g>
+<g data-link="d7b9c782-cbf5-4406-906a-91b61117fd9a">
+<polyline points="430,239 496,239 496,237 562,237" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="554,242 562,237 554,232" fill="#000000" stroke="#000000"/>
+<text x="511" y="225" text-anchor="middle" fill="#000000" data-label="name">Invoice</text>
+</g>
+<g data-link="f20f77fc-40f7-492d-a03b-1a4630f5e580">
+<polyline points="389,200 389,130" fill="none" stroke="#000000"/>
+<polyline points="394,135 389,130 384,135" fill="none" stroke="#000000"/>
+</g>
+<g data-link="fe88491e-9297-4a81-9817-e727f802941f">
+<polyline points="419,200 486.6,91" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="486.6,100.4 486.6,91 478.1,95.2" fill="#ffffff" stroke="#000000"/>
+</g>
+</svg>
+      <div class="caption">Project context</div>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2>4. Check</h2>
+    <pre><code>$ mlite check 'Discount Travel for ArchiMate/'</code></pre>
+    <pre class="out"><code>mlite read ... elements=1394 links=464 diagrams=78
+mlite check ... errors=0 warnings=85
+CHK-01 warning ... BpmnLane ... has no name
+CHK-01 warning ... BpmnParticipant ... has no name</code></pre>
+    <p><code>errors=0</code> means the check found no blocking error. <code>warnings=85</code> means there are items to review. Each <code>CHK-..</code> line names one item, its kind, and the reason. The command still succeeds when it reports only warnings.</p>
+  </section>
+
+  <section id="uml-edit">
+    <h2>5. Edit safely: UML</h2>
+    <div class="callout"><strong>Before saving:</strong> close this project in Modelio. Keep the project in Git so you can review and undo file changes.</div>
+    <p>Put one change on each line in a small JSON edit file. A new element needs a new ID: any fresh UUID, for example from <code>uuidgen</code>. This file renames the <code>Order</code> class and adds a note to the class diagram:</p>
+    <pre><code>{"cmd":"rename","id":"4fc3b2a1-952f-436f-b939-7943f486e209","name":"Customer Order"}
+{"cmd":"create","id":"11111111-1111-4111-8111-111111111111","kind":"Note","owner":"4a8e9373-c349-421e-a006-240b19e40b1a","name":"Guide note","text":"Added with mlite.","show":{"diagram":"05b39066-be4c-43d7-9a2d-15e2a746bfc7","x":180,"y":150,"width":120,"height":45}}</code></pre>
+    <pre><code>$ mlite save 'Discount Travel for ArchiMate/' --apply uml-edits.jsonl --journal uml-journal-final.jsonl --actor agent:guide</code></pre>
+    <pre class="out"><code>mlite apply ... line=1 ... result="ok" added=0 changed=1 removed=0
+mlite apply ... line=2 ... result="ok" added=2 changed=0 removed=0
+mlite save ... files=12 not_written=0</code></pre>
+    <p><code>--journal</code> writes a small change log. <code>not_written=0</code> means every edit was saved. mlite writes only the project lines that the edits change.</p>
+    <div class="grid">
+      <div class="diagram compact">
+        <svg xmlns="http://www.w3.org/2000/svg" width="351" height="83" viewBox="70 49 351 83" font-family="Arial, Helvetica, sans-serif" font-size="9">
+<title>Invoice Class diagram</title>
+<defs><linearGradient id="mlite-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf0d2"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect x="70" y="49" width="351" height="83" fill="#ffffff"/>
+<g data-element="4a8e9373-c349-421e-a006-240b19e40b1a" data-figure="structured" data-bounds="311 59 100 63">
+<rect x="311" y="59" width="100" height="63" fill="#faf0d2" stroke="#968255"/>
+<line x1="311" y1="78" x2="411" y2="78" stroke="#968255"/>
+<text x="322" y="89" text-anchor="start" fill="#000000">+ id : string</text>
+<text x="322" y="101" text-anchor="start" fill="#000000">+ date : date</text>
+<text x="361" y="70" text-anchor="middle" fill="#000000" font-weight="bold">Invoice</text>
+</g>
+<g data-element="4fc3b2a1-952f-436f-b939-7943f486e209" data-figure="simple" data-bounds="80 66 100 50">
+<rect x="80" y="66" width="100" height="50" fill="url(#mlite-fill)" stroke="#968255"/>
+<text x="130" y="92" text-anchor="middle" fill="#000000" font-weight="bold">Order</text>
+</g>
+<g data-link="b06f1122-53d3-434b-a52d-c2a465c0358c">
+<polyline points="180,98 311,98" fill="none" stroke="#413723"/>
+<text x="199.5" y="90.5" text-anchor="middle" fill="#000000" data-label="source_role">+ order</text>
+<text x="193" y="111.5" text-anchor="middle" fill="#000000" data-label="source_multiplicity">0..1</text>
+<polyline points="302,102 311,98 302,94" fill="none" stroke="#413723"/>
+<text x="288" y="90.5" text-anchor="middle" fill="#000000" data-label="target_role">+ invoice</text>
+<text x="298" y="111.5" text-anchor="middle" fill="#000000" data-label="target_multiplicity">0..1</text>
+</g>
+</svg>
+        <div class="caption">Before: <code>Order</code></div>
+      </div>
+      <div class="diagram compact">
+        <svg xmlns="http://www.w3.org/2000/svg" width="351" height="156" viewBox="70 49 351 156" font-family="Arial, Helvetica, sans-serif" font-size="9">
+<title>Invoice Class diagram</title>
+<defs><linearGradient id="mlite-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf0d2"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect x="70" y="49" width="351" height="156" fill="#ffffff"/>
+<g data-element="11111111-1111-4111-8111-111111111111" data-figure="structured" data-bounds="180 150 120 45">
+<polygon points="180,150 290,150 300,160 300,195 180,195" fill="#ffffd2" stroke="#282828"/>
+<polyline points="290,150 290,160 300,160" fill="none" stroke="#282828"/>
+<text x="240" y="162" text-anchor="middle" fill="#000000">Description</text>
+<line x1="180" y1="166" x2="300" y2="166" stroke="#282828" stroke-dasharray="1 1"/>
+<text x="184" y="178" text-anchor="start" fill="#000000">Added with mlite.</text>
+</g>
+<g data-element="4a8e9373-c349-421e-a006-240b19e40b1a" data-figure="structured" data-bounds="311 59 100 63">
+<rect x="311" y="59" width="100" height="63" fill="#faf0d2" stroke="#968255"/>
+<line x1="311" y1="78" x2="411" y2="78" stroke="#968255"/>
+<text x="322" y="89" text-anchor="start" fill="#000000">+ id : string</text>
+<text x="322" y="101" text-anchor="start" fill="#000000">+ date : date</text>
+<text x="361" y="70" text-anchor="middle" fill="#000000" font-weight="bold">Invoice</text>
+</g>
+<g data-element="4fc3b2a1-952f-436f-b939-7943f486e209" data-figure="simple" data-bounds="80 66 100 50">
+<rect x="80" y="66" width="100" height="50" fill="url(#mlite-fill)" stroke="#968255"/>
+<text x="130" y="92" text-anchor="middle" fill="#000000" font-weight="bold">Customer Order</text>
+</g>
+<g data-owned="11111111-1111-4111-8111-111111111111">
+<polyline points="314.5,122 273.2,150" fill="none" stroke="#282828" stroke-dasharray="1 1"/>
+</g>
+<g data-link="b06f1122-53d3-434b-a52d-c2a465c0358c">
+<polyline points="180,98 311,98" fill="none" stroke="#413723"/>
+<text x="199.5" y="90.5" text-anchor="middle" fill="#000000" data-label="source_role">+ order</text>
+<text x="193" y="111.5" text-anchor="middle" fill="#000000" data-label="source_multiplicity">0..1</text>
+<polyline points="302,102 311,98 302,94" fill="none" stroke="#413723"/>
+<text x="288" y="90.5" text-anchor="middle" fill="#000000" data-label="target_role">+ invoice</text>
+<text x="298" y="111.5" text-anchor="middle" fill="#000000" data-label="target_multiplicity">0..1</text>
+</g>
+</svg>
+        <div class="caption">After: <code>Customer Order</code> and the new note</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archimate-edit">
+    <h2>6. Edit: ArchiMate</h2>
+    <p>The next edit shows an existing <code>Check availability</code> function on <code>Project context</code>. It then connects the <code>Trip Reservation Site</code> application component to that function with an allowed <code>Serving</code> relation.</p>
+    <pre><code>[{"cmd":"show","element":"26a3636d-1ec6-42a3-819d-8c1911bb5e8d","diagram":"1cd62fd0-34fe-47e1-9be3-66c0968cab35","x":200,"y":300,"width":121,"height":60},{"cmd":"connect","id":"22222222-2222-4222-8222-222222222222","kind":"Serving","source":"955e47c9-3fdd-479a-9ab5-e71fe87d3fe4","target":"26a3636d-1ec6-42a3-819d-8c1911bb5e8d","show":{"diagram":"1cd62fd0-34fe-47e1-9be3-66c0968cab35","bends":[]}}]</code></pre>
+    <pre><code>$ mlite save 'Discount Travel for ArchiMate/' --apply arch-edits.jsonl --journal arch-journal-final.jsonl --actor agent:guide</code></pre>
+    <pre class="out"><code>mlite apply ... line=1 commands=2 result="ok" added=3 changed=0 removed=0
+mlite save ... files=3 not_written=0</code></pre>
+    <div class="diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" width="701" height="351" viewBox="30 34 701 351" font-family="Arial, Helvetica, sans-serif" font-size="9">
+<title>Project context</title>
+<defs><linearGradient id="mlite-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf0d2"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect x="30" y="34" width="701" height="351" fill="#ffffff"/>
+<g data-element="1df9128c-34de-4fd6-825b-c800aa97a0c9" data-figure="structured" data-bounds="40 200 121 60">
+<path d="M54 200L146 200L146 200A14 14 0 0 1 160 214L160 245L160 245A14 14 0 0 1 146 259L54 259L54 259A14 14 0 0 1 40 245L40 214L40 214A14 14 0 0 1 54 200Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="86.5" y="214" text-anchor="middle" fill="#000000">Cancel order</text>
+<path d="M130 204m13 1h1v1h-1zm3 3h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.098" shape-rendering="crispEdges"/>
+<path d="M130 204m13 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.850" shape-rendering="crispEdges"/>
+<path d="M130 204m14 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.101" shape-rendering="crispEdges"/>
+<path d="M130 204m13 3h1v4h-1zm-13 4h14v1h-14zm0 1h1v8h-1zm0 8h14v1h-14zm13 1h1v4h-1z" fill="#000000" shape-rendering="crispEdges"/>
+<path d="M130 204m14 4h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#8a8a60" shape-rendering="crispEdges"/>
+<path d="M130 204m15 4h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.843" shape-rendering="crispEdges"/>
+<path d="M130 204m14 5h1v1h-1zm0 1h2v1h-2zm0 1h3v1h-3zm-13 1h17v1h-17zm0 1h18v1h-18zm0 1h19v1h-19zm0 1h20v2h-20zm0 2h19v1h-19zm0 1h18v1h-18zm0 1h17v1h-17zm13 1h3v1h-3zm0 1h2v1h-2zm0 1h1v1h-1z" fill="#fefeb0" shape-rendering="crispEdges"/>
+<path d="M130 204m21 12h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z" fill="#7c7c56" shape-rendering="crispEdges"/>
+<path d="M130 204m22 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1z" fill="#000000" fill-opacity="0.811" shape-rendering="crispEdges"/>
+<path d="M130 204m23 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1zm-3 3h1v1h-1z" fill="#000000" fill-opacity="0.074" shape-rendering="crispEdges"/>
+<path d="M130 204m21 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.815" shape-rendering="crispEdges"/>
+<path d="M130 204m22 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.078" shape-rendering="crispEdges"/>
+<path d="M130 204m14 19h1v1h-1z" fill="#797954" shape-rendering="crispEdges"/>
+</g>
+<g data-element="26a3636d-1ec6-42a3-819d-8c1911bb5e8d" data-figure="simple" data-bounds="200 300 121 60">
+<path d="M200 311L260 300L320 311L320 359L260 347L200 359Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="260.5" y="323" text-anchor="middle" fill="#000000">Check availability</text>
+</g>
+<g data-element="807edf14-3bc4-4eba-9708-7705cff3c92b" data-figure="simple" data-bounds="360 90 60 40">
+<path d="M383.5 97.5L383.5 97.5A6.5 6.5 0 0 0 396.5 97.5L396.5 97.5A6.5 6.5 0 0 0 383.5 97.5Z" fill="#f9f6b2" stroke="#000000"/>
+<path d="M390 104L390 117M377 130L390 117L403 130M377 107L403 107" fill="none" stroke="#000000"/>
+<text x="389.5" y="74" text-anchor="middle" fill="#000000">Client</text>
+</g>
+<g data-element="8d2df094-1c93-46b9-8273-bee5b99eea25" data-figure="simple" data-bounds="280 90 60 40">
+<path d="M303.5 97.5L303.5 97.5A6.5 6.5 0 0 0 316.5 97.5L316.5 97.5A6.5 6.5 0 0 0 303.5 97.5Z" fill="#f9f6b2" stroke="#000000"/>
+<path d="M310 104L310 117M297 130L310 117L323 130M297 107L323 107" fill="none" stroke="#000000"/>
+<text x="310" y="60" text-anchor="middle" fill="#000000">Account</text>
+<text x="310" y="71" text-anchor="middle" fill="#000000">manager</text>
+</g>
+<g data-element="955e47c9-3fdd-479a-9ab5-e71fe87d3fe4" data-figure="simple" data-bounds="260 200 170 60">
+<path d="M271 200L429 200L429 259L271 259L271 244L260 244L260 233L271 233L271 222L260 222L260 211L271 211Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M271 244L282 244L282 233L271 233M271 222L282 222L282 211L271 211" fill="none" stroke="#000000"/>
+<text x="356" y="217" text-anchor="middle" fill="#000000">Trip Reservation Site</text>
+</g>
+<g data-element="cca6f1a6-fcfe-49fa-9f15-183dad03035e" data-figure="structured" data-bounds="540 84 181 291">
+<path d="M540 84L720 84L720 374L540 374Z" fill="none" stroke="#000000" stroke-dasharray="3 3"/>
+<text x="617.5" y="98" text-anchor="middle" fill="#000000">External systems</text>
+<path d="M694 96L694 93L702 93L702 96M694 96L714 96L714 108L694 108Z" fill="none" stroke="#000000" stroke-dasharray="3 3"/>
+</g>
+<g data-element="d087e63a-e748-4b11-90ce-23aaef5d110e" data-figure="simple" data-bounds="429 50 101 41">
+<path d="M435 50L529 50L523 90L429 90Z" fill="#cdcbe6" stroke="#000000"/>
+<text x="479.5" y="62" text-anchor="middle" fill="#000000">IS access via</text>
+<text x="479.5" y="73" text-anchor="middle" fill="#000000">website</text>
+</g>
+<g data-element="f546b915-decc-4602-9ea6-36fa436f3259" data-figure="structured" data-bounds="40 280 121 60">
+<path d="M54 280L146 280L146 280A14 14 0 0 1 160 294L160 325L160 325A14 14 0 0 1 146 339L54 339L54 339A14 14 0 0 1 40 325L40 294L40 294A14 14 0 0 1 54 280Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="86.5" y="294" text-anchor="middle" fill="#000000">Reserve trip</text>
+<path d="M130 284m13 1h1v1h-1zm3 3h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.098" shape-rendering="crispEdges"/>
+<path d="M130 284m13 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.850" shape-rendering="crispEdges"/>
+<path d="M130 284m14 2h1v1h-1zm1 1h1v1h-1zm2 2h1v1h-1zm2 2h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#000000" fill-opacity="0.101" shape-rendering="crispEdges"/>
+<path d="M130 284m13 3h1v4h-1zm-13 4h14v1h-14zm0 1h1v8h-1zm0 8h14v1h-14zm13 1h1v4h-1z" fill="#000000" shape-rendering="crispEdges"/>
+<path d="M130 284m14 4h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1z" fill="#8a8a60" shape-rendering="crispEdges"/>
+<path d="M130 284m15 4h1v1h-1zm2 2h1v1h-1zm5 5h1v1h-1z" fill="#000000" fill-opacity="0.843" shape-rendering="crispEdges"/>
+<path d="M130 284m14 5h1v1h-1zm0 1h2v1h-2zm0 1h3v1h-3zm-13 1h17v1h-17zm0 1h18v1h-18zm0 1h19v1h-19zm0 1h20v2h-20zm0 2h19v1h-19zm0 1h18v1h-18zm0 1h17v1h-17zm13 1h3v1h-3zm0 1h2v1h-2zm0 1h1v1h-1z" fill="#fefeb0" shape-rendering="crispEdges"/>
+<path d="M130 284m21 12h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z" fill="#7c7c56" shape-rendering="crispEdges"/>
+<path d="M130 284m22 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1z" fill="#000000" fill-opacity="0.811" shape-rendering="crispEdges"/>
+<path d="M130 284m23 12h1v1h-1zm-5 5h1v1h-1zm-2 2h1v1h-1zm-3 3h1v1h-1z" fill="#000000" fill-opacity="0.074" shape-rendering="crispEdges"/>
+<path d="M130 284m21 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.815" shape-rendering="crispEdges"/>
+<path d="M130 284m22 13h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-2 2h1v1h-1zm-2 2h1v1h-1zm-1 1h1v1h-1z" fill="#000000" fill-opacity="0.078" shape-rendering="crispEdges"/>
+<path d="M130 284m14 19h1v1h-1z" fill="#797954" shape-rendering="crispEdges"/>
+</g>
+<g data-element="f87f472a-5f84-4576-90fa-59cd7ddedafd" data-figure="structured" data-bounds="40 120 121 60">
+<path d="M54 120L146 120L146 120A14 14 0 0 1 160 134L160 165L160 165A14 14 0 0 1 146 179L54 179L54 179A14 14 0 0 1 40 165L40 134L40 134A14 14 0 0 1 54 120Z" fill="#f9f6b2" stroke="#000000"/>
+<text x="86.5" y="134" text-anchor="middle" fill="#000000">Invoicing</text>
+<path d="M130 124m11 0h1v1h-1zm-9 23h1v1h-1z" fill="#000000" fill-opacity="0.035" shape-rendering="crispEdges"/>
+<path d="M130 124m12 0h1v1h-1zm8 23h1v1h-1z" fill="#000000" fill-opacity="0.043" shape-rendering="crispEdges"/>
+<path d="M130 124m10 1h1v1h-1z" fill="#000000" fill-opacity="0.172" shape-rendering="crispEdges"/>
+<path d="M130 124m11 1h1v1h-1z" fill="#000000" fill-opacity="0.819" shape-rendering="crispEdges"/>
+<path d="M130 124m12 1h1v1h-1z" fill="#000000" fill-opacity="0.847" shape-rendering="crispEdges"/>
+<path d="M130 124m13 1h1v1h-1z" fill="#000000" fill-opacity="0.168" shape-rendering="crispEdges"/>
+<path d="M130 124m8 2h1v1h-1zm-3 19h1v1h-1z" fill="#000000" fill-opacity="0.011" shape-rendering="crispEdges"/>
+<path d="M130 124m9 2h1v1h-1zm-5 19h1v1h-1z" fill="#000000" fill-opacity="0.470" shape-rendering="crispEdges"/>
+<path d="M130 124m10 2h1v1h-1zm4 15h1v1h-1z" fill="#0f0f0a" fill-opacity="0.976" shape-rendering="crispEdges"/>
+<path d="M130 124m11 2h2v1h-2z" fill="#a1a170" shape-rendering="crispEdges"/>
+<path d="M130 124m13 2h1v1h-1z" fill="#0b0b07" fill-opacity="0.949" shape-rendering="crispEdges"/>
+<path d="M130 124m14 2h1v1h-1zm4 19h1v1h-1z" fill="#000000" fill-opacity="0.325" shape-rendering="crispEdges"/>
+<path d="M130 124m7 3h1v1h-1zm-1 17h1v1h-1z" fill="#000000" fill-opacity="0.125" shape-rendering="crispEdges"/>
+<path d="M130 124m8 3h1v1h-1zm8 1h1v1h-1zm-11 16h1v1h-1z" fill="#000000" fill-opacity="0.760" shape-rendering="crispEdges"/>
+<path d="M130 124m9 3h1v1h-1z" fill="#42422e" shape-rendering="crispEdges"/>
+<path d="M130 124m10 3h1v1h-1zm8 4h1v1h-1zm-15 13h1v1h-1z" fill="#e1e19c" shape-rendering="crispEdges"/>
+<path d="M130 124m11 3h2v1h-2zm-1 1h4v1h-4zm-2 1h7v1h-7zm-1 1h10v1h-10zm-2 1h13v1h-13zm-1 1h15v1h-15zm-2 1h19v6h-19zm0 6h8v1h-8zm12 0h7v1h-7zm-12 1h7v1h-7zm13 0h6v1h-6zm-13 1h5v1h-5zm14 0h5v1h-5zm-14 1h4v1h-4zm16 0h3v1h-3zm-16 1h2v1h-2zm17 0h2v1h-2zm-17 1h1v1h-1zm18 0h1v1h-1z" fill="#fefeb0" shape-rendering="crispEdges"/>
+<path d="M130 124m13 3h1v1h-1z" fill="#cdcd8e" shape-rendering="crispEdges"/>
+<path d="M130 124m14 3h1v1h-1z" fill="#222217" fill-opacity="0.996" shape-rendering="crispEdges"/>
+<path d="M130 124m15 3h1v1h-1zm2 17h1v1h-1z" fill="#000000" fill-opacity="0.545" shape-rendering="crispEdges"/>
+<path d="M130 124m16 3h1v1h-1zm0 17h1v1h-1z" fill="#000000" fill-opacity="0.015" shape-rendering="crispEdges"/>
+<path d="M130 124m6 4h1v1h-1z" fill="#000000" fill-opacity="0.333" shape-rendering="crispEdges"/>
+<path d="M130 124m7 4h1v1h-1z" fill="#080805" fill-opacity="0.933" shape-rendering="crispEdges"/>
+<path d="M130 124m8 4h1v1h-1zm8 1h1v1h-1z" fill="#87875e" shape-rendering="crispEdges"/>
+<path d="M130 124m9 4h1v1h-1zm8 14h1v1h-1z" fill="#fcfcaf" shape-rendering="crispEdges"/>
+<path d="M130 124m14 4h1v1h-1zm-4 11h1v1h-1z" fill="#efefa6" shape-rendering="crispEdges"/>
+<path d="M130 124m15 4h1v1h-1z" fill="#505037" shape-rendering="crispEdges"/>
+<path d="M130 124m17 4h1v1h-1z" fill="#000000" fill-opacity="0.098" shape-rendering="crispEdges"/>
+<path d="M130 124m4 5h1v1h-1z" fill="#000000" fill-opacity="0.062" shape-rendering="crispEdges"/>
+<path d="M130 124m5 5h1v1h-1z" fill="#000000" fill-opacity="0.647" shape-rendering="crispEdges"/>
+<path d="M130 124m6 5h1v1h-1z" fill="#2b2b1e" shape-rendering="crispEdges"/>
+<path d="M130 124m7 5h1v1h-1z" fill="#cece8f" shape-rendering="crispEdges"/>
+<path d="M130 124m15 5h1v1h-1zm-11 14h1v1h-1z" fill="#fdfdaf" shape-rendering="crispEdges"/>
+<path d="M130 124m17 5h1v1h-1z" fill="#020201" fill-opacity="0.913" shape-rendering="crispEdges"/>
+<path d="M130 124m18 5h1v1h-1z" fill="#000000" fill-opacity="0.254" shape-rendering="crispEdges"/>
+<path d="M130 124m3 6h1v1h-1z" fill="#000000" fill-opacity="0.266" shape-rendering="crispEdges"/>
+<path d="M130 124m4 6h1v1h-1z" fill="#010101" fill-opacity="0.894" shape-rendering="crispEdges"/>
+<path d="M130 124m5 6h1v1h-1zm15 2h1v1h-1z" fill="#6f6f4d" shape-rendering="crispEdges"/>
+<path d="M130 124m6 6h1v1h-1zm13 2h1v1h-1zm-12 9h1v1h-1z" fill="#f7f7ab" shape-rendering="crispEdges"/>
+<path d="M130 124m17 6h1v1h-1zm-13 1h1v1h-1z" fill="#bdbd83" shape-rendering="crispEdges"/>
+<path d="M130 124m18 6h1v1h-1z" fill="#16160f" fill-opacity="0.984" shape-rendering="crispEdges"/>
+<path d="M130 124m19 6h1v1h-1z" fill="#000000" fill-opacity="0.466" shape-rendering="crispEdges"/>
+<path d="M130 124m1 7h1v1h-1z" fill="#000000" fill-opacity="0.031" shape-rendering="crispEdges"/>
+<path d="M130 124m2 7h1v1h-1z" fill="#000000" fill-opacity="0.533" shape-rendering="crispEdges"/>
+<path d="M130 124m3 7h1v1h-1z" fill="#1d1d14" fill-opacity="0.992" shape-rendering="crispEdges"/>
+<path d="M130 124m19 7h1v1h-1z" fill="#373726" shape-rendering="crispEdges"/>
+<path d="M130 124m20 7h1v1h-1z" fill="#000000" fill-opacity="0.686" shape-rendering="crispEdges"/>
+<path d="M130 124m21 7h1v1h-1z" fill="#000000" fill-opacity="0.058" shape-rendering="crispEdges"/>
+<path d="M130 124m1 8h1v1h-1zm1 14h1v1h-1z" fill="#000000" fill-opacity="0.839" shape-rendering="crispEdges"/>
+<path d="M130 124m2 8h1v1h-1z" fill="#55553b" shape-rendering="crispEdges"/>
+<path d="M130 124m3 8h1v1h-1z" fill="#ececa4" shape-rendering="crispEdges"/>
+<path d="M130 124m21 8h1v1h-1z" fill="#000000" fill-opacity="0.831" shape-rendering="crispEdges"/>
+<path d="M130 124m1 9h1v14h-1zm20 0h1v14h-1z" fill="#000000" shape-rendering="crispEdges"/>
+<path d="M130 124m11 15h2v1h-2z" fill="#5e5e41" shape-rendering="crispEdges"/>
+<path d="M130 124m13 15h1v1h-1z" fill="#f5f5aa" fill-opacity="0.996" shape-rendering="crispEdges"/>
+<path d="M130 124m9 16h1v1h-1z" fill="#bcbc82" shape-rendering="crispEdges"/>
+<path d="M130 124m10 16h1v1h-1zm8 4h1v1h-1z" fill="#1d1d14" fill-opacity="0.996" shape-rendering="crispEdges"/>
+<path d="M130 124m11 16h1v1h-1zm-10 7h1v1h-1z" fill="#000000" fill-opacity="0.572" shape-rendering="crispEdges"/>
+<path d="M130 124m12 16h1v1h-1zm9 7h1v1h-1z" fill="#000000" fill-opacity="0.654" shape-rendering="crispEdges"/>
+<path d="M130 124m13 16h1v1h-1z" fill="#313122" shape-rendering="crispEdges"/>
+<path d="M130 124m14 16h1v1h-1z" fill="#dcdc99" shape-rendering="crispEdges"/>
+<path d="M130 124m8 17h1v1h-1zm8 1h1v1h-1z" fill="#777752" shape-rendering="crispEdges"/>
+<path d="M130 124m9 17h1v1h-1z" fill="#020201" fill-opacity="0.909" shape-rendering="crispEdges"/>
+<path d="M130 124m10 17h1v1h-1z" fill="#000000" fill-opacity="0.294" shape-rendering="crispEdges"/>
+<path d="M130 124m13 17h1v1h-1z" fill="#000000" fill-opacity="0.400" shape-rendering="crispEdges"/>
+<path d="M130 124m15 17h1v1h-1z" fill="#aeae79" shape-rendering="crispEdges"/>
+<path d="M130 124m6 18h1v1h-1z" fill="#d3d392" shape-rendering="crispEdges"/>
+<path d="M130 124m7 18h1v1h-1z" fill="#303021" shape-rendering="crispEdges"/>
+<path d="M130 124m8 18h1v1h-1z" fill="#000000" fill-opacity="0.678" shape-rendering="crispEdges"/>
+<path d="M130 124m9 18h1v1h-1z" fill="#000000" fill-opacity="0.074" shape-rendering="crispEdges"/>
+<path d="M130 124m14 18h1v1h-1z" fill="#000000" fill-opacity="0.203" shape-rendering="crispEdges"/>
+<path d="M130 124m15 18h1v1h-1z" fill="#010101" fill-opacity="0.878" shape-rendering="crispEdges"/>
+<path d="M130 124m5 19h1v1h-1z" fill="#909064" shape-rendering="crispEdges"/>
+<path d="M130 124m6 19h1v1h-1z" fill="#070705" fill-opacity="0.945" shape-rendering="crispEdges"/>
+<path d="M130 124m7 19h1v1h-1z" fill="#000000" fill-opacity="0.372" shape-rendering="crispEdges"/>
+<path d="M130 124m15 19h1v1h-1z" fill="#000000" fill-opacity="0.090" shape-rendering="crispEdges"/>
+<path d="M130 124m16 19h1v1h-1z" fill="#000000" fill-opacity="0.749" shape-rendering="crispEdges"/>
+<path d="M130 124m17 19h1v1h-1zm-13 1h1v1h-1z" fill="#41412d" shape-rendering="crispEdges"/>
+<path d="M130 124m18 19h1v1h-1z" fill="#e8e8a1" shape-rendering="crispEdges"/>
+<path d="M130 124m19 20h1v1h-1z" fill="#c7c78a" shape-rendering="crispEdges"/>
+<path d="M130 124m2 21h1v1h-1z" fill="#a5a573" shape-rendering="crispEdges"/>
+<path d="M130 124m3 21h1v1h-1z" fill="#10100b" fill-opacity="0.976" shape-rendering="crispEdges"/>
+<path d="M130 124m19 21h1v1h-1z" fill="#080806" fill-opacity="0.945" shape-rendering="crispEdges"/>
+<path d="M130 124m20 21h1v1h-1z" fill="#9b9b6c" shape-rendering="crispEdges"/>
+<path d="M130 124m3 22h1v1h-1z" fill="#000000" fill-opacity="0.196" shape-rendering="crispEdges"/>
+<path d="M130 124m19 22h1v1h-1z" fill="#000000" fill-opacity="0.145" shape-rendering="crispEdges"/>
+<path d="M130 124m20 22h1v1h-1z" fill="#000000" fill-opacity="0.823" shape-rendering="crispEdges"/>
+</g>
+<g data-element="5ac7bd6b-d6c4-4717-ba4b-425ea65c421a" data-figure="simple" data-bounds="562 218 141 60">
+<path d="M573 218L702 218L702 277L573 277L573 262L562 262L562 251L573 251L573 240L562 240L562 229L573 229Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M573 262L584 262L584 251L573 251M573 240L584 240L584 229L573 229" fill="none" stroke="#000000"/>
+<text x="643.5" y="235" text-anchor="middle" fill="#000000">Accounting ERP</text>
+</g>
+<g data-element="bc33ed59-afba-4e09-8c81-de603c07ecee" data-figure="simple" data-bounds="562 138 141 60">
+<path d="M573 138L702 138L702 197L573 197L573 182L562 182L562 171L573 171L573 160L562 160L562 149L573 149Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M573 182L584 182L584 171L573 171M573 160L584 160L584 149L573 149" fill="none" stroke="#000000"/>
+<text x="643.5" y="155" text-anchor="middle" fill="#000000">Partners</text>
+</g>
+<g data-element="c789c193-670f-4b30-aa0c-1ee20cb6f9bb" data-figure="simple" data-bounds="562 298 141 60">
+<path d="M573 298L702 298L702 357L573 357L573 342L562 342L562 331L573 331L573 320L562 320L562 309L573 309Z" fill="#bce5f0" stroke="#000000"/>
+<path d="M573 342L584 342L584 331L573 331M573 320L584 320L584 309L573 309" fill="none" stroke="#000000"/>
+<text x="643.5" y="315" text-anchor="middle" fill="#000000">Portfolio Repository</text>
+</g>
+<g data-link="04a94086-2920-4804-ad28-bd62c4329f6f">
+<polyline points="272.6,260 161,314.6" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="166,306.6 161,314.6 170.4,315.6" fill="#ffffff" stroke="#000000"/>
+</g>
+<g data-link="12740178-156b-4f33-9f9a-b2ba2c6d2973">
+<polyline points="265,200 161,152.9" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="170.4,151.6 161,152.9 166.2,160.7" fill="#ffffff" stroke="#000000"/>
+</g>
+<g data-link="1b73ffba-2f0b-4176-ae4e-ee309035989a">
+<polyline points="430,247.6 562,316.3" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="552.6,317.1 562,316.3 557.2,308.2" fill="#000000" stroke="#000000"/>
+<text x="504.9" y="313.3" text-anchor="middle" fill="#000000" data-label="name">Trip</text>
+</g>
+<g data-link="22222222-2222-4222-8222-222222222222">
+<polyline points="270,260 270,280 311,280 311,300" fill="none" stroke="#000000"/>
+<polyline points="306,295 311,300 316,295" fill="none" stroke="#000000"/>
+</g>
+<g data-link="8a616c46-4038-4903-8403-73a28bc37918">
+<polyline points="430,211.2 562,161.1" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="556.3,168.6 562,161.1 552.7,159.2" fill="#000000" stroke="#000000"/>
+<text x="503.1" y="207.8" text-anchor="middle" fill="#000000" data-label="name">Booking</text>
+</g>
+<g data-link="8f7fb60d-d76a-419e-b61e-347aa02633ee">
+<polyline points="260,229 160,229" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="168,224 160,229 168,234" fill="#ffffff" stroke="#000000"/>
+</g>
+<g data-link="abce6721-e871-4846-8cd8-9369f83f6b4f">
+<polyline points="310,200 310,130" fill="none" stroke="#000000"/>
+<polyline points="315,135 310,130 305,135" fill="none" stroke="#000000"/>
+</g>
+<g data-link="d7b9c782-cbf5-4406-906a-91b61117fd9a">
+<polyline points="430,239 496,239 496,237 562,237" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="554,242 562,237 554,232" fill="#000000" stroke="#000000"/>
+<text x="511" y="225" text-anchor="middle" fill="#000000" data-label="name">Invoice</text>
+</g>
+<g data-link="f20f77fc-40f7-492d-a03b-1a4630f5e580">
+<polyline points="389,200 389,130" fill="none" stroke="#000000"/>
+<polyline points="394,135 389,130 384,135" fill="none" stroke="#000000"/>
+</g>
+<g data-link="fe88491e-9297-4a81-9817-e727f802941f">
+<polyline points="419,200 486.6,91" fill="none" stroke="#000000" stroke-dasharray="3 1"/>
+<polygon points="486.6,100.4 486.6,91 478.1,95.2" fill="#ffffff" stroke="#000000"/>
+</g>
+</svg>
+      <div class="caption">After: <code>Check availability</code> is shown and connected</div>
+    </div>
+  </section>
+
+  <section id="agent">
+    <h2>7. With an AI agent</h2>
+    <p>Download <code>mlite-skill-0.1.1.zip</code> from the <a href="https://mlite-studio.github.io/cli/">download page</a> and unzip it so that its folder <code>mlite/</code> lands where your agent reads skills:</p>
+    <ul>
+      <li>Claude Code: <code>~/.claude/skills/mlite/</code></li>
+      <li>Codex and pi: <code>~/.agents/skills/mlite/</code></li>
+      <li>GitHub Copilot CLI: <code>~/.copilot/skills/mlite/</code></li>
+    </ul>
+    <p>Then ask in plain words. The skill turns the request into a small set of mlite calls.</p>
+    <div class="prompt">
+      <p><strong>“draw the Project context view of this model”</strong><br>Agent: finds the named view, then renders its ID to SVG.</p>
+      <p><strong>“list the classes in the Invoice package”</strong><br>Agent: finds the Invoice package and lists its <code>Class</code> children.</p>
+      <p><strong>“add a class Discount to the Invoice class diagram and link it to Invoice”</strong><br>Agent: finds the IDs, writes create and connect edits, saves them, and draws the result.</p>
+      <p><strong>“check this model”</strong><br>Agent: runs the model check and explains each warning that matters.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>8. Limits</h2>
+    <ul>
+      <li>Sequence, BPMN, and SysML content is read-only in this preview.</li>
+      <li>ArchiMate viewpoint diagrams are read-only; the example above edits an ordinary ArchiMate view.</li>
+      <li>Close the project in Modelio before saving.</li>
+      <li>This is preview software, not a Modelio product. Check the output and keep the project in Git.</li>
+    </ul>
+  </section>
+
+  <footer>mlite 0.1.1 · Modelio 6.2 example: <code>Discount Travel for ArchiMate/</code></footer>
+</main>
+</body>
+</html>

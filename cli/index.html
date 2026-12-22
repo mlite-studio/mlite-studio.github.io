@@ -33,6 +33,8 @@ activity diagrams and ArchiMate views and saves the edits into the project's own
 model with their diagrams, imports a code base as UML, and starts a new, empty project. It runs on your machine and
 sends nothing anywhere. It is a preview: an independent experiment, not a Modelio product.</p>
 
+<p><b>New to mlite?</b> <a href="getting-started.html">Getting started in 10 minutes</a>: open, draw, check and edit a Modelio example project, UML and ArchiMate, with the command line and with an AI agent.</p>
+
 <p><b>What is new and what it cannot do yet</b>: the
 <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/tag/cli-v0.1.1">release notes of 0.1.1</a>
 (earlier versions: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases">all releases</a>).</p>
@@ -88,12 +90,25 @@ mlite render "path/to/project" "Root/pkg/My diagram" -o diagram.svg</code></pre>
 run <code>mlite save</code>; keep a copy or a Git commit before you do.</p>
 
 <h2>With an AI agent: the mlite skill</h2>
-<p>The mlite skill teaches an agent (Claude Code, and other agents that read skills) to use this command line: how
-to explore a model, draw a diagram, edit in small checked steps and save. With <code>mlite</code> on the
-<code>PATH</code>, install the skill and ask the agent to look at, check or draw a Modelio diagram.</p>
-<p><b>The skill is not published yet.</b> It is part of mlite's source, which is private, and it is not among these
-downloads. Until it is offered here, an agent can still use mlite on its own: tell it to run
-<code>mlite --help</code> first.</p>
+<p>The mlite skill teaches an agent (Claude Code, Codex, pi, GitHub Copilot CLI and other agents that read skills)
+to use this command line: how to explore a model, draw a diagram, edit in small checked steps and save. Put
+<code>mlite</code> on the <code>PATH</code>, install the skill once, and ask the agent to look at, check or draw a
+Modelio diagram.</p>
+<table>
+<tr><th>Download</th><th>SHA-256</th></tr>
+<tr><td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.1/mlite-skill-0.1.1.zip">mlite-skill-0.1.1.zip</a><br>28 kB</td>
+<td class="sum">1916295aa4078d52815c5a936a72fa781291acfa5efb218dd33a983dc70472cb</td></tr>
+</table>
+<p>The zip holds one folder, <code>mlite/</code>. Unzip it into your agent's skills folder (for one project only,
+into the project's own skills folder instead):</p>
+<pre><code># Claude Code (project: .claude/skills/)
+unzip mlite-skill-0.1.1.zip -d ~/.claude/skills
+# Codex and pi (project: .agents/skills/)
+unzip mlite-skill-0.1.1.zip -d ~/.agents/skills
+# GitHub Copilot CLI (project: .github/skills/)
+unzip mlite-skill-0.1.1.zip -d ~/.copilot/skills</code></pre>
+<p>Check the zip against its SHA-256 above first. Then restart the agent; the skill is used when you ask about a
+Modelio model or diagram.</p>
 
 <h2>Terms</h2>
 <p>Free to use for evaluation, including through an AI agent; no redistribution, no modification:
