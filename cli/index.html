@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-cli" content="0.1.0">
+<meta name="mlite-cli" content="0.1.1">
 <title>mlite command line · preview</title>
 <style>
   body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; background: #fff;
@@ -23,7 +23,7 @@
 </head>
 <body>
 <p class="note"><a href="../">mlite studio</a> · command line</p>
-<h1>mlite command line 0.1.0 · preview</h1>
+<h1>mlite command line 0.1.1 · preview</h1>
 
 <p>mlite reads, checks and draws Modelio Open Source 6.2 projects without Modelio running. Point it at a Modelio
 project folder (a Git clone of one fragment or several) or at an mlite exchange file: it lists and finds elements,
@@ -34,46 +34,46 @@ anywhere. It is a preview: an independent experiment, not a Modelio product.</p>
 
 <h2>Download</h2>
 <p>One program, three builds. Check the one you take against
-<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/SHA256SUMS">SHA256SUMS</a>.</p>
+<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.1/SHA256SUMS">SHA256SUMS</a>.</p>
 <table>
 <tr><th>System</th><th>Download</th><th>SHA-256</th></tr>
 <tr><td>macOS on Apple silicon</td>
-<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/mlite-0.1.0-macos-arm64.tar.gz">mlite-0.1.0-macos-arm64.tar.gz</a><br>2.1 MB</td>
-<td class="sum">d6ee3f0f60fd0395249188e7a7dd891b5284663fa7865c8d1ad64e1dfb028322</td></tr>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.1/mlite-0.1.1-macos-arm64.tar.gz">mlite-0.1.1-macos-arm64.tar.gz</a><br>2.7 MB</td>
+<td class="sum">1ffbaa724c1478f26986b592b59599e568de8dd5ce12aabc2e185e2858182927</td></tr>
 <tr><td>Windows x86-64<br><span class="note">preview, untested on Windows</span></td>
-<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/mlite-0.1.0-windows-x86_64.zip">mlite-0.1.0-windows-x86_64.zip</a><br>2.5 MB</td>
-<td class="sum">1e6b20274480567ccac7efadac951c41c10b6bf66000f92fadeec2f767d58ab3</td></tr>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.1/mlite-0.1.1-windows-x86_64.zip">mlite-0.1.1-windows-x86_64.zip</a><br>3.2 MB</td>
+<td class="sum">a290ed845ee4155bb76d68bb4477c25f0807acec24c008902e622a67aa87533d</td></tr>
 <tr><td>Linux, and anything else that runs Node 22 or later</td>
-<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/mlite-0.1.0-wasm.zip">mlite-0.1.0-wasm.zip</a><br>1.4 MB</td>
-<td class="sum">481c660dd69496ed9851f9b9034879c3c11bb7faaad75dbd944cc06d61bab5aa</td></tr>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.1/mlite-0.1.1-wasm.zip">mlite-0.1.1-wasm.zip</a><br>1.6 MB</td>
+<td class="sum">5831440c228d28ce2aed3ef3385a69026b89dc7885842a3ffa4efc26dc012012</td></tr>
 </table>
 <p class="note">Each archive holds the program, its terms (LICENSE.txt) and the third-party notices (NOTICES.txt).
-The same install steps as text: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.0/INSTALL.md">INSTALL.md</a>.</p>
+The same install steps as text: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.1.1/INSTALL.md">INSTALL.md</a>.</p>
 
 <h2>Install and run</h2>
 <p><b>Check the download</b> (in the folder that holds it and SHA256SUMS):</p>
 <pre><code>shasum -a 256 -c SHA256SUMS --ignore-missing      # macOS and Linux (sha256sum -c works too)
-Get-FileHash mlite-0.1.0-windows-x86_64.zip   # Windows PowerShell: compare with SHA256SUMS</code></pre>
+Get-FileHash mlite-0.1.1-windows-x86_64.zip   # Windows PowerShell: compare with SHA256SUMS</code></pre>
 
 <p><b>macOS</b> (Apple silicon). The program is signed ad hoc only, not notarised by Apple, so remove the download mark before the first run:</p>
-<pre><code>tar xzf mlite-0.1.0-macos-arm64.tar.gz
-xattr -d com.apple.quarantine mlite-0.1.0-macos-arm64/mlite 2&gt;/dev/null
-mkdir -p ~/.local/bin &amp;&amp; cp mlite-0.1.0-macos-arm64/mlite ~/.local/bin/   # any folder on your PATH
+<pre><code>tar xzf mlite-0.1.1-macos-arm64.tar.gz
+xattr -d com.apple.quarantine mlite-0.1.1-macos-arm64/mlite 2&gt;/dev/null
+mkdir -p ~/.local/bin &amp;&amp; cp mlite-0.1.1-macos-arm64/mlite ~/.local/bin/   # any folder on your PATH
 mlite --version</code></pre>
 
-<p><b>Windows</b> (preview). Unzip <code>mlite-0.1.0-windows-x86_64.zip</code>, put <code>mlite.exe</code> in a
+<p><b>Windows</b> (preview). Unzip <code>mlite-0.1.1-windows-x86_64.zip</code>, put <code>mlite.exe</code> in a
 folder on your <code>PATH</code>, and run <code>mlite --version</code> in PowerShell or the Command Prompt.
 SmartScreen may warn about an unknown publisher: the program is not signed. It was built on a Mac and has not been
 run on Windows by us yet; please tell us what works and what does not (below).</p>
 
 <p><b>Linux and other systems</b> (WebAssembly, needs Node 22 or later). Keep <code>mlite.wasm</code> beside
 <code>mlite.mjs</code>:</p>
-<pre><code>unzip mlite-0.1.0-wasm.zip &amp;&amp; cd mlite-0.1.0-wasm
+<pre><code>unzip mlite-0.1.1-wasm.zip &amp;&amp; cd mlite-0.1.1-wasm
 node mlite.mjs --version
 printf '#!/bin/sh\nexec node "%s/mlite.mjs" "$@"\n' "$PWD" &gt; ~/.local/bin/mlite &amp;&amp; chmod +x ~/.local/bin/mlite</code></pre>
 <p>It is the same program as the native ones and gives the same output, a little slower.</p>
 
-<p><b>First steps.</b> <code>mlite --version</code> prints <code>mlite 0.1.0 (&lt;commit&gt;)</code>;
+<p><b>First steps.</b> <code>mlite --version</code> prints <code>mlite 0.1.1 (&lt;commit&gt;)</code>;
 <code>mlite --help</code> lists every verb and option.</p>
 <pre><code>mlite open   "path/to/project"                 # what is in it
 mlite check  "path/to/project"                 # Modelio's rules; exit 1 on an error

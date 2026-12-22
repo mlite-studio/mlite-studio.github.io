@@ -1690,18 +1690,18 @@ Runtimes linked into the programs
 Besides the crates, the toolchains link these runtime libraries into the programs,
 under their own licences:
 
-- The Rust standard library (in mlite, mlite.exe, mlite.wasm): MIT OR Apache-2.0, with parts under the licences its copyright file names
-- mingw-w64 runtime (in mlite.exe): ZPL-2.1, with parts in the public domain or under BSD-style licences
-- winpthreads (in mlite.exe): MIT
-- LLVM libunwind (in mlite.exe): Apache-2.0 WITH LLVM-exception
-- Zig's compiler_rt and C library parts (in mlite.exe): MIT
+- The Rust standard library (in mlite, mlite-facts-cargo, mlite.exe, mlite-facts-cargo.exe, mlite.wasm): MIT OR Apache-2.0, with parts under the licences its copyright file names
+- mingw-w64 runtime (in mlite.exe, mlite-facts-cargo.exe): ZPL-2.1, with parts in the public domain or under BSD-style licences
+- winpthreads (in mlite.exe, mlite-facts-cargo.exe): MIT
+- LLVM libunwind (in mlite.exe, mlite-facts-cargo.exe): Apache-2.0 WITH LLVM-exception
+- Zig's compiler_rt and C library parts (in mlite.exe, mlite-facts-cargo.exe): MIT
 - wasi-libc (in mlite.wasm): Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT; parts MIT (musl), BSD-2-Clause (cloudlibc), CC0 (dlmalloc)
 
 ==============================================================================
 
 Runtime: The Rust standard library
 Licence: MIT OR Apache-2.0, with parts under the licences its copyright file names
-In: mlite, mlite.exe, mlite.wasm
+In: mlite, mlite-facts-cargo, mlite.exe, mlite-facts-cargo.exe, mlite.wasm
 Source: https://github.com/rust-lang/rust (rustc 1.100.1 (20ddd0171 2026-11-25))
 
 --- COPYRIGHT-library.html, as text
@@ -29566,7 +29566,7 @@ DEALINGS IN THE SOFTWARE.
 
 Runtime: mingw-w64 runtime
 Licence: ZPL-2.1, with parts in the public domain or under BSD-style licences
-In: mlite.exe
+In: mlite.exe, mlite-facts-cargo.exe
 Source: https://www.mingw-w64.org/ (as bundled with zig 0.17.1)
 
 --- COPYING
@@ -29619,7 +29619,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Runtime: winpthreads
 Licence: MIT
-In: mlite.exe
+In: mlite.exe, mlite-facts-cargo.exe
 Source: https://www.mingw-w64.org/ (as bundled with zig 0.17.1)
 
 --- winpthreads/mutex.c, its licence comment
@@ -29649,7 +29649,7 @@ DEALINGS IN THE SOFTWARE.
 
 Runtime: LLVM libunwind
 Licence: Apache-2.0 WITH LLVM-exception
-In: mlite.exe
+In: mlite.exe, mlite-facts-cargo.exe
 Source: https://github.com/llvm/llvm-project (as bundled with zig 0.17.1)
 
 --- LICENSE.TXT
@@ -29970,7 +29970,7 @@ THE SOFTWARE.
 
 Runtime: Zig's compiler_rt and C library parts
 Licence: MIT
-In: mlite.exe
+In: mlite.exe, mlite-facts-cargo.exe
 Source: https://ziglang.org/ (zig 0.17.1)
 
 --- LICENSE
