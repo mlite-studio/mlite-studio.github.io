@@ -46,7 +46,7 @@
     <p>mlite reads Modelio 6.2 projects without opening Modelio.</p>
     <p>It draws diagrams and checks common model problems.</p>
     <p>It can edit supported parts of a project; this is a preview, not a Modelio product.</p>
-    <p>Install mlite 0.1.1 and put it on your <code>PATH</code>: <a href="https://mlite-studio.github.io/cli/">mlite command line</a>.</p>
+    <p>Install mlite 0.1.2 and put it on your <code>PATH</code>: <a href="https://mlite-studio.github.io/cli/">mlite command line</a>.</p>
     <pre><code>$ mlite --help</code></pre>
     <pre class="out"><code>usage: mlite &lt;verb&gt; &lt;source&gt; [options]
   mlite open &lt;source&gt;                     summary: counts, skipped content, diagrams
@@ -651,7 +651,7 @@ mlite save ... files=3 not_written=0</code></pre>
 
   <section id="agent">
     <h2>7. With an AI agent</h2>
-    <p>Download <code>mlite-skill-0.1.1.zip</code> from the <a href="https://mlite-studio.github.io/cli/">download page</a> and unzip it so that its folder <code>mlite/</code> lands where your agent reads skills:</p>
+    <p>Download <code>mlite-skill-0.1.2.zip</code> from the <a href="https://mlite-studio.github.io/cli/">download page</a> and unzip it so that its folder <code>mlite/</code> lands where your agent reads skills:</p>
     <ul>
       <li>Claude Code: <code>~/.claude/skills/mlite/</code></li>
       <li>Codex and pi: <code>~/.agents/skills/mlite/</code></li>
@@ -669,14 +669,14 @@ mlite save ... files=3 not_written=0</code></pre>
   <section id="limits">
     <h2>8. Limits</h2>
     <ul>
-      <li>Sequence, BPMN, and SysML content is read-only in this preview.</li>
+      <li>BPMN and SysML content is read-only in this preview. Sequence diagrams can be edited in part: lifelines, messages and executions, not fragments (loops, alternatives).</li>
       <li>ArchiMate viewpoint diagrams are read-only; the example above edits an ordinary ArchiMate view.</li>
       <li>Close the project in Modelio before saving.</li>
       <li>This is preview software, not a Modelio product. Check the output and keep the project in Git.</li>
     </ul>
   </section>
 
-  <footer>mlite 0.1.1 · Modelio 6.2 example: <code>Discount Travel for ArchiMate/</code></footer>
+  <footer>mlite 0.1.2 · Modelio 6.2 example: <code>Discount Travel for ArchiMate/</code></footer>
 </main>
 </body>
 </html>
