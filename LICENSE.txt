@@ -5,16 +5,20 @@ Copyright (c) 2026 SOFTEAM. All rights reserved.
 mlite studio is a preview: an independent experiment, not a Modelio product. These terms cover the app published
 at https://mlite-studio.github.io (index.html and the WebAssembly in it).
 
-1. Use. You may open and use the app, free of charge, to evaluate it, including on your own models.
+1. Use. You may open and use the app, free of charge, to try it, including on your own models.
 2. Your data. The app runs entirely in your browser. It sends no model, file or usage data anywhere; what you open
    stays on your machine.
-3. Restrictions. You may not copy, redistribute, sell, host or modify the app, and you may not decompile,
-   disassemble or reverse engineer it, except as far as the law that applies to you allows it.
-4. Preview. Features may change or disappear without notice. The app may contain errors: keep a copy of any model
+3. Links, not copies. You may send anyone the link https://mlite-studio.github.io. You may not distribute the app: not
+   copy it for others, publish it elsewhere, sell it or include it in a service or a product. For anything else, ask
+   SOFTEAM first.
+4. Your content. The models, texts and pictures you use with the app remain yours or their owners'.
+5. Not included. The source code is not provided. You may not modify the app, and you may not decompile, disassemble
+   or reverse engineer it, except as far as the law that applies to you allows it.
+6. Preview. Features may change or disappear without notice. The app may contain errors: keep a copy of any model
    before you save into it.
-5. No warranty. The app is provided "as is", without warranty of any kind. To the extent the law allows, the
+7. No warranty. The app is provided "as is", without warranty of any kind. To the extent the law allows, the
    authors are not liable for any damage arising from its use.
-6. Third-party software. The app contains open-source software under its own licences, listed with their full
+8. Third-party software. The app contains open-source software under its own licences, listed with their full
    texts in NOTICES.txt. Nothing in these terms limits your rights under those licences.
 
 Modelio is a trademark of its owner; mlite studio is not affiliated with or endorsed by it.
