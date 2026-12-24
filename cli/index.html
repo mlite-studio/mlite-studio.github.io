@@ -88,6 +88,10 @@ mlite find   "path/to/project" --kind Class
 mlite render "path/to/project" "Root/pkg/My diagram" -o diagram.svg</code></pre>
 <p>The project folder is the one that holds <code>data/fragments/</code>. mlite never changes a project unless you
 run <code>mlite save</code>; keep a copy or a Git commit before you do.</p>
+<p><b>Warning: do not move or copy elements between fragments with 0.1.2.</b> In a project with several fragments,
+<code>reparent</code> or <code>clone</code> into another fragment puts the element's file where Modelio does not find it.
+Inside one fragment both work. If you did it, see
+<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/tag/cli-v0.1.2">the release notes of 0.1.2</a>.</p>
 
 <h2>With an AI agent: the mlite skill</h2>
 <p>The mlite skill teaches an agent (Claude Code, Codex, pi, GitHub Copilot CLI and other agents that read skills)
