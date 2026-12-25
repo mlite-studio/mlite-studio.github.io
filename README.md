@@ -9,32 +9,28 @@ changes back into the project. **Open it: <https://mlite-studio.github.io>**
 
 Work on a copy of your project or in a Git clone, and look at your diagrams in Modelio after a first save.
 
-## New in 0.8
+## New in 0.9
 
-- **Start a real Modelio project.** *More*, then **New project...**: it has a UML model, an ArchiMate model and a profile of your own, as
-  Modelio makes them. The first save asks for an empty folder. **Save as...** writes a copy of the project you opened, with your changes, into another
-  empty folder; the first one is not touched. Both need Chrome or Edge. When Save is grey, it now says why.
-- **Guided tours, made and presented in the app.** Click a box, choose **Tours**, then **New tour**, and type what somebody should
-  know about it; go on with the next box. Saving keeps the tour as a small file beside your project; the model is not
-  touched. **Present** (or the key P) fills the screen with the diagram and your words; the arrow keys go on, Escape ends it.
-  Without a tour it shows the diagrams of a package one after the other.
-- **Class diagrams are edited, not only shown**: the palette has 48 of Modelio's 55 tools, with Modelio's names and order: signals,
-  abstractions, imports, association classes, associations between three classes and more, templates, objects,
-  collaborations, and the interfaces of a port.
-- **Constraints, documents and links to a related diagram** on every UML diagram; a double click on such a link opens the diagram.
-- **The ArchiMate palette is grouped by layer**, and each group folds.
-- **A line you bend stays bent in Modelio**, also on a diagram that sets its lines to straight.
-- Right-angled lines, long pool names and overlapping boxes are drawn as Modelio draws them.
-- Types are found among all types of a large model.
+- **Every tool tells what it does.** Rest the pointer on a tool of the palette: a small box shows its name, what it makes and
+  how to use it. It also comes with the Tab key, and with a long press on a tablet. While you hold a tool, how to use it stands at the bottom of
+  the window.
+- **Free drawings on every kind of diagram you can edit**: rectangles, ellipses, texts, formatted texts, images and lines, to point at something or to
+  frame a part of the diagram. They are the last group of the palette, *Free drawing*, named *Drawings* or
+  *Annotations* on some diagrams; a SysML diagram has four of the six.
+- **An ArchiMate part for a project that has none.** Right-click the project at the top of the tree: **Sub-projects**, then **ArchiMate sub-project**.
+  It comes with a model, its folders and a viewpoint, as Modelio makes it. Right-click it to add another model or viewpoint.
+
+New in 0.8: a real Modelio project started in the app, **Save as...**, guided tours made and presented in the app, class diagrams
+edited with 48 of Modelio's 55 tools, the ArchiMate palette by layer, and bends that stay in Modelio.
 
 ### Did you change a project with 0.7 or earlier? Please check
 
 Do this **before** you save the project in Modelio, and keep your copy or your Git history.
 
 - **0.7 and earlier: lines you bent.** On a diagram that sets its lines to straight, mostly use case diagrams, Modelio draws them
-  straight, and its next save drops the bends. Bend such a line again in 0.8, then save.
+  straight, and its next save drops the bends. Bend such a line again in this version, then save.
 - **0.6 and earlier: a «satisfy» line on an ArchiMate view.** If you dragged one onto a view, Modelio stops reading the view there,
-  and loses every line after it when it saves. Open the project in 0.8: the checks at the bottom right name each such view
+  and loses every line after it when it saves. Open the project in this version: the checks at the bottom right name each such view
   (`CHK-21`). Move a box of that view a little, then save. Lines that Modelio has already lost do not come back.
 - **0.6: a class moved to another package, in a project with objects.** Objects that stayed in the old package lost their
   class. Look at them, and give them their class again in Modelio, or take the file back from Git.
