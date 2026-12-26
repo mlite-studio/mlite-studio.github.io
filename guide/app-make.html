@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-diagram">Make a diagram</h1>
+<p><b>What you get:</b> a new diagram in your model, with boxes and lines.</p>
+<p><b>Before you start:</b> open <a href="https://mlite-studio.github.io">https://mlite-studio.github.io</a> in Chrome or Edge. It starts on a new project, named <i>New model</i>: use that, or
+<a href="app-look.html">open your own</a>. Nothing is written on your disk until you <a href="#keep-it">save</a>, so try freely.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/new-project.jpg" aria-label="A new project named Sleigh garage: the actor Santa on its ArchiMate view, a class diagram in its yellow folder, then a save into an empty folder"><source src="img/new-project.mp4" type="video/mp4"></video><figcaption>Film: A new project named Sleigh garage: the actor Santa on its ArchiMate view, a class diagram in its yellow folder, then a save into an empty folder.</figcaption></figure>
+<p>To give your project a name of its own, choose <b>New project...</b> in the menu <b>More</b>, and type it.</p>
+<h2 id="1-start-the-diagram">1. Start the diagram</h2>
+<ol>
+<li>In the tree on the left, right-click the package that will hold the diagram. In a new project it is the yellow folder with the project's name
+in small letters: <i>new model</i>.</li>
+<li>Choose <b>Create diagram</b>, then the kind of diagram.</li>
+<li>Type a name and press Enter.</li>
+<li>Click the new diagram in the tree to open it. It is empty. The tools beside it, the <b>palette</b>, are the tools for this kind.</li>
+</ol>
+<p>An ArchiMate view starts from a <i>viewpoint</i>, not from a package. A new project has one, with an empty view in it: <a href="app-archimate.html">make an ArchiMate view</a>.
+An older project may have no ArchiMate part. Right-click the project at the top of the tree: <b>Sub-projects</b>, then <b>ArchiMate sub-project</b>. It comes whole, with a model, its folders and a
+viewpoint with an empty view. Right-click it to add another <b>Model</b> or <b>View point</b>.</p>
+<h2 id="2-add-a-box">2. Add a box</h2>
+<ol>
+<li>Click a tool in the palette. The tools are small pictures: hold the pointer on one, and it says its name, what it makes and how to use it.
+On a tablet, hold your finger on it; with the keyboard, move to it with Tab. While you hold a tool, the line of text at the bottom says what to do.</li>
+<li>Click on an empty place of the diagram, white or grey. The very first box goes to the top left corner. The next ones stay where you click.</li>
+<li>Type the name and press Enter.</li>
+</ol>
+<p class="picture"><a href="img/app-tool.png"><img src="img/app-tool.png" alt="The pointer on the tool Composition: a small window beside the palette says its name, that it makes a UML association whose first end is the whole, and to click the whole, then its part" width="700" height="330" loading="lazy"></a></p>
+<p>Click inside a box that can hold others, such as a package, and the new box belongs to it. The outer box grows when it has no room.</p>
+<h2 id="3-draw-a-line">3. Draw a line</h2>
+<ol>
+<li>Click a line tool in the palette.</li>
+<li>Click the box where the line starts, then the box where it ends.</li>
+</ol>
+<p>Not every line can join every box. A box that cannot take the line gets a red frame, and the line of text at the bottom says why.
+Press Escape to put the tool away.</p>
+<h2 id="4-go-on-from-a-box">4. Go on from a box</h2>
+<p>The quick way to draw: the next box and its line in one go.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/draw-on.jpg" aria-label="A class diagram: from the blue handle of Santa&#x27;s list a line is pulled to an empty place, Association to Class is chosen and the new class is named; the key N adds another beside it; a line pulled to Flying reindeer becomes an association"><source src="img/draw-on.mp4" type="video/mp4"></video><figcaption>Film: A class diagram: from the blue handle of Santa&#x27;s list a line is pulled to an empty place, Association to Class is chosen and the new class is named; the key N adds another beside it; a line pulled to Flying reindeer becomes an association.</figcaption></figure>
+<ol>
+<li>Click a box. A small blue handle with an arrow appears beside it.</li>
+<li>Pull a line from the handle:
+<ul>
+<li><b>to an empty place</b>: choose what comes next, such as <i>Sequence Flow to Task</i> or <i>Association to Class</i>, and type its name;</li>
+<li><b>to another box</b>: choose the line. When only one line fits, you get it at once.</li>
+</ul></li>
+<li>To go on without the mouse, press <b>N</b>. The new box goes beside the chosen one, where nothing is in the way. A click on the handle does the same.</li>
+</ol>
+<p>The likeliest choices come first: what your diagram already has, then what is usual for its kind. <b>More</b> has all the others. Escape, or a click beside the menu, makes nothing. One undo takes back the box
+and its line together; the name you typed is a step of its own on most diagrams.</p>
+<p>No handle? No line can start at this box (a BPMN end event), or it is a sequence diagram: its messages have <a href="app-sequence.html">tools of their own</a>. To put the new box inside a package that does not hold the first one, use the palette.</p>
+<h2 id="5-take-a-step-back">5. Take a step back</h2>
+<p>The curved arrows at the top undo and redo each step (Ctrl+Z and Ctrl+Y; Cmd on a Mac).</p>
+<h2 id="keep-it">Keep it</h2>
+<p>Click the floppy disk at the top left, or press Ctrl+S (Cmd+S on a Mac).</p>
+<ul>
+<li><b>You opened a project folder</b>: your changes go into it. More: <a href="app-save.html">save</a>.</li>
+<li><b>You began a new project</b>: the browser asks for a folder. Choose an empty one, or make one in that window. The app writes a whole Modelio project into it: Modelio 6.2
+opens it. From then on, Save writes there. A folder that is not empty is refused, and nothing is written.</li>
+<li><b>You use Safari or Firefox</b>: they cannot write into a folder. Your browser downloads the project as one file, <code>New model.mlite</code>. You can look at it, send it, and
+<a href="app-phone.html">read it on a phone</a>, but not change it. To go on drawing another day, choose also <b>Export exchange file</b> in the menu <b>More</b>, and open that file next time.</li>
+</ul>
+<p>Save before you close the page. If you forget, the app <a href="app-save.html#changes-you-did-not-save">offers your changes</a> the next time you start it.</p>
+<h2 id="now-choose-your-kind">Now choose your kind</h2>
+<p>Each page makes one small diagram from an empty package, with a short film.</p>
+<div class="wide"><table>
+<thead><tr><th>Diagram</th><th>It shows</th></tr></thead>
+<tbody>
+<tr><td data-head="Diagram"><a href="app-class.html">Class diagram</a></td><td data-head="It shows">the things in a system, and their links</td></tr>
+<tr><td data-head="Diagram"><a href="app-use-case.html">Use case diagram</a></td><td data-head="It shows">who does what with a system</td></tr>
+<tr><td data-head="Diagram"><a href="app-deployment.html">Deployment diagram</a></td><td data-head="It shows">which machine runs what</td></tr>
+<tr><td data-head="Diagram"><a href="app-state-machine.html">State machine diagram</a></td><td data-head="It shows">the life of one thing</td></tr>
+<tr><td data-head="Diagram"><a href="app-activity.html">Activity diagram</a></td><td data-head="It shows">a piece of work, step by step</td></tr>
+<tr><td data-head="Diagram"><a href="app-sequence.html">Sequence diagram</a></td><td data-head="It shows">who says what to whom, in order</td></tr>
+<tr><td data-head="Diagram"><a href="app-archimate.html">ArchiMate view</a></td><td data-head="It shows">people, software, machines and reasons</td></tr>
+</tbody>
+</table></div>
+<p>A BPMN process or collaboration has <a href="app-bpmn.html">a page of its own</a>. So do the <a href="app-sysml.html">SysML diagrams</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>There is no Create diagram in the menu</b>: you clicked the project or a diagram. Right-click a package (a yellow folder) under it.</li>
+<li><b>Nothing happens when you click a box</b>: a tool is still active. Press Escape.</li>
+<li><b>The line at the bottom says "refused"</b>: the reason follows.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-look.html">← Look around in the app</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-phone.html">Read a model on a phone →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

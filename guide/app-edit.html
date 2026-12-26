@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Change a diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="change-a-diagram">Change a diagram</h1>
+<p><b>What you get:</b> boxes moved, one or many, names changed, boxes taken away, in the app.</p>
+<p><b>Before you start:</b> open a diagram (<a href="app-look.html">how</a>). Here it is <i>Letters and presents</i>. Nothing is written in your files
+until you <a href="app-save.html">save</a>, so try freely.</p>
+<p class="picture"><a href="img/app-edit.png"><img src="img/app-edit.png" alt="The diagram after some changes: the box Toy is lower, another class is now also named Toy, and the checks on the right give two warnings about the name" width="960" height="600" loading="lazy"></a></p>
+<h2 id="move-resize-rename">Move, resize, rename</h2>
+<ol>
+<li><b>Move</b>: drag a box. Its lines follow. A box inside a package stops at the edge of the package.</li>
+<li><b>Resize</b>: click a box, then drag the small square at its bottom right corner.</li>
+<li><b>Rename</b>: double-click the box, type the name, press Enter. Escape keeps the old name.</li>
+</ol>
+<p>Lines, zoom and the button that places all boxes for you: <a href="app-layout.html">make a diagram easy to read</a>.</p>
+<h2 id="add-something">Add something</h2>
+<p>Click a tool in the palette, then click the diagram: <a href="app-make.html">make a diagram</a>. To show an element that the model already has,
+drag it from the tree to the diagram.</p>
+<p>To go on from a box you have, pull a line from its blue handle, or press N: <a href="app-make.html#4-go-on-from-a-box">the next box and its line in one go</a>.</p>
+<h2 id="several-boxes-at-once">Several boxes at once</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/several.jpg" aria-label="A class diagram: a frame is dragged round four boxes, they are moved together, one more box is added with a click, the arrow keys move them, and all are taken off the diagram and brought back by one undo"><source src="img/several.mp4" type="video/mp4"></video><figcaption>Film: A class diagram: a frame is dragged round four boxes, they are moved together, one more box is added with a click, the arrow keys move them, and all are taken off the diagram and brought back by one undo.</figcaption></figure>
+<ol>
+<li><b>Choose them</b>: press on empty ground and drag a frame round the boxes. It takes those that are wholly inside. Or click one, then hold Ctrl (Cmd on a Mac) and click the others. A second click takes a box out again.</li>
+<li><b>Move them</b>: drag one of them, or press an arrow key. They keep their distances, and the lines between them keep their shape.</li>
+<li><b>Put them in order</b>: align them, space them evenly, give them one size or tidy them, with the buttons on the right: <a href="app-layout.html#put-some-boxes-in-order">how</a>.</li>
+<li><b>Hide or delete them</b>: press Delete, or right-click one of them. <i>Delete selection</i> asks once, and says how many.</li>
+</ol>
+<p>Each step is one undo. <a href="app-drawings.html">Free drawings</a> can be among them. Ctrl+A, or a right-click on empty ground and <b>Select all</b>, chooses all; Escape none.</p>
+<ul>
+<li><b>No empty ground</b>, inside a package or on lanes? Hold Shift and drag: the frame may then begin on a box.</li>
+<li><b>Nothing moved, and the bottom line names one box</b>: that one cannot go along, so all stay. A port, for example, stays on the border of
+its box: choose the box too.</li>
+</ul>
+<p>On a tablet, a finger chooses one box at a time.</p>
+<h2 id="undo">Undo</h2>
+<p>The curved arrows at the top undo and redo each change, back to how you opened the model. Keys: Ctrl+Z and Ctrl+Y (Cmd on a Mac).</p>
+<h2 id="hide-or-delete">Hide or delete</h2>
+<p>These are not the same:</p>
+<ul>
+<li><b>Mask selection</b> takes the box off this diagram. Right-click the box to find it, or press the Delete key. The element stays in the model. To
+show it again, drag it from the tree to the diagram.</li>
+<li><b>Delete selection</b> removes the element from the model, and so from every diagram. It is in the same menu, or press Shift+Delete, which asks first.</li>
+</ul>
+<h2 id="the-checks">The checks</h2>
+<p>After each change, the app looks for mistakes and lists them at the bottom right. Click one to go to its element. In the
+picture, two classes have the same name. A warning does not stop you. An error means that the model makes no sense, for example a
+class that is a kind of itself. <a href="cli-check.html">More about the checks</a>.</p>
+<p>One warning has a button that mends it: <a href="app-sequence.html#a-frame-saved-with-version-05">a frame whose parts were saved in the wrong order</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>Nothing happens when you click a box</b>: a tool is still active. Press Escape.</li>
+<li><b>The bottom line says "refused"</b>: the reason follows. <code>read-only</code> means that mlite cannot change this kind of diagram.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-impact.html">← See what a change would hit, in the app</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-layout.html">Make a diagram easy to read →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

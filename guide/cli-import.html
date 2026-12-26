@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Import code · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="import-code">Import code</h1>
+<p><b>What you get:</b> a diagram of the parts of a program and of what each part needs.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. mlite does not read program code itself. Another small program, a
+<b>plugin</b>, reads the code and writes a list of its parts. There is one plugin today, for the language Rust.</p>
+<h2 id="1-get-the-list-of-parts">1. Get the list of parts</h2>
+<p>For a Rust project, the plugin <code>mlite-facts-cargo</code> makes the list. It comes with the downloads for macOS and Windows.
+It needs <code>cargo</code>, the build tool of Rust:</p>
+<pre><code>mlite-facts-cargo path/to/your/rust-project &gt; facts.json</code></pre>
+<p>No Rust project? Save this list by hand as <code>facts.json</code>. It describes the software of a sleigh in three parts:</p>
+<pre><code>{
+  "format": "mlite-code-facts",
+  "version": 1,
+  "tool": {"name": "by-hand", "version": "1"},
+  "units": [
+    {"key": "demo:autopilot", "name": "autopilot", "kind": "crate"},
+    {"key": "demo:star-map", "name": "star-map", "kind": "crate"},
+    {"key": "demo:chimney-finder", "name": "chimney-finder", "kind": "crate"}
+  ],
+  "dependencies": [
+    {"from": "demo:autopilot", "to": "demo:star-map", "kind": "normal"},
+    {"from": "demo:autopilot", "to": "demo:chimney-finder", "kind": "normal"}
+  ]
+}</code></pre>
+<h2 id="2-make-a-model-from-it">2. Make a model from it</h2>
+<pre><code>mlite new sleigh-code
+mlite import sleigh-code --facts facts.json --diagram "Parts" -o parts.jsonl
+mlite save sleigh-code --apply parts.jsonl</code></pre>
+<p><code>import</code> writes the changes into the file <code>parts.jsonl</code>. <code>save</code> puts them in the model.</p>
+<h2 id="3-look-at-it">3. Look at it</h2>
+<pre><code>mlite render sleigh-code "sleigh-code/sleigh-code/Parts" -o parts.svg</code></pre>
+<p class="picture"><a href="img/parts.png"><img src="img/parts.png" alt="Three components: dashed arrows go from autopilot to star-map and to chimney-finder" width="294" height="220" loading="lazy"></a></p>
+<p>Each part is a component. An arrow points to what is needed.</p>
+<h2 id="when-the-code-changes">When the code changes</h2>
+<p>Make the list again and run <code>import</code> and <code>save</code> again on the same model. New parts are added. Parts that are gone are only
+named in the report: mlite deletes nothing. When nothing changed, the report says so:</p>
+<pre><code>mlite import sleigh-code --facts facts.json --diagram "Parts"</code></pre>
+<pre class="out"><code>kept 5</code></pre>
+<p>Each element has a note <code>code path: ...</code>. mlite uses it to know which part is which, so do not change it.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>mlite-facts-cargo</code> ends with an error</b>: run <code>cargo metadata</code> in your project. The plugin needs it to work.</li>
+<li><b>Your language is not Rust</b>: any program can write the list. The file <code>facts.json</code> above describes it.</li>
+<li><b>Too many boxes</b>: put the parts in groups with <code>--groups</code>. See <code>mlite help import</code>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-new.html">← Start a new model</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-look.html">Look at a model →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

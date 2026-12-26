@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Use an AI agent · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="use-an-ai-agent">Use an AI agent</h1>
+<p><b>What you get:</b> an AI agent that can read, check, draw and change your Modelio models when you ask it in plain words.</p>
+<p>An AI agent is a program such as Claude Code, Codex, pi or GitHub Copilot CLI: you write what you want, and it runs commands for
+you. The <b>mlite skill</b> is a small folder of instructions that teaches it how to use mlite.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a> so that <code>mlite --version</code> works in your terminal. You also need an agent
+that can use skills.</p>
+<h2 id="1-install-the-skill">1. Install the skill</h2>
+<ol>
+<li>Download <code>mlite-skill-0.3.0.zip</code> (or the newest version) from the <a href="https://mlite-studio.github.io/cli/">download page</a>.</li>
+<li>Unpack it into the skills folder of your agent. For Claude Code:
+<pre><code>mkdir -p ~/.claude/skills
+unzip mlite-skill-0.3.0.zip -d ~/.claude/skills</code></pre>
+<p>For Codex and pi the folder is <code>~/.agents/skills</code>, for GitHub Copilot CLI <code>~/.copilot/skills</code>.</p></li>
+<li>Start the agent again. When you update mlite, update the skill too: remove the old folder <code>mlite</code> first.</li>
+</ol>
+<h2 id="2-ask">2. Ask</h2>
+<p>Start the agent in the folder that holds your project. Some things to ask, with Santa's workshop:</p>
+<ul>
+<li>"What is in the model <code>santas-workshop</code>? Which diagrams does it have?"</li>
+<li>"Draw the diagram <i>Life of a present</i> and explain it to me."</li>
+<li>"Which elements depend on the letter scanner?"</li>
+<li>"Check the model and explain each problem."</li>
+<li>"Rename <i>Lump of coal</i> to <i>Lump of recycled coal</i>. Show me the picture before you save."</li>
+<li>"Write a tour of five steps for a new elf, and make a page of it."</li>
+</ul>
+<h2 id="3-look-at-what-it-did">3. Look at what it did</h2>
+<p>An agent can make mistakes. Keep the project in Git, and look before you keep a change:</p>
+<pre><code>git -C santas-workshop status --short</code></pre>
+<p>This lists the files that changed. Nothing here: nothing changed. Ask the agent for a picture of each diagram it
+touched. How to keep or take back a change: <a href="cli-modelio-git.html">Modelio and Git</a>.</p>
+<h2 id="keep-a-record">Keep a record</h2>
+<p><code>mlite save</code> can write down each change and who asked for it. The skill tells the agent to do so. This is the same command by hand:</p>
+<pre><code>{"cmd": "rename", "id": "6c3dcab9-2007-4e52-8b83-3371ba36fc90", "name": "Lump of recycled coal"}</code></pre>
+<pre><code>mlite save santas-workshop --apply edits.jsonl --journal journal.jsonl --actor human</code></pre>
+<p>The file <code>journal.jsonl</code> then has one line for each change.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>The agent does not know mlite</b>: ask it "which skills do you have?". If mlite is not there, the folder is in the wrong
+place: it must be <code>skills/mlite/SKILL.md</code>.</li>
+<li><b>The agent wants to change Modelio's files itself</b>: say no. Only <code>mlite save</code> or Modelio should write them.</li>
+<li><b>Your model is confidential</b>: mlite sends nothing, but an agent sends what it reads to the company that runs it. Ask first whether you may.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-share.html">← Share a page with a tour</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-commands.html">Every command →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

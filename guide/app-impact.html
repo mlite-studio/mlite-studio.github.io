@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>See what a change would hit, in the app · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="see-what-a-change-would-hit-in-the-app">See what a change would hit, in the app</h1>
+<p><b>What you get:</b> a picture of the elements that need a look when you change one, and why each of them.</p>
+<p><b>Before you start:</b> open a model. <a href="app-look.html">How to open one</a>. Nothing here changes the model.</p>
+<figure><video controls muted loop playsinline preload="none" width="800" height="359" poster="img/impact.jpg" aria-label="A right-click on the class Present and the entry What does a change hit; the classes hit stand in layers to the right of it; a click on one shows it in the pane, the button Graph shows the same as a free graph, Back returns to the diagram"><source src="img/impact.mp4" type="video/mp4"></video><figcaption>Film: A right-click on the class Present and the entry What does a change hit; the classes hit stand in layers to the right of it; a click on one shows it in the pane, the button Graph shows the same as a free graph, Back returns to the diagram.</figcaption></figure>
+<h2 id="1-ask">1. Ask</h2>
+<p>You want to change what a present is. Right-click <code>Present</code>, on the diagram or in the tree, and choose <b>What does a change hit?</b> You can also
+click it and press <b>I</b>, or use the button at the top of the pane on the right.</p>
+<p>The answer lies over the diagram. <b>Back</b> or Escape returns to the diagram, as you left it.</p>
+<h2 id="2-read-the-layers">2. Read the layers</h2>
+<p class="picture"><a href="img/app-impact-layers.png"><img src="img/app-impact-layers.png" alt="Four layers from left to right: Present; the four elements hit directly, such as Toy, which is a Present; those hit through one other; those hit through two others" width="960" height="600" loading="lazy"></a></p>
+<p>From left to right: what changes, what is hit directly, what is hit through one other element, and through two others. Each card says why:
+<code>Toy</code> <i>is a Present</i>. The number on a card says how many elements depend on it.</p>
+<ul>
+<li><b>Point</b> at a card: the way to it from the change stands out.</li>
+<li><b>Click</b> a card: the pane shows the element.</li>
+<li><b>Double click</b> a card: the same question about that element. <b>Back</b> goes to the one before.</li>
+</ul>
+<p>On the right the list says the same in words. The small picture at the end of a row shows the element on its diagram.</p>
+<h2 id="3-or-see-it-as-a-graph">3. Or see it as a graph</h2>
+<p class="picture"><a href="img/app-impact-graph.png"><img src="img/app-impact-graph.png" alt="The same elements as round dots with lines between them, Present the largest, in the middle" width="960" height="600" loading="lazy"></a></p>
+<p><b>Graph</b> shows the same elements as dots. The more depends on an element, the larger its dot. When there are many, not every name has room: zoom in, or point at a dot.
+The app remembers which of the two pictures you used last, in this browser.</p>
+<h2 id="4-ask-for-less-or-for-more">4. Ask for less, or for more</h2>
+<ul>
+<li><b>Steps 1, 2, 3</b>: how far to go.</li>
+<li>The coloured buttons turn a kind of link off and on: <i>Uses</i>, <i>Is a, implements</i> and so on. <i>Comes after</i> is only an order, like the next task of a process: it adds a part to the list, not to the picture.</li>
+<li><b>Doubtful ways too</b>: links that do not say who needs whom. They are dashed.</li>
+<li><b>Diagrams that show it</b>: the diagrams you may have to look at. Double click one to open it.</li>
+</ul>
+<p>Each kind of link has its rule: a toy is a present, so a toy is hit when presents change, and not the other way round. The same as a text: <a href="cli-impact.html">on the command line</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>0 elements hit</b>: nothing depends on this element, or only in doubt. For a package, ask about what is in it.</li>
+<li><b>The entry is missing</b>: you clicked a line or a diagram. Ask about an element.</li>
+<li><b>A type is missing</b>: an exchange file (<code>.json</code>) written by mlite 0.2.0 or before does not say which class an attribute has as its type. Save it again from the project, or open the project folder.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-phone.html">← Read a model on a phone</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-edit.html">Change a diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

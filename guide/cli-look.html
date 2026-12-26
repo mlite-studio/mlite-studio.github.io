@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Look at a model · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="look-at-a-model">Look at a model</h1>
+<p><b>What you get:</b> a list of what a model holds, one element in detail, and a diagram as a picture.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. Open a terminal in the folder that holds <code>santas-workshop</code>.
+These commands only read. They change nothing.</p>
+<h2 id="1-see-how-the-model-is-organised">1. See how the model is organised</h2>
+<pre><code>mlite tree santas-workshop --depth 2</code></pre>
+<pre class="out"><code>Package "Santas Workshop" 37924c90-bcff-413e-b082-002e72c308cf below 889
+  Module "LocalModule" 3eed1b5d-55f2-4f12-84d5-3041bb1fa88c below 17
+  Package "Santa's Workshop" 892a63af-ee7e-434d-a31a-b70c012a04e0 below 559
+    ClassDiagram "The workshop at a glance" 2adac9c6-d0c0-4f91-b8d5-6ce29482c201
+  ArchimateProject "Santas Workshop" 8df99d8c-c21f-46d8-b3b1-6202cd6f3960 below 310</code></pre>
+<p>Each line is one element: its kind, its name and its ID. <code>below 559</code> means that it holds 559 others. A greater
+number after <code>--depth</code> shows more.</p>
+<p><b>The other lines.</b> mlite also prints lines that start with <code>mlite</code> and a word, such as <code>mlite read</code>. They tell what it did.
+<code>mlite skipped</code> counts what mlite does not know in the files. This is normal: <code>mlite open santas-workshop</code> lists it. <code>mlite left_out</code> names what a diagram shows in Modelio and mlite does not draw yet. This guide does not show these
+lines. To hide them, add <code>2&gt;/dev/null</code> at the end of the command. Errors are then hidden too, so take it away when something fails.</p>
+<h2 id="2-find-something-by-its-name">2. Find something by its name</h2>
+<pre><code>mlite find santas-workshop --name sleigh --kind Class</code></pre>
+<pre class="out"><code>Class 95993b8d-06bd-4a7e-ab87-de7078961265 "Sleigh" owner 964c4991-c7dd-4482-a462-a4e6b334a4a2 "Letters and presents"</code></pre>
+<p><code>owner</code> is the element that holds it. A part of the name is enough, and capital letters do not matter. Leave out <code>--kind</code>
+to find every kind. Two elements can have the same name: look at the kind and the owner to choose.</p>
+<h2 id="3-read-one-element">3. Read one element</h2>
+<pre><code>mlite show santas-workshop 95993b8d-06bd-4a7e-ab87-de7078961265</code></pre>
+<p>You see what it holds (<code>member</code>), its description (<code>note</code>), its links to others (<code>out</code>, <code>in</code>) and each diagram that shows it (<code>shown</code>).</p>
+<h2 id="4-find-a-diagram-and-draw-it">4. Find a diagram and draw it</h2>
+<pre><code>mlite find santas-workshop --kind ClassDiagram</code></pre>
+<pre class="out"><code>ClassDiagram 2adac9c6-d0c0-4f91-b8d5-6ce29482c201 "The workshop at a glance" owner 892a63af-ee7e-434d-a31a-b70c012a04e0 "Santa's Workshop"
+…
+ClassDiagram aabc3485-a693-4839-9ee0-d722a4b17538 "Letters and presents" owner 964c4991-c7dd-4482-a462-a4e6b334a4a2 "Letters and presents"</code></pre>
+<p>Copy the ID of the one you want:</p>
+<pre><code>mlite render santas-workshop aabc3485-a693-4839-9ee0-d722a4b17538 -o letters.svg</code></pre>
+<p>Open <code>letters.svg</code> in a web browser. SVG is a kind of picture that stays sharp at any size. All diagrams at once, or PNG: <a href="cli-pictures.html">pictures</a>.</p>
+<p class="picture"><a href="img/letters.png"><img src="img/letters.png" alt="The class diagram Letters and presents: ten classes from Child to Toy and the lines between them" width="760" height="353" loading="lazy"></a></p>
+<p>Other words after <code>--kind</code>: <a href="kinds.html">kinds of diagram</a>.</p>
+<h2 id="5-see-where-the-boxes-of-a-diagram-are">5. See where the boxes of a diagram are</h2>
+<pre><code>mlite find santas-workshop --diagram aabc3485-a693-4839-9ee0-d722a4b17538 --name sleigh</code></pre>
+<pre class="out"><code>Class 95993b8d-06bd-4a7e-ab87-de7078961265 "Sleigh" owner … "Letters and presents" box 320 220 200 100</code></pre>
+<p>After <code>box</code> are the left edge, the top edge, the width and the height, in Modelio's own measure. Leave out <code>--name</code> to list the whole diagram.</p>
+<h2 id="a-path-instead-of-an-id">A path instead of an ID</h2>
+<p>You can also name an element by its path: the names from the top of the tree down, with <code>/</code> between them.</p>
+<pre><code>mlite render santas-workshop "Santas Workshop/Santa's Workshop/The workshop at a glance" -o glance.svg</code></pre>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>unknown ID or path</code></b>: a path starts at the very top (<code>Santas Workshop/...</code>). A name alone is not a path.</li>
+<li><b><code>no Standard.Project nor ArchiMate project in the fragments read</code></b>: this is not a project folder. Give the
+folder that holds <code>project.conf</code>.</li>
+<li><b>The list ends with <code>more</code> and a number</b>: <code>find</code> shows 50 lines. Add <code>--limit 500</code>, or ask for one <code>--kind</code>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-import.html">← Import code</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-pictures.html">Draw every diagram, as SVG or PNG →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

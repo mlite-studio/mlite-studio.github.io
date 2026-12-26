@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Write the model as a document · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="write-the-model-as-a-document">Write the model as a document</h1>
+<p><b>What you get:</b> the whole model as a text to read: its descriptions, diagrams, tables of attributes, steps of processes, and links from name to name. For somebody
+who has no Modelio, for a review, or beside the code in Git.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. Open a terminal in the folder that holds <code>santas-workshop</code>.
+These commands do not change the model.</p>
+<h2 id="1-a-folder-of-markdown">1. A folder of Markdown</h2>
+<pre><code>mlite doc santas-workshop -o workshop-doc</code></pre>
+<pre class="out"><code>written workshop-doc/README.md
+…</code></pre>
+<p><code>README.md</code> holds the text, and the folder <code>diagrams</code> the pictures. GitHub, GitLab and the preview of VS Code show it, links included. Run the command again after a
+change: it writes the same files again, and the same model always gives the same text, so <code>git diff</code> shows what is new. It never writes over a page that somebody
+else wrote.</p>
+<p>For a large model, <code>--split</code> makes a file for each package at the top:</p>
+<pre><code>mlite doc santas-workshop --split -o workshop-pages</code></pre>
+<h2 id="2-one-page-for-a-browser">2. One page for a browser</h2>
+<pre><code>mlite doc santas-workshop --html -o workshop.html</code></pre>
+<pre class="out"><code>written workshop.html</code></pre>
+<p>The page has its pictures inside. Send it by mail, open it on a phone, or print it. It is light or dark as the reader's computer is, and there is no program in it.</p>
+<p class="picture"><a href="img/document.png"><img src="img/document.png" alt="Santa&#x27;s workshop as a page: a process on a computer, a machine on a phone" width="760" height="430" loading="lazy"></a></p>
+<p>The app makes the same page: <a href="app-document.html">make a document</a>.</p>
+<p><b>A PDF:</b> open the page in a browser, print it, and choose "Save as PDF". <b>A Word file:</b> with the program <a href="https://pandoc.org">pandoc</a>, after
+<code>mlite doc santas-workshop --png -o workshop-word</code>, go to that folder and run <code>pandoc README.md -o workshop.docx</code>.</p>
+<h2 id="3-only-a-part">3. Only a part</h2>
+<pre><code>mlite doc santas-workshop --from "Santas Workshop/Santa's Workshop/Letters and presents" -o letters-doc
+mlite doc santas-workshop --kind Requirement,Goal -o goals-doc
+mlite doc santas-workshop --depth 1 -o short-doc</code></pre>
+<p><code>--from</code> takes one element and what is below it, <code>--kind</code> only elements and diagrams of these kinds, and <code>--depth</code> opens so many levels of packages and names the rest.</p>
+<h2 id="what-is-in-it">What is in it</h2>
+<ul>
+<li>A chapter for each package, in the order of the model: its description, its diagrams, then its elements.</li>
+<li>An element with a lot to say has a heading: a class its attributes and operations, a component its ports and parts, a process, an activity or a state
+machine its steps in the order they happen, a sequence its messages from the top down: what stands in a frame (<i>alt</i>, <i>opt</i>, <i>loop</i>, <i>par</i>) under its
+condition, and the other sequences it refers to by name. Lifelines, lanes and data that have a description follow in a list. One with little to say has a line in a list.</li>
+<li>Links in words, from both sides: <i>uses</i>, <i>realizes</i>, <i>traced to</i>, <i>part of</i>.</li>
+<li>An element with nothing to say is named in one line at the end. A package with nothing in it is left out.</li>
+</ul>
+<p>So the text is as good as the descriptions in the model. Where a page is thin, write a note: <a href="cli-change.html">change a model</a>.</p>
+<p>What is not in it: program code that a generator keeps in notes, stereotypes' own definitions, elements of other projects.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-compare.html">← See what changed</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-share.html">Share a page with a tour →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

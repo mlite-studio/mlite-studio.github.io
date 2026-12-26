@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a diagram easy to read · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-diagram-easy-to-read">Make a diagram easy to read</h1>
+<p><b>What you get:</b> boxes in good places, lines that do not cross them, and the right size on your screen.</p>
+<p><b>Before you start:</b> open a diagram (<a href="app-look.html">how</a>). In the film it is <i>Workshop software</i>.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/layout.jpg" aria-label="A box is moved and its line follows, a line gets a bend, Tidy places all boxes, one Undo puts them back, then the wheel and Fit change the size on the screen"><source src="img/layout.mp4" type="video/mp4"></video><figcaption>Film: A box is moved and its line follows, a line gets a bend, Tidy places all boxes, one Undo puts them back, then the wheel and Fit change the size on the screen.</figcaption></figure>
+<h2 id="let-the-app-place-the-boxes">Let the app place the boxes</h2>
+<p>Click <b>Tidy</b>, the second small picture above the diagram. If you do not like the result, one Undo puts every box back.</p>
+<p>To place only some boxes, <a href="app-edit.html#several-boxes-at-once">choose them</a> and click <b>Tidy these</b> on the right: see below.
+To place only the boxes inside one package, right-click the package and choose <b>Lay out contents</b>.</p>
+<p>Tidy leaves some diagrams as they are, because the place of a box has a meaning there: sequence diagrams, and diagrams with
+lanes, pools, partitions, pins, entry and exit points, or a state with several regions. The line at the bottom says so. <i>Tidy these</i> also leaves the steps in lanes.</p>
+<h2 id="put-some-boxes-in-order">Put some boxes in order</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/arrange.jpg" aria-label="A class diagram: four boxes that lie anyhow are chosen, Tidy these lays them out where they are while the others stay; then three boxes get the same width, are aligned left and spaced evenly down, and undo takes a step back"><source src="img/arrange.mp4" type="video/mp4"></video><figcaption>Film: A class diagram: four boxes that lie anyhow are chosen, Tidy these lays them out where they are while the others stay; then three boxes get the same width, are aligned left and spaced evenly down, and undo takes a step back.</figcaption></figure>
+<p><a href="app-edit.html#several-boxes-at-once">Choose the boxes</a>. The buttons are then on the right, at the top, and in the menu of a right-click on one of them.</p>
+<ul>
+<li><b>Align</b>: left, centre, right, top, middle or bottom, to the box you chose <b>last</b>. Its frame is stronger, and it stays where it is.</li>
+<li><b>Space evenly</b>, across or down: the same room between all of them. Choose three or more; the two outer ones stay.</li>
+<li><b>Same size</b>: the width, the height or both of the box you chose last. A box that must hold more stays larger, and the bottom line names it.</li>
+<li><b>Tidy these</b>: lays out only these boxes, where they are. The others do not move.</li>
+</ul>
+<p>Each click is one undo. The lines between the boxes follow, and two lines between the same two boxes stay apart. <a href="app-drawings.html">Free drawings</a> can be among them, but <i>Tidy these</i> leaves them where they are.</p>
+<p>If one of the boxes cannot go there, nothing changes, and the bottom line says which one and why: a box does not leave the box or the lane that holds it.</p>
+<h2 id="put-boxes-on-a-grid">Put boxes on a grid</h2>
+<p>Click <b>Grid</b>, the third small picture. The boxes you move now jump to the lines of the grid. Click it again to stop.</p>
+<h2 id="change-a-line">Change a line</h2>
+<p>Click the line first. Small handles show its bends and its two ends.</p>
+<ul>
+<li><b>Bend it</b>: drag the middle.</li>
+<li><b>Take a bend away</b>: double-click it.</li>
+<li><b>Attach it at another place</b>: drag its end to another place on the border of the box.</li>
+<li><b>Move its text</b>: drag the text (a name, a role, a number, <code>&lt;&lt;use&gt;&gt;</code>) when two texts cover each other.</li>
+</ul>
+<h2 id="zoom">Zoom</h2>
+<ul>
+<li>The buttons are above the diagram, on the right: <b>−</b>, the size, <b>+</b>, and <b>Fit</b> (the last one), which shows the whole diagram.</li>
+<li>With a mouse: hold Ctrl (Cmd on a Mac) and turn the wheel. On a trackpad: pinch with two fingers.</li>
+<li>Click on the size to go back to 100%.</li>
+</ul>
+<p>You can work at any size. The zoom is not saved and does not change the pictures you copy.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>Tidy or the grid is not what you wanted</b>: click Undo. For the grid, click its button again.</li>
+<li><b>In Safari, a pinch zooms the whole page</b>: use the buttons.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-edit.html">← Change a diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-members.html">Attributes and operations →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

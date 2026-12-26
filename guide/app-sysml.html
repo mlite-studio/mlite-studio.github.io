@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make and change SysML diagrams · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-and-change-sysml-diagrams">Make and change SysML diagrams</h1>
+<p><b>What you get:</b> the blocks of a machine, what each is made of, and where they plug into each other: for example a robot and its battery.</p>
+<p><b>Before you start:</b> open a model (<a href="app-look.html">how</a>). Right-click a package in the tree, then <b>Create diagram</b>, <b>SysML Block Definition diagram</b>.
+To change one you have, click it in the tree.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/blocks.jpg" aria-label="A new block definition diagram: the blocks Battery and Robot, the value type Volt, a value voltage, a port that gives power, a composition from Robot to Battery, and a part spare inside Robot"><source src="img/blocks.mp4" type="video/mp4"></video><figcaption>Film: A new block definition diagram: the blocks Battery and Robot, the value type Volt, a value voltage, a port that gives power, a composition from Robot to Battery, and a part spare inside Robot.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click <b>Block</b> and click the diagram. Type <code>Battery</code> and press Enter. Add a second block, <code>Robot</code>, to its right.</li>
+<li>Click <b>Value Type</b> and add <code>Volt</code>: a kind of value.</li>
+<li>Click <b>Reference</b>, then click <i>Battery</i>. Type <code>voltage : Volt</code>. This is a value of the block. (<i>Reference</i> is the name of the tool in Modelio.)</li>
+<li>Click <b>Composition</b>, then <i>Robot</i>, then <i>Battery</i>: the robot has a battery.</li>
+</ol>
+<h2 id="ports-where-a-block-plugs-in">Ports: where a block plugs in</h2>
+<ol>
+<li>Click <b>Flow Specification</b> and add <code>Power</code>: what can flow.</li>
+<li>Click <b>Flow Port</b>, then the side of a block. Choose which way it flows: in, out or both.</li>
+<li>Type its name and its type: <code>out : Power</code>. The port stands on the side you clicked. Drag it along that side.</li>
+</ol>
+<h2 id="parts-what-is-inside-a-block">Parts: what is inside a block</h2>
+<p>Drag a block from the tree onto another block on the diagram. It becomes a part, with the same ports. The outer block grows to hold it. Or click <b>Instance</b>,
+click inside a block and type <code>spare : Battery [0..1]</code>: at most one spare battery.</p>
+<h2 id="rules-a-block-must-keep">Rules a block must keep</h2>
+<p>Click <b>Constraint</b>, then the block, and type what must hold: <code>voltage &lt; 5</code>. For a law that several blocks use, click <b>Constraint Block</b>, then add what the law
+speaks of with <b>Constraint Property</b>.</p>
+<h2 id="the-inside-of-a-block-how-its-parts-are-joined">The inside of a block: how its parts are joined</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/inside.jpg" aria-label="An internal block diagram started on the block Robot: the parts battery and arm with their ports, a connector between the ports, and Power flowing along it"><source src="img/inside.mp4" type="video/mp4"></video><figcaption>Film: An internal block diagram started on the block Robot: the parts battery and arm with their ports, a connector between the ports, and Power flowing along it.</figcaption></figure>
+<ol>
+<li>Right-click a block in the tree, then <b>Create diagram</b>, <b>SysML Internal Block diagram</b>. The diagram starts with the block's box.</li>
+<li>Drag a block from the tree into the box: it becomes a part, and shows its ports. Or click <b>Instance</b>, click in the box and type <code>arm : Arm</code>.</li>
+<li>Click <b>Connector</b>, then a port, then the port of another part. Draw it the way things flow. Double-click the line to name it, drag it to bend it.</li>
+<li>Click <b>Item Flow</b>, then the line. Type what flows: <code>Power</code>, or <code>Power, Heat</code>; blocks, value types, classes, actors, use cases, nodes and artifacts are offered. You can also drag a block or a type from the tree onto the line.</li>
+</ol>
+<p>To change what flows, click its name on the line and change <b>Conveys</b> on the right. When you delete a connector, what flows on it goes too.</p>
+<h2 id="a-law-and-its-values-the-parametric-diagram">A law and its values: the parametric diagram</h2>
+<ol>
+<li>Make a <b>Constraint Block</b> on a block definition diagram, and give it a <b>Port</b> for each thing the law speaks of: <code>f : float</code>.</li>
+<li>Right-click the block the law is for, then <b>Create diagram</b>, <b>SysML Parametric diagram</b>.</li>
+<li>Drag the constraint block from the tree into the box. It shows its ports.</li>
+<li>Drag a value of the block from the tree into the box, then join it to its port with <b>Connector</b>.</li>
+</ol>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>To change a port or a part, double-click it, or select it and change <b>Signature</b> on the right: <code>out : Power [0..2]</code>. A flow port also has a <b>Direction</b> there.</li>
+<li>Some parts stand for the end of a composition. Such a part keeps the type of that end: change the composition instead.</li>
+<li>Package diagrams can only be looked at in the app. The <a href="cli-saved.html">command line</a> makes them.</li>
+</ul>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>"no type is named ..."</b>: the type is not in the model. Press Escape, add the block, the value type or the flow specification first.</li>
+<li><b>A port "goes on the border of a block"</b>: you clicked where there is no block.</li>
+<li><b>"Connector cannot go from ... to ..."</b>: it joins two ports or parts of the same block, never a block itself.</li>
+<li><b>"Item Flow goes on the line of a connector"</b>: click the line, not a box. There is no connector yet? Draw it first.</li>
+<li><b>The diagram has a lock and no tools</b>: it is a package diagram, or it was not made as a SysML diagram.</li>
+</ul>
+<p>What else is not there: <a href="app-limits.html">what the app does not do yet</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-bpmn.html">← Make and change a BPMN process</a></span><a href="index.html">All pages</a><span><a rel="next" href="kinds.html">Kinds of diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

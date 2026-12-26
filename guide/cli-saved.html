@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>What the command line can save · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="what-the-command-line-can-save">What the command line can save</h1>
+<p><b>What you get:</b> a quick answer to "can mlite write this change into my project?"</p>
+<p><code>mlite save</code> writes all changes of your file or none. When it cannot write one of them, it says <code>not written ...</code> with the reason and ends
+with exit code 3. <code>--partial</code> leaves that change out and saves the rest. If one of several deletes cannot be written, all of them are left out.</p>
+<h2 id="for-every-kind-marked-yes-in-kinds-of-diagramkindsmd">For every kind marked "yes" in <a href="kinds.html">kinds of diagram</a></h2>
+<ul>
+<li>Make a diagram. Make elements and links. Show them, hide them, delete them.</li>
+<li>Change names, descriptions and texts.</li>
+<li>Move and resize boxes. Bend lines. Move the text of a line.</li>
+<li>Change the colours and the path of one line.</li>
+<li>Change the colours and the font of one box, on class and deployment diagrams and ArchiMate views. On the other kinds, the boxes take the
+colours of their diagram.</li>
+<li><a href="cli-layout.html#put-a-colour-behind-some-boxes">Draw shapes</a> behind or over the boxes.</li>
+</ul>
+<h2 id="kind-by-kind">Kind by kind</h2>
+<div class="wide"><table>
+<thead><tr><th>Diagram</th><th>Also saved</th><th>Not yet</th></tr></thead>
+<tbody>
+<tr><td data-head="Diagram">Class, component</td><td data-head="Also saved">attributes and operations with types, parameters and results; the two ends of an association; abstractions, substitutions, realizations, imports, merges, raised exceptions, and what an information flow carries; signals, information items, associations and links of three and more, association classes; template parameters and what replaces them; objects with their values and links, collaborations, parts, and the interfaces that a port provides or requires; constraints, documents and links to a related diagram, on every UML diagram</td><td data-head="Not yet">an information flow drawn on an association; an association that you can follow in both directions; a new attribute or operation in a data type</td></tr>
+<tr><td data-head="Diagram">Use case</td><td data-head="Also saved">the lines "include" and "extend"</td><td data-head="Not yet">extension points</td></tr>
+<tr><td data-head="Diagram">Deployment</td><td data-head="Also saved">nodes in nodes, files in nodes</td><td data-head="Not yet">ports, instances</td></tr>
+<tr><td data-head="Diagram">State machine</td><td data-head="Also saved">states in states, regions, trigger, guard and effect</td><td data-head="Not yet">internal transitions</td></tr>
+<tr><td data-head="Diagram">Activity</td><td data-head="Also saved">partitions, pins, objects, guard and weight</td><td data-head="Not yet">structured nodes, time events</td></tr>
+<tr><td data-head="Diagram">Sequence</td><td data-head="Also saved">messages with their answers, frames with conditions, references</td><td data-head="Not yet">gates, invariants, what a lifeline stands for</td></tr>
+<tr><td data-head="Diagram">ArchiMate view</td><td data-head="Also saved">all 60 kinds of element, boxes in boxes, notes, the strength of an influence</td><td data-head="Not yet">changes on a viewpoint diagram; another end for a relationship: delete it and make it again</td></tr>
+<tr><td data-head="Diagram">BPMN process</td><td data-head="Also saved">steps, events, gateways, data, lanes, and the arrows between them; data on an arrow between two steps, which moves with it; a step moved to another lane; an event on the border of a step, which moves and goes with it</td><td data-head="Not yet">a lane inside a lane, a lane made larger; an event moved from one step to another: delete it and make a new one</td></tr>
+<tr><td data-head="Diagram">BPMN sub-process</td><td data-head="Also saved">a step that holds steps of its own, made with its own diagram; what is in it</td><td data-head="Not yet">lanes in it; its steps on the diagram around it</td></tr>
+<tr><td data-head="Diagram">BPMN collaboration</td><td data-head="Also saved">pools, of a process or empty, and the messages between them; a process deleted leaves its pool</td><td data-head="Not yet">the steps a pool shows: change them on the process's own diagram</td></tr>
+<tr><td data-head="Diagram">SysML</td><td data-head="Also saved">blocks, constraint blocks, value types and flow specifications, their values and constraints, parts and ports, made, renamed, changed, shown, moved, hidden and deleted; connectors between ports and parts, made, shown, bent, hidden and deleted, with the item flows on them; block definition, internal block, parametric (values bound to a constraint's parameters) and package diagrams</td><td data-head="Not yet">an item flow on an association, or against the way of a one-way connector (Modelio would not show it: turn it); a connector's ends (delete it and connect again); a changed port in the parts made before (change each part's port too, or Modelio's audit reports the old type); another link than a connector to a part or a port</td></tr>
+<tr><td data-head="Diagram">Object</td><td data-head="Also saved">objects with or without a class, their values, the links between them; made, renamed, changed, shown, moved, hidden and deleted. An object takes its values and links with it. A value made after its object is on the diagram gets its row, but the box keeps its size: <code>move</code> it with a <code>height</code></td><td data-head="Not yet">an object moved to another package; the ends of a saved link: delete it and make it again</td></tr>
+<tr><td data-head="Diagram">Composite structure</td><td data-head="Also saved">collaborations, their roles, uses and bindings, the parts, ports and connectors of a class; made, renamed, changed, shown, moved, hidden and deleted. A role deleted takes the bindings that play it</td><td data-head="Not yet">bindings of a connector or of an association's end; a use drawn as a line; the names of ports, shown by a command; a collaboration moved to another package by itself</td></tr>
+<tr><td data-head="Diagram">Communication</td><td data-head="Also saved">an interaction, its roles, nodes, channels and messages each way, with number, argument, sort and operation; made, renamed, changed, shown, moved, hidden and deleted. A message is shown and hidden with its channel</td><td data-head="Not yet">the signal of a message; the places of the messages along the line; another role for a saved node: delete it and make it again; an interaction moved to another package by itself</td></tr>
+</tbody>
+</table></div>
+<p>Viewpoint diagrams are read only.</p>
+<p>A new diagram has Modelio's plain style, <code>default</code>. Modelio itself gives a new one the style of the project, <code>Cobalt</code> in a new project: choose it in
+Modelio if you want those colours. Modelio 6.2 has opened files of each kind that mlite wrote.</p>
+<h2 id="more-than-one-element-at-a-time">More than one element at a time</h2>
+<ul>
+<li><b>Move an element to another package</b>, with all it holds: <code>{"cmd": "reparent", "id": "&lt;ID&gt;", "owner": "&lt;ID or path of the new package&gt;"}</code></li>
+<li><b>Change the order</b> of attributes, operations, literals, classes or packages: <code>{"cmd": "order", "id": "&lt;ID&gt;", "before": "&lt;ID of one of the same kind&gt;"}</code>,
+or <code>"after"</code>. <code>mlite show</code> lists what an element holds in its order.</li>
+<li><b>Copy a package with its diagrams, or one diagram alone</b>: the command is <code>clone</code>. You can change the copy in the same file, on the lines after it.</li>
+</ul>
+<p><code>mlite help reparent</code>, <code>mlite help order</code> and <code>mlite help clone</code> each show an example. A <b>fragment</b> is a part of a project with its own folder in
+<code>data/fragments</code>. An element goes from one fragment to another with all it holds. Modelio 6.2 has opened a project
+saved so and read all of it. An element with an attached document stays in its fragment: the command is refused.</p>
+<h2 id="stereotypes">Stereotypes</h2>
+<p>A <b>stereotype</b> is a label that the project defines, such as «Attack». Put it on an element, a line or a diagram, set a value, take it off:</p>
+<pre><code>{"cmd": "add_stereotype", "id": "&lt;ID or path&gt;", "stereotype": "Need"}
+{"cmd": "set_property", "id": "&lt;ID or path&gt;", "table": "Need", "key": "Priority", "value": "High"}
+{"cmd": "remove_stereotype", "id": "&lt;ID or path&gt;", "stereotype": "Need"}</code></pre>
+<ul>
+<li>Make your own: a profile in <code>LocalModule</code>, then a stereotype, then its properties. One line each:
+<pre><code>{"cmd": "create", "id": "@p", "kind": "Profile", "owner": "Santa/LocalModule", "name": "Workshop"}
+{"cmd": "create", "id": "@g", "kind": "Stereotype", "owner": "Santa/LocalModule/Workshop", "name": "Gift", "for": "Class"}
+{"cmd": "create", "id": "@w", "kind": "PropertyDefinition", "owner": "Santa/LocalModule/Workshop/Gift", "name": "weight", "type": "Integer"}</code></pre></li>
+<li>An <b>icon</b> shows it on diagrams: <code>{"cmd": "set", "id": "Santa/LocalModule/Workshop/Gift", "icon": "gift.png"}</code>, a PNG file beside your edits,
+24 by 24 pixels at most. <code>image</code>, 48 by 48, is drawn in place of the box. <code>""</code> takes one off.</li>
+<li>A wrong name is refused, and the message lists the names that exist. If two stereotypes have one name, write the profile before it: <code>Shop.Need</code>.</li>
+<li>One that does not fit is refused too: <code>«Risk» is not for a Class: it may carry «AND», «Attack», ...</code>.</li>
+<li>When it is taken off, its values stay in the file, as in Modelio. The line <code>values_kept</code> says how many. They are back when you add it again.</li>
+</ul>
+<h2 id="a-change-that-is-refused">A change that is refused</h2>
+<ul>
+<li><b><code>referenced by objects mlite does not read</code></b>: another thing in the files, which mlite does not read, still names the element you delete. Delete it in Modelio.</li>
+<li><b><code>Customer is still the type of the attribute ...</code></b>: the class you delete is the type of the attributes, parameters or results that the message names (up to three).
+Give them another type and save, then delete the class in a second save.</li>
+<li><b><code>ends ArchiMate does not allow</code></b>: this relationship cannot join these two elements. The line names both kinds and the relationships that can.</li>
+<li><b><code>diagrams are read only</code></b>: also when you give a new name to an element that a read-only diagram shows. Do it in Modelio.</li>
+</ul>
+<p>How to write each change: <code>mlite help commands</code> lists them, and <code>mlite help move</code> explains one.</p>
+<h2 id="a-save-that-is-refused">A save that is refused</h2>
+<p>A save is all or nothing. When a file cannot be written, or the disk is full, your project stays as it was. The exit code is then 2.</p>
+<ul>
+<li><b><code>mlite saves only into format 3, Modelio 6.2's</code></b>: an older Modelio made this project (or a newer one). mlite can read it, draw it and export it.
+To change it, open it once in Modelio 6.2, which brings it to its own format. Keep a copy first.</li>
+<li><b><code>nothing written: read back before it was put in place</code></b>: mlite reads the new files again before it writes them, and one of them did not say what it
+should. This is a fault of mlite, not yours. Your project stays as it was. Please send us the whole message, the answer of <code>mlite --version</code> and your file of changes.</li>
+<li><b><code>a save was stopped before its end</code></b>: mlite was stopped while it saved, so some files may be new and others old. Look with <code>git status</code> and
+<code>mlite check</code>. Go back with Git if you want. Then delete the file that the message names. The message also names
+other files the save left, with names that end in <code>.mlite-new</code>: delete these too. The same message comes when two saves run at once: wait for the first, then save again.</li>
+<li><b><code>the project changed since it was read, by another save</code></b>: another save ended while mlite worked on yours. Nothing of yours was saved. Run the command again.</li>
+<li><b><code>ID ... has capital letters</code></b>, or <b><code>ID ... is already used</code></b>: a new element needs a new ID in small letters. The message gives the ID in small letters; <code>uuidgen | tr A-Z a-z</code> makes a new one.</li>
+<li><b><code>written and not put back: ...</code></b>: a file could not be written, and one before it could not be put back. Its old text is beside it, in a file whose name ends
+in <code>.mlite-new</code>. Give that file its old name again, or go back with Git.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-commands.html">← Every command</a></span><a href="index.html">All pages</a><span></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

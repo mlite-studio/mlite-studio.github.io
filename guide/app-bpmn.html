@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make and change a BPMN process · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-and-change-a-bpmn-process">Make and change a BPMN process</h1>
+<p><b>What you get:</b> a business process with new steps, decisions and arrows, for example how a letter becomes a present.</p>
+<p><b>Before you start:</b> open a model (<a href="app-look.html">how</a>). To start a new process, right-click a package in the tree, then <b>Create diagram</b>,
+<b>BPMN Process diagram</b>: the process is made with it. To change one you have, click its diagram in the tree.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/process.jpg" aria-label="A process with two lanes, Elves and Santa: a start event, the steps Wrap and Add straw, the decision Fragile and the step Fly are added and joined, then a timer on the border of Fly"><source src="img/process.mp4" type="video/mp4"></video><figcaption>Film: A process with two lanes, Elves and Santa: a start event, the steps Wrap and Add straw, the decision Fragile and the step Fly are added and joined, then a timer on the border of Fly.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click <b>Message Start Event</b> and click in a lane. Type <code>Letter read</code> and press Enter.</li>
+<li>Click <b>Manual</b> (a task done by hand), click to the right of the start, type <code>Wrap</code>.</li>
+<li>Click <b>Exclusive Gateway</b> and click further right: a decision. Type <code>Fragile?</code>.</li>
+<li>Click <b>Sequence Flow</b>, then the start, then <i>Wrap</i>: the order of the steps. Join <i>Wrap</i> and the decision in the same way.</li>
+</ol>
+<p>A step belongs to the lane you click. Drag it to another lane, and it belongs to that one. It always stays whole inside a lane.</p>
+<h2 id="lanes-who-does-what">Lanes: who does what</h2>
+<p>Click <b>Lane</b>, then the diagram. The first time you get two lanes, and the steps that are there go in the first one. Type its name. Each
+further lane goes under the others. A step belongs to the lane it lies in.</p>
+<h2 id="data-on-an-arrow">Data on an arrow</h2>
+<p>To show what goes from one step to the next, add a <b>Data Object</b> near the arrow. Click <b>Data Association</b>, then the arrow, then the data object.</p>
+<h2 id="who-talks-to-whom-pools-and-messages">Who talks to whom: pools and messages</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/collaboration.jpg" aria-label="A collaboration started from the tree: the pool Children, the pool Workshop made with its process, a step Read letter added on the process&#x27;s own diagram, and a message flow from Children to that step"><source src="img/collaboration.mp4" type="video/mp4"></video><figcaption>Film: A collaboration started from the tree: the pool Children, the pool Workshop made with its process, a step Read letter added on the process&#x27;s own diagram, and a message flow from Children to that step.</figcaption></figure>
+<ol>
+<li>Right-click a package, then <b>Create diagram</b>, <b>BPMN Collaboration diagram</b>.</li>
+<li>Click <b>Participant</b>, then the diagram: a pool for someone whose steps you do not know, for example <code>Children</code>.</li>
+<li>Click <b>Process</b>, then under the first pool: a pool with a new process, for example <code>Workshop</code>. For a process you have, drag it from the tree.</li>
+<li>Right-click the pool, then <b>Open diagram</b>: add the steps there. The pool shows them.</li>
+<li>Click <b>Message Flow</b>, then the sender, then the receiver: a pool, or a step in it.</li>
+</ol>
+<h2 id="an-event-on-the-border-of-a-step">An event on the border of a step</h2>
+<ol>
+<li>Click <b>Timer Boundary Event</b>, then click the step. The clock stands on the border: what to do when the step takes too long.</li>
+<li>Drag the clock along the border. Drag the step, and the clock goes with it.</li>
+</ol>
+<h2 id="the-condition-of-an-arrow">The condition of an arrow</h2>
+<p>Click an arrow that leaves a decision. On the right, <b>Condition</b> says when this way is taken. <b>Default flow</b> marks the way to take when
+no condition holds.</p>
+<h2 id="steps-inside-a-step">Steps inside a step</h2>
+<p>A <b>Sub-Process</b> has a diagram of its own, with the same name. Find it in the tree under the sub-process, open it, and add the steps there.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>"goes in a lane: click one"</b>: this process has lanes, and you clicked outside them.</li>
+<li><b>"are made on its own diagram"</b>: you clicked a sub-process. Open its diagram.</li>
+<li><b>"is shown by a pool"</b>: a pool only shows its steps. Right-click, <b>Open diagram</b>, and change them there.</li>
+<li><b>"The lane … is not moved or resized"</b>: mlite cannot do it yet. Add lanes in the order you want them.</li>
+<li><b>Tidy says "refused"</b>: mlite cannot arrange a process with lanes yet. Place the steps yourself.</li>
+<li><b>A long new name is cut into short lines</b>: somebody gave that name a narrow box in Modelio, and it is kept. Make the box wider in Modelio.</li>
+</ul>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>Moving a lane, messages with a content of their own, notes, call activities, signals and errors. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-archimate.html">← Make an ArchiMate view</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysml.html">Make and change SysML diagrams →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

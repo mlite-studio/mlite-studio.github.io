@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a tour, and present it · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-tour-and-present-it">Make a tour, and present it</h1>
+<p><b>What you get:</b> a story that leads somebody through your diagrams, one box after the other, with your words beside each. You need not
+have seen one before.</p>
+<p><b>Before you start:</b> open your project's folder (<a href="app-look.html#1-open-a-model">how</a>), and a diagram that shows something you like to explain.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="454" poster="img/tour-make.jpg" aria-label="A tour made in the app: a box clicked, New tour, a title and a text typed, two more boxes added as steps, saved, then presented on the whole screen"><source src="img/tour-make.mp4" type="video/mp4"></video><figcaption>Film: A tour made in the app: a box clicked, New tour, a title and a text typed, two more boxes added as steps, saved, then presented on the whole screen.</figcaption></figure>
+<h2 id="make-your-first-tour">Make your first tour</h2>
+<ol>
+<li>Click the box your story starts with.</li>
+<li>Click <b>Tours</b> at the top (the small flag), then <b>New tour</b>. A card opens beside the diagram, or under it in a small window. This is the first step.</li>
+<li>Type a title, and under <b>What to tell</b> one or two sentences. Say what this box is for, not what is drawn.</li>
+<li>Click the next box. Then click <b>Add this view as a step</b> in the card, and type again.
+<ul>
+<li>The box is out of sight? Click <b>Fit</b> first, the last button above the diagram.</li>
+<li>It is on another diagram? <b>Double-click</b> that diagram in the tree at the left. It opens whole, clear of the card.</li>
+</ul></li>
+<li>Give the tour a name: <b>Name of the tour</b>, in the card.</li>
+<li>Click <b>Save</b> in the toolbar, the floppy disk. The line at the bottom of the window says where the tour is.</li>
+<li>Click <b>Done</b> and walk through your tour with <b>Next</b>.</li>
+</ol>
+<p>Three to eight steps are enough. A good order follows the lines: each step is about a box that hangs on the last one.</p>
+<h2 id="change-it">Change it</h2>
+<p>Choose the tour under <b>Tours</b>, then click <b>Edit</b> in the card.</p>
+<div class="wide"><table>
+<thead><tr><th>You want to</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td data-head="You want to">go to a step</td><td data-head="Do this">click it in the list</td></tr>
+<tr><td data-head="You want to">change the order</td><td data-head="Do this"><b>Move up</b>, <b>Move down</b></td></tr>
+<tr><td data-head="You want to">remove a step</td><td data-head="Do this"><b>Take off</b></td></tr>
+<tr><td data-head="You want to">show something else at this step</td><td data-head="Do this">click the other box, then <b>Use this view here</b></td></tr>
+<tr><td data-head="You want to">see all of the diagram at this step</td><td data-head="Do this">tick <b>Show the whole diagram</b> (for a large diagram, the line at the bottom says that it will be small when presented)</td></tr>
+<tr><td data-head="You want to">take back your last change</td><td data-head="Do this"><b>Undo</b>, in the card</td></tr>
+</tbody>
+</table></div>
+<p><b>The Undo in the card is the tour's. The Undo in the toolbar is the model's.</b> They know nothing of each other.</p>
+<p>There is a shorter way to add a step: right-click a box, a line, or a diagram in the tree, and choose <b>Add to tour</b>.</p>
+<h2 id="where-it-is-kept">Where it is kept</h2>
+<p>The tour is a small file in your project's folder, for example <code>tours/follow-an-order.json</code>. The model itself is not changed. Keep the file with the
+project, and commit it if you use Git. To remove a tour, delete its file.</p>
+<p>In Firefox and Safari the app cannot write into a folder. There, <b>Save</b> downloads the file: put it into the folder <code>tours</code> of your project (make
+the folder if there is none).</p>
+<p>To send the tour to somebody, make a page of it: <a href="cli-share.html">share a page with a tour</a>.</p>
+<h2 id="present">Present</h2>
+<p>Open a tour and click <b>Present</b> in the card, or press <b>P</b> (after <b>Done</b>, if you were changing it). The diagram and your words fill the whole screen, large enough for
+the back of a room. It begins with the step in the card. If that is the last step, it begins with the first.</p>
+<ul>
+<li><b>Next</b>: the right arrow, the space bar, Page Down, a click, or a swipe to the left.</li>
+<li><b>Back</b>: the left arrow, Page Up, a click at the left edge, or a swipe to the right.</li>
+<li><b>The first step, the last step</b>: the keys Home and End.</li>
+<li><b>Leave</b>: Escape. Everything is as you left it.</li>
+</ul>
+<p>You cannot change anything by accident while you present. A long text is shown smaller, and a very long one has to be
+scrolled: two or three sentences read best.</p>
+<p><b>No tour yet?</b> Press <b>P</b> with a diagram open: the diagrams of its package follow each other. Or right-click a package in the tree and choose
+<b>Present its diagrams</b>.</p>
+<p>This works on a phone and on a page somebody sent you, too: <b>Present</b> is in the card, or in the menu under <b>Tours</b>.</p>
+<p>A screen reader says each step as it comes: its number, its title, your text.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>New tour is grey</b>: open the project's folder first. A tour needs a place to be kept. On a phone you can follow and present, not make.</li>
+<li><b>Add to tour is grey</b>: no diagram shows this element. Put it on a diagram first.</li>
+<li><b>The card says "This step needs a look"</b>: the box was deleted or taken off the diagram. Click <b>Edit</b>, click another box, then <b>Use this view here</b>.</li>
+<li><b>The app says a file "is no tour"</b>: the file in <code>tours</code> is damaged or something else. The app leaves it as it is.</li>
+<li><b>You got a page with a tour</b>: <a href="app-shared-page.html">how to read it</a>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-shared-page.html">← Follow a story: read a shared page</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-keys.html">Keys in the app →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

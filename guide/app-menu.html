@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>The menu with three dots, and other small things · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="the-menu-with-three-dots-and-other-small-things">The menu with three dots, and other small things</h1>
+<p><b>What you get:</b> a place to look up what the other pages leave out.</p>
+<p><b>Before you start:</b> open a model in the app (<a href="app-look.html">how</a>).</p>
+<h2 id="the-menu-with-three-dots-at-the-top">The menu with three dots, at the top</h2>
+<div class="wide"><table>
+<thead><tr><th>Choice</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-head="Choice"><b>New project...</b></td><td data-head="What it does">begins an empty Modelio project with the name you type: <a href="app-make.html">make a diagram</a></td></tr>
+<tr><td data-head="Choice"><b>Open project file or exchange file</b></td><td data-head="What it does">opens a model from one file: a project in one file (<code>.mlite</code>), to read, or an exchange file (<code>.json</code>). You do not need it for a project folder</td></tr>
+<tr><td data-head="Choice"><b>Open recent</b></td><td data-head="What it does">the last eight projects. In Chrome and Edge a click opens the folder; elsewhere the app says what to choose. You can take one off the list, or empty it</td></tr>
+<tr><td data-head="Choice"><b>Save as...</b></td><td data-head="What it does">writes the whole project, with your changes, <a href="app-save.html#save-as-another-folder">into another empty folder</a>, and goes on there</td></tr>
+<tr><td data-head="Choice"><b>Export project as one file</b></td><td data-head="What it does">writes the project you opened into one file, to <a href="app-phone.html#open-a-model">read on a phone</a> or to send. Your changes are in it, saved or not</td></tr>
+<tr><td data-head="Choice"><b>Export exchange file</b></td><td data-head="What it does">writes the model you see as a <code>.json</code> file, for other programs. Diagrams drawn from it can look a little different</td></tr>
+<tr><td data-head="Choice"><b>Document...</b></td><td data-head="What it does">makes <a href="app-document.html">one page to read, print or send</a>, with all the texts and diagrams</td></tr>
+<tr><td data-head="Choice"><b>Download journal</b></td><td data-head="What it does">gives you a file with each change you made since you opened the model. The <i>journal</i> is this list</td></tr>
+<tr><td data-head="Choice"><b>Show technical details</b></td><td data-head="What it does">adds a part at the end of the right side: IDs, file names, and values that only programs need</td></tr>
+<tr><td data-head="Choice"><b>Keep nothing in this browser</b></td><td data-head="What it does">removes the list of the last projects and the <a href="app-save.html#changes-you-did-not-save">changes you did not save</a> from this browser, and keeps none from then on</td></tr>
+</tbody>
+</table></div>
+<h2 id="what-the-app-reads">What the app reads</h2>
+<ul>
+<li>A project can have several parts, named <b>fragments</b> (the folders in <code>data/fragments</code>). The app reads all of them, but not the content of libraries.</li>
+<li><b>Libraries</b>, with a padlock, at the end of the tree: ready-made elements that your model uses. You see their names only.</li>
+<li>The stereotypes of your project and their pictures.</li>
+</ul>
+<h2 id="what-save-does-in-your-files">What Save does in your files</h2>
+<ul>
+<li>It changes only what you changed. All the rest of a file stays as it was, letter for letter.</li>
+<li>A new element or diagram gets its own new file. A deleted one loses its file. A link is written in the file of the element where it starts.</li>
+<li>It removes Modelio's list of the elements (<code>.runtime/fragments/.../.index</code>). Modelio makes it again, so it sees your new elements.</li>
+</ul>
+<h2 id="small-things">Small things</h2>
+<ul>
+<li><b>The parts of the window</b>: a double-click on the bar between two parts gives them their first size again. The app remembers the sizes.</li>
+<li><b>Copy image</b>: the picture is twice as large as the diagram, so it stays sharp.</li>
+<li><b>An information flow</b> belongs to the package that holds both its ends.</li>
+<li><b>A new choice in a list of your project</b>: in the tree, open <i>LocalModule</i>, right-click an enumeration there, then <b>Create element</b>, <b>Literal</b>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-keys.html">← Keys in the app</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-limits.html">What the app does not do yet →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

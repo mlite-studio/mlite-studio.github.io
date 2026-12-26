@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a deployment diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-deployment-diagram">Make a deployment diagram</h1>
+<p><b>What you get:</b> a picture of the machines of a system and of the files that run on them.</p>
+<p><b>Before you start:</b> make an empty <b>Deployment diagram</b> and open it (<a href="app-make.html">how</a>).</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="493" poster="img/deployment.jpg" aria-label="A deployment diagram made from an empty package: two nodes with a file in each, one node grows to hold its file, a component, a line between the nodes and a manifestation"><source src="img/deployment.mp4" type="video/mp4"></video><figcaption>Film: A deployment diagram made from an empty package: two nodes with a file in each, one node grows to hold its file, a component, a line between the nodes and a manifestation.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click the tool <b>Node</b> (a machine), click the diagram, type <code>List server</code>, press Enter. Make another one: <code>Cockpit</code>.</li>
+<li>Click <b>Artifact</b> (a file that runs or is read), click inside <i>List server</i>, type <code>lists.war</code>. Put <code>route.app</code> in <i>Cockpit</i>. If
+the node is too small, it grows.</li>
+<li>Click <b>Component</b>, click on an empty place, type <code>Route planner</code>.</li>
+<li>Click <b>Association</b>, then <i>List server</i>, then <i>Cockpit</i>: the two machines are connected.</li>
+<li>Click <b>Manifestation</b>, then <code>lists.war</code>, then <i>Route planner</i>: this file contains that component.</li>
+</ol>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>A file made inside a node is deployed on it. You do not need a line.</li>
+<li><b>Usage</b>: what one needs from the other. <b>Generalization</b>: from a node to a node, or from an artifact to an artifact.</li>
+<li>A node made in Modelio can show its content as lines of text. To see boxes, click the node and set <b>View mode</b> to <code>DIAGRAM</code> on
+the right, under <b>Symbol</b>.</li>
+</ul>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>Ports, instances, and attributes inside nodes or artifacts. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-use-case.html">← Make a use case diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-state-machine.html">Make a state machine diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

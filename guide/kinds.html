@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Kinds of diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="kinds-of-diagram">Kinds of diagram</h1>
+<p>mlite draws fifteen kinds of Modelio diagram. It can change those with a "yes" or a list in the last column. The others are <b>read only</b>:
+you can find, check and draw them, but not save a change to them.</p>
+<div class="wide"><table>
+<thead><tr><th>Diagram</th><th>What it shows</th><th>Word after <code>--kind</code></th><th>Change and save</th></tr></thead>
+<tbody>
+<tr><td data-head="Diagram">Class, component</td><td data-head="What it shows">the parts of a system and their links; all that Modelio's palette for it makes</td><td data-head="Word after --kind"><code>ClassDiagram</code></td><td data-head="Change and save">yes; an information flow on an association's line is shown only</td></tr>
+<tr><td data-head="Diagram">Use case</td><td data-head="What it shows">who does what with a system</td><td data-head="Word after --kind"><code>UseCaseDiagram</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">Deployment</td><td data-head="What it shows">which machine runs what</td><td data-head="Word after --kind"><code>DeploymentDiagram</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">State machine</td><td data-head="What it shows">the life of one thing, step by step</td><td data-head="Word after --kind"><code>StateMachineDiagram</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">Activity</td><td data-head="What it shows">a piece of work, who does each step</td><td data-head="Word after --kind"><code>ActivityDiagram</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">Sequence</td><td data-head="What it shows">who says what to whom, in order</td><td data-head="Word after --kind"><code>SequenceDiagram</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">ArchiMate view</td><td data-head="What it shows">people, software, machines and reasons</td><td data-head="Word after --kind"><code>ArchimateView</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">ArchiMate viewpoint</td><td data-head="What it shows">which views belong together</td><td data-head="Word after --kind"><code>ViewPointDiagram</code></td><td data-head="Change and save">read only</td></tr>
+<tr><td data-head="Diagram">BPMN process</td><td data-head="What it shows">the steps of a business process</td><td data-head="Word after --kind"><code>BpmnProcessDesignDiagram</code></td><td data-head="Change and save">the lanes, the steps and the arrows between them</td></tr>
+<tr><td data-head="Diagram">BPMN sub-process</td><td data-head="What it shows">the steps inside one step</td><td data-head="Word after --kind"><code>BpmnSubProcessDiagram</code></td><td data-head="Change and save">the steps and the arrows between them; it is made with its step, and drawn inside it when the style shows a step's content</td></tr>
+<tr><td data-head="Diagram">BPMN collaboration</td><td data-head="What it shows">processes that send messages to each other</td><td data-head="Word after --kind"><code>BpmnCollaborationDiagram</code></td><td data-head="Change and save">yes</td></tr>
+<tr><td data-head="Diagram">SysML (four kinds)</td><td data-head="What it shows">the blocks of a machine and how they join</td><td data-head="Word after --kind"><code>StaticDiagram</code></td><td data-head="Change and save">blocks, their values, their parts and ports, the connectors between them and what flows on them, the values bound to a constraint, by commands and in the app; package diagrams by commands only</td></tr>
+<tr><td data-head="Diagram">Object</td><td data-head="What it shows">example things, their values and links</td><td data-head="Word after --kind"><code>ObjectDiagram</code></td><td data-head="Change and save">objects, their values and the links between them, by commands; the app shows it</td></tr>
+<tr><td data-head="Diagram">Composite structure</td><td data-head="What it shows">what is inside a class or a collaboration</td><td data-head="Word after --kind"><code>CompositeStructureDiagram</code></td><td data-head="Change and save">collaborations, their roles, uses and bindings, the parts of a class, by commands; the app shows it</td></tr>
+<tr><td data-head="Diagram">Communication</td><td data-head="What it shows">who sends what to whom, as a map</td><td data-head="Word after --kind"><code>CommunicationDiagram</code></td><td data-head="Change and save">nodes, the channels between them and their messages, by commands; the app shows it</td></tr>
+</tbody>
+</table></div>
+<p>"Yes" means most changes, not all: <a href="cli-saved.html">what the command line can save</a>, <a href="app-limits.html">what the app does not do yet</a>.
+The app can make and change all the kinds marked "yes", <a href="app-bpmn.html">BPMN processes</a> and <a href="app-sysml.html">SysML diagrams</a> but package diagrams: <a href="app-make.html">make a diagram</a>.</p>
+<h2 id="try-it">Try it</h2>
+<p>Find the state machine in Santa's workshop, then draw it by its ID:</p>
+<pre><code>mlite find santas-workshop --kind StateMachineDiagram</code></pre>
+<pre class="out"><code>StateMachineDiagram d9b34fb2-3b5e-4804-a6e9-4e2bd81d17ee "Life of a present" owner … "Life of a present"</code></pre>
+<pre><code>mlite render santas-workshop d9b34fb2-3b5e-4804-a6e9-4e2bd81d17ee -o life.svg</code></pre>
+<p class="picture"><a href="img/life.png"><img src="img/life.png" alt="The state machine Life of a present: from wished to unwrapped, with arrows between the states" width="640" height="146" loading="lazy"></a></p>
+<h2 id="what-read-only-means">What "read only" means</h2>
+<p>This file gives a new name to a viewpoint diagram. Save it as <code>viewpoint.jsonl</code>:</p>
+<pre><code>{"cmd": "rename", "id": "b19512fb-4c7c-4653-9f20-0b78484143fa", "name": "Viewpoints"}</code></pre>
+<p>mlite says no, writes nothing and ends with exit code 3:</p>
+<pre><code>mlite save santas-workshop --apply viewpoint.jsonl</code></pre>
+<pre class="out"><code>not written …: viewpoint diagrams are read only
+…</code></pre>
+<p>Make this change in Modelio.</p>
+<h2 id="add-to-the-other-kinds">Add to the other kinds</h2>
+<p>The mlite skill, a download for <a href="cli-agent.html">AI agents</a>, has an example for each kind. It is long, but an
+<a href="cli-agent.html">AI agent</a> can read it for you. This one makes an ArchiMate view and puts the lead reindeer on it. Save it as <code>view.jsonl</code>:</p>
+<pre><code>{"cmd": "create", "id": "12121212-1212-4212-8212-121212121212", "kind": "ArchimateView", "owner": "Santas Workshop/Santas Workshop/Santa's viewpoint", "name": "My view"}
+{"cmd": "show", "diagram": "12121212-1212-4212-8212-121212121212", "element": "659a8cf5-a290-4c6f-88a0-cef87c7c3978", "x": 40, "y": 40}</code></pre>
+<pre><code>mlite save santas-workshop --apply view.jsonl</code></pre>
+<p>An object diagram takes the same words: <code>ObjectDiagram</code>, <code>ObjectInstance</code> for a thing, <code>Slot</code> for one of its values, <code>InstanceLink</code> for a link
+between two things (<code>mlite help create</code> explains the command).</p>
+<p>A composite structure diagram has <code>Collaboration</code>, <code>Instance</code> for a role or a part, <code>CollaborationUse</code> and <code>Binding</code>
+(<code>mlite help create</code> explains the command).</p>
+<p>A communication diagram has <code>CommunicationInteraction</code>, <code>Instance</code> for a role, <code>CommunicationNode</code>, <code>CommunicationChannel</code> and <code>CommunicationMessage</code>
+(<code>mlite help create</code> explains the command).</p>
+<p>Modelio 6.2 has opened diagrams of these three kinds that mlite wrote, and shown the same thing (tried by us, on test projects).
+The app shows them without a palette and says so in its bottom line. <code>mlite find</code> and <code>mlite show</code> find what they show: objects, their values, collaborations, messages. The rectangles, texts, images and lines you draw
+freely on a diagram are in the picture. The command line can <a href="cli-layout.html#put-a-colour-behind-some-boxes">make and change them</a>; the app shows and keeps them.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysml.html">← Make and change SysML diagrams</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-save.html">Save, and go back to Modelio →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

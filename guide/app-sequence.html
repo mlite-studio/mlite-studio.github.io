@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a sequence diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-sequence-diagram">Make a sequence diagram</h1>
+<p><b>What you get:</b> who says what to whom, in the order of time: Santa asks an elf to wrap a present, then the reindeer take off.</p>
+<p><b>Before you start:</b> make an empty <b>Sequence diagram</b> and open it (<a href="app-make.html">how</a>). The app makes the interaction that
+holds it at the same time. Time goes from the top to the bottom.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="636" poster="img/sequence.jpg" aria-label="A sequence diagram made from an empty package: the lifelines Santa, Elf and Reindeer, a call with its answer, a message put between two others, and a part that happens only when the chimney is wide"><source src="img/sequence.mp4" type="video/mp4"></video><figcaption>Film: A sequence diagram made from an empty package: the lifelines Santa, Elf and Reindeer, a call with its answer, a message put between two others, and a part that happens only when the chimney is wide.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click the tool <b>Lifeline</b>, click the diagram, type <code>Santa</code>. Make two more to the right: <code>Elf</code> and <code>Reindeer</code>. They all stand at the
+top, wherever you click.</li>
+<li>Click <b>Synchronous Message</b> (a call that waits for its answer). Click the line under <i>Santa</i>, at the height you want, then the
+line under <i>Elf</i>. Type <code>wrap the present</code>. The answer is drawn too.</li>
+<li>Click <b>Asynchronous Message</b> (a call that does not wait). Click under <i>Santa</i>, lower, then under <i>Reindeer</i>. Type <code>take off</code>.</li>
+<li><b>Between two messages:</b> click there. What is below moves down.</li>
+</ol>
+<h2 id="a-part-with-a-condition">A part with a condition</h2>
+<ol>
+<li>Click <b>Combined Fragment</b>, then click below the last message.</li>
+<li>Choose its kind: <code>opt</code> (only if), <code>alt</code> (one or the other), <code>loop</code> (again and again), and more.</li>
+<li>Type the condition, for example <code>the chimney is wide</code>.</li>
+<li>Draw messages inside it, as before. It grows. Double-click the condition to change it.</li>
+</ol>
+<p><b>Interaction Operand</b> adds one more part to the frame, for example the <i>else</i> of an <code>alt</code>.</p>
+<h2 id="a-frame-saved-with-version-05">A frame saved with version 0.5</h2>
+<p>Version 0.5 of the app could save the parts of a frame in the wrong order: Modelio then shows the <i>else</i> on top. When you open such
+a project, the checks at the bottom right say so (<code>CHK-18</code>). Look at the frame in the app. If it is right there, click
+<b>Put them in order</b> beside the warning, then save. Nothing else changes, and Undo takes it back.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Click the same lifeline twice for a message to itself.</li>
+<li>To put a message before all the others, start it on the head of the lifeline.</li>
+<li><b>Creation Message</b> starts the life of its target. <b>Destruction Message</b> ends it.</li>
+<li><b>Interaction Use</b> points to another sequence diagram. The app asks which one.</li>
+</ul>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>You cannot move a message up or down: delete it and draw it again. You cannot choose which class a lifeline stands for. Gates and
+invariants are missing. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-activity.html">← Make an activity diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-archimate.html">Make an ArchiMate view →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

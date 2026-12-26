@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Start a new model · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="start-a-new-model">Start a new model</h1>
+<p><b>What you get:</b> a new Modelio project with a small class diagram: a sleigh and its two runners.</p>
+<p class="picture"><a href="img/garage.png"><img src="img/garage.png" alt="Two classes: Sleigh, with the attribute maxPresents, and Runner; a line with a filled diamond says that a sleigh has two runners" width="440" height="96" loading="lazy"></a></p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. You need no example and no Modelio.</p>
+<h2 id="1-make-an-empty-project">1. Make an empty project</h2>
+<pre><code>mlite new garage --name "Sleigh garage"</code></pre>
+<p>This makes the folder <code>garage</code>. Look inside:</p>
+<pre><code>mlite tree garage --depth 2</code></pre>
+<pre class="out"><code>Package "Sleigh garage" … below 13
+…
+  Package "sleigh garage" … below 0
+…</code></pre>
+<p>The first line is the project. The line <code>Package "sleigh garage"</code>, in small letters, is the package where your own elements go. A
+package is a folder of the model. Its path is <code>Sleigh garage/sleigh garage</code>. mlite also makes two other parts; leave them.</p>
+<p>You would rather click than type? The app begins the same project without the command line: <a href="app-make.html">make a diagram</a>. Or open the folder <code>garage</code> in the app now.</p>
+<h2 id="2-write-what-you-want-in-it">2. Write what you want in it</h2>
+<p>Save this as <code>garage.jsonl</code>, next to the folder <code>garage</code>. Each line is one change:</p>
+<pre><code>{"cmd": "create", "id": "11111111-1111-4111-8111-111111111111", "kind": "Class", "owner": "Sleigh garage/sleigh garage", "name": "Sleigh"}
+{"cmd": "create", "id": "22222222-2222-4222-8222-222222222222", "kind": "Class", "owner": "Sleigh garage/sleigh garage", "name": "Runner"}
+{"cmd": "create", "id": "33333333-3333-4333-8333-333333333333", "kind": "Attribute", "owner": "11111111-1111-4111-8111-111111111111", "name": "maxPresents", "type": "integer", "visibility": "private"}
+{"cmd": "create", "id": "55555555-5555-4555-8555-555555555555", "kind": "ClassDiagram", "owner": "Sleigh garage/sleigh garage", "name": "Garage"}
+{"cmd": "show", "diagram": "55555555-5555-4555-8555-555555555555", "element": "11111111-1111-4111-8111-111111111111", "x": 40, "y": 40, "width": 160, "height": 80}
+{"cmd": "show", "diagram": "55555555-5555-4555-8555-555555555555", "element": "22222222-2222-4222-8222-222222222222", "x": 320, "y": 40, "width": 160, "height": 80}
+{"cmd": "connect", "id": "44444444-4444-4444-8444-444444444444", "kind": "Association", "ends": [{"element": "11111111-1111-4111-8111-111111111111", "aggregation": "composite"}, {"element": "22222222-2222-4222-8222-222222222222", "role": "runners", "multiplicity": "2"}], "show": {"diagram": "55555555-5555-4555-8555-555555555555"}}
+{"cmd": "style", "diagram": "55555555-5555-4555-8555-555555555555", "box": "11111111-1111-4111-8111-111111111111", "name": "CLASS_ATT_GROUPVISIBLE", "value": "true"}</code></pre>
+<ul>
+<li><code>create</code> makes an element or a diagram. <code>owner</code> is the element that holds it.</li>
+<li><code>show</code> puts an element on a diagram. <code>x</code> and <code>y</code> are the place of its top left corner.</li>
+<li><code>connect</code> makes a link, and its <code>show</code> draws the line. <code>composite</code> marks the whole: a sleigh has two runners.</li>
+<li><code>style</code> with <code>CLASS_ATT_GROUPVISIBLE</code> shows the attributes in the box. A new box hides them.</li>
+</ul>
+<p><b>The IDs.</b> Every new thing needs an ID that nothing else has. The ones above are easy to read, and good for this exercise only. For
+your own model, make each one with <code>uuidgen | tr A-Z a-z</code>.</p>
+<h2 id="3-check-save-and-draw">3. Check, save and draw</h2>
+<pre><code>mlite check garage --apply garage.jsonl
+mlite save garage --apply garage.jsonl
+mlite render garage "Sleigh garage/sleigh garage/Garage" -o garage.svg</code></pre>
+<p>Open <code>garage.svg</code> in a browser: it is the picture at the top of this page. Modelio 6.2 opens the folder <code>garage</code> as a project.</p>
+<h2 id="4-add-more">4. Add more</h2>
+<p>These lines add an elf, and say that the elf needs the sleigh. Save them as <code>elf.jsonl</code>:</p>
+<pre><code>{"cmd": "create", "id": "88888888-8888-4888-8888-888888888888", "kind": "Class", "owner": "Sleigh garage/sleigh garage", "name": "Elf", "show": {"diagram": "Sleigh garage/sleigh garage/Garage", "x": 40, "y": 200, "width": 160, "height": 80}}
+{"cmd": "connect", "id": "99999999-9999-4999-8999-999999999999", "kind": "Usage", "source": "88888888-8888-4888-8888-888888888888", "target": "Sleigh garage/sleigh garage/Sleigh", "show": {"diagram": "Sleigh garage/sleigh garage/Garage"}}</code></pre>
+<pre><code>mlite save garage --apply elf.jsonl</code></pre>
+<ul>
+<li>Kinds of box: <code>Package</code>, <code>Class</code>, <code>Interface</code>, <code>Component</code>. Types of attribute: <code>string</code>, <code>integer</code>, <code>boolean</code>, <code>float</code>, <code>date</code>, or the ID of a class.</li>
+<li>Links with <code>source</code> and <code>target</code>: <code>Usage</code> (needs), <code>Generalization</code> (is a kind of), <code>InterfaceRealization</code> (offers an interface).</li>
+<li><code>Association</code> has two <code>ends</code> instead. <code>multiplicity</code> says how many: <code>1</code>, <code>0..1</code>, <code>*</code> (any number), <code>1..*</code>. For a looser whole, write <code>shared</code> in place of <code>composite</code>.</li>
+</ul>
+<p>All the others: <code>mlite help commands</code> lists them.</p>
+<h2 id="5-put-it-in-git">5. Put it in Git</h2>
+<pre><code>git init -q garage</code></pre>
+<p>Add a file <code>.gitignore</code> in <code>garage</code> with this line, because Modelio writes its own temporary files there: <code>.runtime/</code></p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>mlite new</code> says that the folder is not empty</b>: choose another name. It never writes over your files.</li>
+<li><b><code>ID not a UUID</code></b>: an ID must look like the ones above, with small letters.</li>
+<li><b><code>unknown ID or path</code></b>: a change cannot use the <i>path</i> of something made in the same file. Use its ID, as above.</li>
+<li><b>You ran <code>save</code> twice</b>: the second time, the IDs exist already and mlite refuses. That is right: the model is saved.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="install.html">← Install the command line</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-import.html">Import code →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

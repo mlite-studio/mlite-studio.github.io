@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a class diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-class-diagram">Make a class diagram</h1>
+<p><b>What you get:</b> three classes with an attribute and two lines: a letter has wishes, and a wish needs a toy.</p>
+<p><b>Before you start:</b> make an empty <b>Class diagram</b> and open it (<a href="app-make.html">how</a>).</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/class-diagram.jpg" aria-label="A class diagram made from an empty package: the classes Letter, Wish and Toy, an attribute in Letter, a composition and a usage"><source src="img/class-diagram.mp4" type="video/mp4"></video><figcaption>Film: A class diagram made from an empty package: the classes Letter, Wish and Toy, an attribute in Letter, a composition and a usage.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click the tool <b>Class</b>, click the diagram, type <code>Letter</code>, press Enter. Do the same for <code>Wish</code> and <code>Toy</code>.</li>
+<li>Click the tool <b>Attribute</b>, then the class <i>Letter</i>. Type <code>- childName : string</code> and press Enter.
+<a href="app-members.html">More about attributes and operations</a>.</li>
+<li>Click <b>Composition</b>, then <i>Letter</i> (the whole), then <i>Wish</i> (its part). The black diamond is at the whole.</li>
+<li>Click <b>Usage</b>, then <i>Wish</i>, then <i>Toy</i>: a wish needs a toy.</li>
+</ol>
+<h2 id="which-line">Which line?</h2>
+<div class="wide"><table>
+<thead><tr><th>Line</th><th>It says</th><th>Click first</th></tr></thead>
+<tbody>
+<tr><td data-head="Line">Association</td><td data-head="It says">these two know each other</td><td data-head="Click first">any of them; between a component and a class, the component</td></tr>
+<tr><td data-head="Line">Aggregation, Composition</td><td data-head="It says">this one has, or is made of, that one</td><td data-head="Click first">the whole</td></tr>
+<tr><td data-head="Line">Generalization</td><td data-head="It says">this is a kind of that</td><td data-head="Click first">the special one</td></tr>
+<tr><td data-head="Line">Interface Realization</td><td data-head="It says">this class or component offers that interface</td><td data-head="Click first">the class or component</td></tr>
+<tr><td data-head="Line">Usage</td><td data-head="It says">this one needs that one</td><td data-head="Click first">the one that needs</td></tr>
+<tr><td data-head="Line">Dependency, Traceability</td><td data-head="It says">this one depends on, or comes from, that one</td><td data-head="Click first">the one that depends</td></tr>
+<tr><td data-head="Line">Information Flow</td><td data-head="It says">information goes from here to there</td><td data-head="Click first">the sender</td></tr>
+</tbody>
+</table></div>
+<p><b>Generalization/Realization (auto)</b> chooses between the two for you.</p>
+<p>An association has names and numbers at its two ends: <a href="app-properties.html#the-two-ends-of-a-line">change the two ends of a line</a>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><b>Component</b> and <b>Interface</b> are in the same palette, so this is also how you make a component diagram.</li>
+<li><b>Note</b> adds a text. Click the element it is about, then write it on the right, under <b>Text</b>.</li>
+<li><b>Enumeration</b> is a list of choices. Add each choice with <b>Enumeration Literal</b>.</li>
+</ul>
+<h2 id="the-rarer-kinds">The rarer kinds</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="469" poster="img/class-kinds.jpg" aria-label="Three classes joined by one association with a diamond, a rule on two of them, and an example thing with a value"><source src="img/class-kinds.mp4" type="video/mp4"></video><figcaption>Film: Three classes joined by one association with a diamond, a rule on two of them, and an example thing with a value.</figcaption></figure>
+<div class="wide"><table>
+<thead><tr><th>You want</th><th>Tool</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td data-head="You want">an association of three classes or more</td><td data-head="Tool"><b>N-ary Association</b></td><td data-head="Do">click each class, then an empty place for its diamond</td></tr>
+<tr><td data-head="You want">a class that holds what an association knows</td><td data-head="Tool"><b>Class Association</b></td><td data-head="Do">click the line, then the class</td></tr>
+<tr><td data-head="You want">an error that an operation can give</td><td data-head="Tool"><b>Raised Exception</b></td><td data-head="Do">click the operation, then the class of the error</td></tr>
+<tr><td data-head="You want">a class with a part left open</td><td data-head="Tool"><b>Template Parameter</b></td><td data-head="Do">click the class, type <code>Item</code> or <code>size : integer = 10</code></td></tr>
+<tr><td data-head="You want">that part filled in</td><td data-head="Tool"><b>Template Instantiation</b></td><td data-head="Do">click the class that is made, then its template, type <code>Item -&gt; Toy</code></td></tr>
+<tr><td data-head="You want">a point where others connect</td><td data-head="Tool"><b>Port</b></td><td data-head="Do">click the border of a class or a component, type its name</td></tr>
+<tr><td data-head="You want">what a port offers, or needs</td><td data-head="Tool"><b>Provided Interface</b>, <b>Required Interface</b></td><td data-head="Do">click the port, then the interface; or an empty place, and type the interface's name</td></tr>
+<tr><td data-head="You want">an example thing</td><td data-head="Tool"><b>Instance</b></td><td data-head="Do">click an empty place, type <code>mine : Toy</code>; in a class it is a part of that class</td></tr>
+<tr><td data-head="You want">a value of that thing</td><td data-head="Tool"><b>Attribute Link</b></td><td data-head="Do">click it, type <code>colour = red</code></td></tr>
+<tr><td data-head="You want">who plays a role</td><td data-head="Tool"><b>Collaboration Use</b>, then <b>Binding</b></td><td data-head="Do">type <code>sale : Sale</code> for the use; then click the use, and who plays</td></tr>
+<tr><td data-head="You want">a rule</td><td data-head="Tool"><b>Constraint</b></td><td data-head="Do">click all it is about, lines too, then an empty place; type the rule</td></tr>
+<tr><td data-head="You want">a document</td><td data-head="Tool"><b>Document</b></td><td data-head="Do">click what it is about, type its name</td></tr>
+<tr><td data-head="You want">another diagram, small, beside what it tells more about</td><td data-head="Tool"><b>Related diagram link</b></td><td data-head="Do">click the box, then an empty place, and choose the diagram</td></tr>
+</tbody>
+</table></div>
+<p>A tool that takes several clicks keeps a green frame round what you clicked. Escape puts it down.
+<b>Constraint</b>, <b>Document</b> and <b>Related diagram link</b> are in the palette of every UML diagram the app can change.
+Double-click the small diagram to open it. Drag it, or pull its corner, as any box.</p>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>No tool puts an information flow on the line of an association, or a picture of another diagram on this one. When Modelio made them, the
+diagram shows them. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-tree.html">← Work in the tree</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-use-case.html">Make a use case diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

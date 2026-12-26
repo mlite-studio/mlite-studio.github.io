@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>mlite: the user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · user guide</p>
+<h1 id="mlite-the-user-guide">mlite: the user guide</h1>
+<p>mlite opens the models you made with <b>Modelio</b>, a tool for drawing diagrams of software and organisations. With
+mlite you can look at a model, check it, change it, draw its diagrams as pictures and share it as one web page.
+Modelio does not need to be running, and nothing you open is sent anywhere.</p>
+<p>mlite is an experiment. It is not a Modelio product, and it does not replace Modelio.</p>
+<p class="picture"><a href="img/letters.png"><img src="img/letters.png" alt="A class diagram drawn by mlite: a child writes a letter, the letter holds wishes, a wish becomes a present" width="760" height="353" loading="lazy"></a></p>
+<p>It comes in two forms. Both read and write the same model folder, so you can use both.</p>
+<ul>
+<li><b>The app</b> runs in a web browser. You click and drag. Start with <a href="app-look.html">look around in the app</a>.</li>
+<li><b>The command line</b> is a program you type commands to. It suits scripts and AI agents. Start with
+<a href="install.html">install the command line</a>.</li>
+</ul>
+<p><b>No model yet?</b> The app opens on an empty one: <a href="app-make.html">make a diagram</a> with nothing else.</p>
+<h2 id="i-want-to">I want to...</h2>
+<h3 id="start-and-look">Start and look</h3>
+<div><table class="jobs">
+<thead><tr><th>I want to...</th><th>In the app</th><th>On the command line</th></tr></thead>
+<tbody>
+<tr><td data-head="I want to...">install or open mlite</td><td data-head="In the app"><a href="app-look.html">Look around</a></td><td data-head="On the command line"><a href="install.html">Install</a></td></tr>
+<tr><td data-head="I want to...">start an empty Modelio project</td><td data-head="In the app">the app starts on one: <a href="app-make.html">make a diagram</a>, then <a href="app-make.html#keep-it">save it</a></td><td data-head="On the command line"><a href="cli-new.html">Start a new model</a></td></tr>
+<tr><td data-head="I want to...">make a model from program code</td><td data-head="In the app">not in the app</td><td data-head="On the command line"><a href="cli-import.html">Import code</a></td></tr>
+<tr><td data-head="I want to...">read a model on a phone</td><td data-head="In the app"><a href="app-phone.html">On a phone</a></td><td data-head="On the command line">not on a phone</td></tr>
+<tr><td data-head="I want to...">see what is in a model</td><td data-head="In the app"><a href="app-look.html">Look around</a></td><td data-head="On the command line"><a href="cli-look.html">Look at a model</a></td></tr>
+<tr><td data-head="I want to...">save a diagram as a picture</td><td data-head="In the app"><a href="app-look.html#copy-a-picture">Look around</a></td><td data-head="On the command line"><a href="cli-pictures.html">Draw every diagram</a></td></tr>
+<tr><td data-head="I want to...">know what a change would hit</td><td data-head="In the app"><a href="app-impact.html">See what a change would hit</a></td><td data-head="On the command line"><a href="cli-impact.html">See what a change would hit</a></td></tr>
+</tbody>
+</table></div>
+<h3 id="change">Change</h3>
+<div><table class="jobs">
+<thead><tr><th>I want to...</th><th>In the app</th><th>On the command line</th></tr></thead>
+<tbody>
+<tr><td data-head="I want to...">make a new diagram</td><td data-head="In the app"><a href="app-make.html">Make a diagram</a>, then the page of its kind</td><td data-head="On the command line"><a href="cli-new.html">Start a new model</a></td></tr>
+<tr><td data-head="I want to...">change a diagram</td><td data-head="In the app"><a href="app-edit.html">Change a diagram</a></td><td data-head="On the command line"><a href="cli-change.html">Change a model and save it</a></td></tr>
+<tr><td data-head="I want to...">place boxes, bend lines, zoom</td><td data-head="In the app"><a href="app-layout.html">Make a diagram easy to read</a></td><td data-head="On the command line"><a href="cli-layout.html">Place boxes</a></td></tr>
+<tr><td data-head="I want to...">write attributes and operations</td><td data-head="In the app"><a href="app-members.html">Attributes and operations</a></td><td data-head="On the command line"><a href="cli-new.html">Start a new model</a></td></tr>
+<tr><td data-head="I want to...">change a name or a description</td><td data-head="In the app"><a href="app-properties.html">Names, notes and properties</a></td><td data-head="On the command line"><a href="cli-change.html">Change a model and save it</a></td></tr>
+<tr><td data-head="I want to...">make stereotypes of your own</td><td data-head="In the app"><a href="app-stereotypes.html">Make your own stereotypes</a></td><td data-head="On the command line"><a href="cli-saved.html#stereotypes">What can be saved</a></td></tr>
+<tr><td data-head="I want to...">change colours</td><td data-head="In the app"><a href="app-colours.html">Colours</a></td><td data-head="On the command line"><a href="cli-layout.html#put-a-colour-behind-some-boxes">Place boxes</a></td></tr>
+<tr><td data-head="I want to...">draw a zone, a text or a picture on a diagram</td><td data-head="In the app"><a href="app-drawings.html">Draw on a diagram</a></td><td data-head="On the command line"><a href="cli-layout.html#put-a-colour-behind-some-boxes">Place boxes</a></td></tr>
+<tr><td data-head="I want to...">say why a part is there</td><td data-head="In the app"><a href="app-requirements.html">Requirements</a></td><td data-head="On the command line"><a href="cli-commands.html">Every command</a></td></tr>
+<tr><td data-head="I want to...">add or delete elements without a diagram</td><td data-head="In the app"><a href="app-tree.html">Work in the tree</a></td><td data-head="On the command line"><a href="cli-change.html">Change a model and save it</a></td></tr>
+</tbody>
+</table></div>
+<h3 id="the-kinds-of-diagram-in-the-app">The kinds of diagram, in the app</h3>
+<p>One page each, with a short film: <a href="app-class.html">class</a>, <a href="app-use-case.html">use case</a>, <a href="app-deployment.html">deployment</a>, <a href="app-state-machine.html">state machine</a>,
+<a href="app-activity.html">activity</a>, <a href="app-sequence.html">sequence</a>, <a href="app-archimate.html">ArchiMate view</a>, <a href="app-bpmn.html">BPMN process</a>, <a href="app-sysml.html">SysML diagrams</a>. <a href="kinds.html">What each kind shows</a>, and which ones are read only.</p>
+<h3 id="check-save-and-compare">Check, save and compare</h3>
+<div><table class="jobs">
+<thead><tr><th>I want to...</th><th>In the app</th><th>On the command line</th></tr></thead>
+<tbody>
+<tr><td data-head="I want to...">find mistakes in a model</td><td data-head="In the app"><a href="app-edit.html#the-checks">Change a diagram</a></td><td data-head="On the command line"><a href="cli-check.html">Check a model</a></td></tr>
+<tr><td data-head="I want to...">save, and go back to Modelio</td><td data-head="In the app"><a href="app-save.html">Save</a></td><td data-head="On the command line"><a href="cli-modelio-git.html">Modelio and Git</a></td></tr>
+<tr><td data-head="I want to...">keep a project safe, and take changes back</td><td data-head="In the app"><a href="cli-modelio-git.html">With or without Git</a></td><td data-head="On the command line"><a href="cli-modelio-git.html">With or without Git</a></td></tr>
+<tr><td data-head="I want to...">see what changed since the last version</td><td data-head="In the app">not in the app</td><td data-head="On the command line"><a href="cli-compare.html">See what changed</a></td></tr>
+</tbody>
+</table></div>
+<h3 id="share-and-look-up">Share and look up</h3>
+<div><table class="jobs">
+<thead><tr><th>I want to...</th><th>In the app</th><th>On the command line</th></tr></thead>
+<tbody>
+<tr><td data-head="I want to...">give the model to somebody as a text, a page or a PDF</td><td data-head="In the app"><a href="app-document.html">Make a document</a></td><td data-head="On the command line"><a href="cli-document.html">Write it as a document</a></td></tr>
+<tr><td data-head="I want to...">send a model to somebody, or read what you got</td><td data-head="In the app"><a href="app-shared-page.html">Follow a story</a></td><td data-head="On the command line"><a href="cli-share.html">Share a page with a tour</a></td></tr>
+<tr><td data-head="I want to...">explain a model step by step, or show it to a room</td><td data-head="In the app"><a href="app-tours.html">Make a tour, present it</a></td><td data-head="On the command line"><a href="cli-share.html#2-write-your-own-tour">Write your own tour</a></td></tr>
+<tr><td data-head="I want to...">let an AI agent do the work</td><td data-head="In the app">not in the app</td><td data-head="On the command line"><a href="cli-agent.html">Use an AI agent</a></td></tr>
+<tr><td data-head="I want to...">find a key, a command, a limit</td><td data-head="In the app"><a href="app-keys.html">Keys</a>, <a href="app-menu.html">the menu and small things</a>, <a href="app-limits.html">what the app does not do yet</a></td><td data-head="On the command line"><a href="cli-commands.html">Every command</a>, <a href="cli-saved.html">what can be saved</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="the-example-santas-workshop">The example: Santa's workshop</h2>
+<p>Every page uses the same small model: Santa's workshop, with its letters, presents, sleigh and computers. It is a
+folder named <code>santas-workshop</code>. It is not a public download yet.</p>
+<p>You do not have it? Use any Modelio 6.2 project folder, and put its name where a page says <code>santas-workshop</code>. The IDs in the
+examples are Santa's workshop's: <code>mlite find</code> prints yours. Or begin with <a href="app-make.html">make a diagram</a>, which needs no example.</p>
+<h2 id="six-words">Six words</h2>
+<ul>
+<li><b>Model</b>: everything Modelio knows about your subject. A diagram shows a part of it.</li>
+<li><b>Element</b>: one thing in the model, for example the class <code>Letter</code>.</li>
+<li><b>Diagram</b>: a drawing of some elements (boxes) and the links between them (lines). One element can be on several diagrams.</li>
+<li><b>Project folder</b>: the folder where Modelio keeps a model. It holds <code>project.conf</code> and <code>data</code>.</li>
+<li><b>ID</b>: the code that names one element for ever, such as <code>8488e52b-fec7-4417-b71a-17d71f581d83</code>. Names can change, IDs do not.</li>
+<li><b>Git</b>: a program that remembers every version of a folder. With it you can see and take back what mlite changed.</li>
+</ul>
+<h2 id="which-version-is-this-about">Which version is this about?</h2>
+<p>The command line's pages are about version 0.3.0, the app's pages about the app 0.10. In an older one some things are missing: 0.2.0 has no <code>mlite diff</code>, for
+example. <code>mlite --version</code> tells you yours.</p>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>See what changed · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="see-what-changed">See what changed</h1>
+<p><b>What you get:</b> a list of what is not the same between two versions of a model, in words, and a picture of each changed diagram.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. Open a terminal in the folder that holds <code>santas-workshop</code>, a <a href="cli-modelio-git.html">Git</a> clone.
+These commands do not change the model.</p>
+<h2 id="1-since-the-last-commit">1. Since the last commit</h2>
+<p>For this page, make some changes. Save this as <code>edits.jsonl</code>:</p>
+<pre><code>{"cmd": "rename", "id": "6c3dcab9-2007-4e52-8b83-3371ba36fc90", "name": "Lump of recycled coal"}
+{"cmd": "create", "id": "@sack", "kind": "Class", "owner": "Santas Workshop/Santa's Workshop/Letters and presents", "name": "Sack", "show": {"diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "x": 60, "y": 400, "width": 160, "height": 80}}
+{"cmd": "move", "diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "element": "4a8074eb-7722-4b06-a8de-4ec855463787", "x": 920, "y": 120}</code></pre>
+<pre><code>mlite save santas-workshop --apply edits.jsonl</code></pre>
+<p>Now ask what changed:</p>
+<pre><code>mlite diff santas-workshop</code></pre>
+<pre class="out"><code>3 changes: elements 1 added, 1 renamed; diagrams 1 redrawn
+…
+Santas Workshop/Santa's Workshop/Letters and presents (3)
+  renamed Class "Lump of coal" -&gt; "Lump of recycled coal"
+  added Class "Sack"
+  redrawn ClassDiagram "Letters and presents": 1 box added (Sack); 1 box moved (Workshop elf)</code></pre>
+<p>The changes are grouped by the package they are in. It does not matter which program made them, Modelio or mlite. The line <code>left out</code> counts
+what differs in the files and is no change of the model, such as Modelio's stamp.</p>
+<p><code>--git</code> names another version: a commit, a branch or a tag.</p>
+<pre><code>mlite diff santas-workshop --git HEAD~1 --summary</code></pre>
+<p><code>--summary</code> prints only how many of what. A long list is cut; <code>--full</code> prints all of it.</p>
+<h2 id="2-in-pictures">2. In pictures</h2>
+<pre><code>mlite diff santas-workshop --pictures changed --png</code></pre>
+<p>The folder <code>changed</code> gets a picture of each diagram that is not drawn as before: before on the left, after on the right.</p>
+<p class="picture"><a href="img/changes.png"><img src="img/changes.png" alt="The diagram Letters and presents twice: before on the left, after on the right, with a green frame round the new box and orange frames round the moved and the renamed one" width="760" height="193" loading="lazy"></a></p>
+<p>A green frame is new, a red dashed one is gone, an orange one is not the same. Without <code>--png</code> you get SVG.</p>
+<h2 id="3-two-folders-without-git">3. Two folders, without Git</h2>
+<p>Did you keep a copy of the project? Name the older one first. Here the copy is made with Git: <code>stash -u</code> puts your changes aside, the files
+that are new too, and <code>stash pop</code> brings them back:</p>
+<pre><code>git -C santas-workshop stash -q -u
+cp -R santas-workshop workshop-before
+git -C santas-workshop stash pop -q</code></pre>
+<pre><code>mlite diff workshop-before santas-workshop</code></pre>
+<pre class="out"><code>3 changes: elements 1 added, 1 renamed; diagrams 1 redrawn
+…
+  added Class "Sack"
+…</code></pre>
+<h2 id="for-a-script">For a script</h2>
+<p><code>--json</code> prints the whole list for a program. The exit code is 0 when nothing changed, 1 when something did, and 2 when mlite could not compare.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>no difference</code></b>, but you changed something: did you save it? mlite reads the files, not what is open in Modelio.</li>
+<li><b><code>not a clone of Git</code></b>: the folder has no history. Compare two folders, as in step 3.</li>
+<li><b>A part <code>not read by mlite</code></b>: something in Modelio's files changed that mlite does not know. It says which file and which value; Modelio shows it.</li>
+<li><b>An element is <code>removed</code> and one of the same name <code>added</code></b>: it was deleted and made again. For Modelio that is another element.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-modelio-git.html">← Modelio and Git</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-document.html">Write the model as a document →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

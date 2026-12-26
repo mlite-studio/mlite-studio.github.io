@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Draw on a diagram: zones, texts, pictures · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="draw-on-a-diagram-zones-texts-pictures">Draw on a diagram: zones, texts, pictures</h1>
+<p><b>What you get:</b> a coloured zone behind some boxes, a text beside them and a line that points at them.</p>
+<p><b>Before you start:</b> open a model in the app and a diagram in it (<a href="app-look.html">how</a>). A <b>free drawing</b> belongs to the picture, not to the
+model: it is no element, and it is not in the tree.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/drawings.jpg" aria-label="A class diagram: a rectangle is drawn round four boxes, put behind them and coloured, then a red text is typed and a line is drawn from it to the zone"><source src="img/drawings.mp4" type="video/mp4"></video><figcaption>Film: A class diagram: a rectangle is drawn round four boxes, put behind them and coloured, then a red text is typed and a line is drawn from it to the zone.</figcaption></figure>
+<h2 id="1-put-a-zone-behind-some-boxes">1. Put a zone behind some boxes</h2>
+<ol>
+<li>Scroll to the end of the palette and click the last group: <b>Free drawing</b>. It is named <b>Drawings</b> or <b>Annotations</b> on some diagrams. It opens.</li>
+<li>Click <b>Rectangle</b>. Press the mouse beside the boxes, drag a frame round them and let go.</li>
+<li>The zone hides the boxes. Right-click it: <b>Move drawing to background</b>.</li>
+<li>On the right, choose its <b>Fill color</b> and <b>Line color</b>.</li>
+</ol>
+<p>A click on a box now takes the box, and a click between the boxes takes the zone.</p>
+<h2 id="2-write-a-text">2. Write a text</h2>
+<ol>
+<li>Click <b>Text</b>, then the place on the diagram.</li>
+<li>Type. <b>Enter</b> keeps the text, <b>Shift+Enter</b> begins a new line, <b>Escape</b> drops what you typed.</li>
+<li>To change it later, double-click it.</li>
+</ol>
+<p>A <b>Text</b> is made as large as its frame. For a longer text take <b>HTML text</b>: it breaks its lines by itself.</p>
+<h2 id="3-draw-a-line">3. Draw a line</h2>
+<p>Click <b>Line</b> and drag. Or click where the line starts, then where it ends.</p>
+<ul>
+<li><b>Bend it</b>: press on the line and pull. A double click on the bend takes it away.</li>
+<li><b>Move it</b>: hold Shift and drag it.</li>
+<li><b>Give it an arrow</b>: on the right, under <i>Target decoration</i>, choose a <i>Decoration type</i>.</li>
+</ul>
+<h2 id="4-add-a-picture">4. Add a picture</h2>
+<p>Click <b>Image</b>, click the diagram and choose a file. A PNG stays as it is; a JPEG, a GIF, a WebP or an SVG becomes a PNG. The PNG may have
+at most <b>2 MB</b>, because it is kept inside the diagram.</p>
+<h2 id="change-a-drawing">Change a drawing</h2>
+<div class="wide"><table>
+<thead><tr><th>You want to...</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td data-head="You want to...">move it</td><td data-head="Do this">drag it</td></tr>
+<tr><td data-head="You want to...">change its size</td><td data-head="Do this">click it, then drag the small square at its lower right corner</td></tr>
+<tr><td data-head="You want to...">draw a square or a circle</td><td data-head="Do this">hold Shift while you drag</td></tr>
+<tr><td data-head="You want to...">put it over or under another drawing</td><td data-head="Do this">right-click it: <b>Bring to front</b>, <b>Send to back</b></td></tr>
+<tr><td data-head="You want to...">put it over the boxes again</td><td data-head="Do this">right-click it: <b>Move drawing to foreground</b></td></tr>
+<tr><td data-head="You want to...">get its first look back</td><td data-head="Do this">on the right: <b>Cancel the local changes</b></td></tr>
+<tr><td data-head="You want to...">delete it</td><td data-head="Do this">click it, then Delete</td></tr>
+</tbody>
+</table></div>
+<p>Each step is one undo. Save writes the drawings into Modelio's own files, and Modelio shows them.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>A SysML diagram offers four of the six: rectangle, ellipse, text and line. Modelio does the same.</li>
+<li>A shape without a fill is taken by its outline or its text, so you can click what is inside it.</li>
+<li>On the command line, the same is done with <a href="cli-layout.html#put-a-colour-behind-some-boxes"><code>draw</code> and <code>erase</code></a>.</li>
+</ul>
+<h2 id="not-there-yet">Not there yet</h2>
+<ul>
+<li>A link from a drawing to an element, and a line that follows a shape.</li>
+<li>Buttons for bold or lists in an HTML text: one that has them is shown as its HTML.</li>
+<li>A copy of a drawing.</li>
+</ul>
+<p><a href="app-limits.html">All limits</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>You cannot click the drawing</b>: a tool may be held. Press Escape first.</li>
+<li><b>The group is not in the palette</b>: the diagram is <a href="kinds.html#what-read-only-means">read only</a>.</li>
+<li><b>The bottom line refuses the picture</b>: it says the size, or that the file is no picture. Make it smaller, then try again.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-colours.html">← Change the colours of a box or a line</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-requirements.html">Requirements: say why →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

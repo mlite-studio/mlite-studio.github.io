@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Requirements: say why · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="requirements-say-why">Requirements: say why</h1>
+<p><b>What you get:</b> a link from a part of your system to the requirement it fulfils. Later, you can see why each part is there.</p>
+<p><b>Before you start:</b> open a model in the app (<a href="app-look.html">how</a>). A <b>requirement</b> is something that must be true, for example "Never
+wake a sleeper". Requirements belong to the ArchiMate part of a model.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/satisfy.jpg" aria-label="The component Route planner is chosen; on the right the requirement Check the list twice is typed under Traceability; a click on it shows all that satisfies it"><source src="img/satisfy.mp4" type="video/mp4"></video><figcaption>Film: The component Route planner is chosen; on the right the requirement Check the list twice is typed under Traceability; a click on it shows all that satisfies it.</figcaption></figure>
+<h2 id="say-what-satisfies-a-requirement">Say what satisfies a requirement</h2>
+<ol>
+<li>Click a component, a class, an interface or a package. In the film it is <i>Route planner</i>, on the diagram <i>Workshop software</i>.</li>
+<li>On the right, under <b>Traceability</b>, type the name of the requirement in <b>Add a requirement it satisfies</b>: here <code>Check the list twice</code>.</li>
+<li>Choose it in the list and press Enter, or click somewhere else.</li>
+</ol>
+<p>The link is now in the model. Click the name to go to the requirement: it lists all that satisfies it. The red cross beside a link removes it.</p>
+<h2 id="see-the-reasons-in-one-picture">See the reasons in one picture</h2>
+<p>Type <code>Why we do it</code> in the search field and press Enter.</p>
+<p class="picture"><a href="img/app-archimate.png"><img src="img/app-archimate.png" alt="The view Why we do it: the goals at the top, the requirements in violet, the software that fulfils them in blue, and the palette with ArchiMate&#x27;s signs" width="960" height="600" loading="lazy"></a></p>
+<p>Read it from the bottom: the route planner is there so that Santa is back before breakfast, and that is needed for a smile in every home.</p>
+<h2 id="make-a-requirement">Make a requirement</h2>
+<ul>
+<li><b>On a view</b>: click <b>Requirement</b> in the palette, click the view, type the name. Goals and other reasons work in the same way.</li>
+<li><b>In the tree</b>: open the ArchiMate part (three olive hexagons), then <i>Model</i>. Right-click the folder <i>Motivation</i>: <b>Create element</b>,
+then <b>Requirement</b>. If the menu then offers words such as «Measure», these are the kinds of requirement of your project. Choose one, or
+<b>No stereotype</b>.</li>
+</ul>
+<p>A requirement that nothing satisfies gives a warning in <a href="app-edit.html#the-checks">the checks</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-drawings.html">← Draw on a diagram: zones, texts, pictures</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-tree.html">Work in the tree →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

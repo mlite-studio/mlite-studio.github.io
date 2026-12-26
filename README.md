@@ -63,11 +63,13 @@ Do this **before** you save the project in Modelio, and keep your copy or your G
 - SysML: package and requirement diagrams and units are made in Modelio.
 - BPMN elements, ports and parts are not moved in the tree.
 
+**The user guide**, one short page for each job, for the app and the command line: <https://mlite-studio.github.io/guide/>
+
 **The command line**, for scripts and AI agents: `mlite` reads, checks and draws Modelio projects, for macOS,
 Windows and (with Node) everything else. **Download it: <https://mlite-studio.github.io/cli/>**
 
 This is a **preview**: an independent experiment, not a Modelio product. The app's terms: [LICENSE.txt](LICENSE.txt).
 Third-party software in the app: [NOTICES.txt](NOTICES.txt).
 
-This repository holds only the built app and the command line's page (`cli/`); the command line's downloads are
-its releases. Both are published from mlite's releases; do not edit it by hand, as the next release overwrites it.
+This repository holds only the built app, the user guide (`guide/`) and the command line's page (`cli/`); the command line's downloads are
+its releases. All are published from mlite's releases; do not edit it by hand, as the next release overwrites it.

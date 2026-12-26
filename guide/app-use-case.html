@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a use case diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-use-case-diagram">Make a use case diagram</h1>
+<p><b>What you get:</b> a picture of who does what with a system: Santa delivers presents with his sleigh.</p>
+<p><b>Before you start:</b> make an empty <b>Use case diagram</b> and open it (<a href="app-make.html">how</a>).</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/use-cases.jpg" aria-label="A use case diagram made from an empty package: the actor Santa, the package Sleigh with two use cases inside, a line from Santa and an include; an extend that starts from the actor is refused"><source src="img/use-cases.mp4" type="video/mp4"></video><figcaption>Film: A use case diagram made from an empty package: the actor Santa, the package Sleigh with two use cases inside, a line from Santa and an include; an extend that starts from the actor is refused.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click the tool <b>Actor</b>, click at the left of the diagram, type <code>Santa</code>, press Enter.</li>
+<li>Click <b>Package</b>, click to the right of Santa, type <code>Sleigh</code>. The package is the border of the system. The actors stay outside.</li>
+<li>Click <b>Use Case</b>, click inside <i>Sleigh</i>, type <code>Deliver</code>. Make another one: <code>Plan the route</code>.</li>
+<li>Click <b>Communication Link</b>, then <i>Santa</i>, then <i>Deliver</i>: Santa takes part in the delivery.</li>
+<li>Click <b>Inclusion relationship</b>, then <i>Deliver</i>, then <i>Plan the route</i>: to deliver, Santa always plans the route.</li>
+</ol>
+<h2 id="which-line">Which line?</h2>
+<div class="wide"><table>
+<thead><tr><th>Line</th><th>It says</th><th>From, to</th></tr></thead>
+<tbody>
+<tr><td data-head="Line">Communication Link</td><td data-head="It says">this person takes part</td><td data-head="From, to">actor, use case</td></tr>
+<tr><td data-head="Line">Inclusion relationship</td><td data-head="It says">this work always contains that work</td><td data-head="From, to">use case, the one it contains</td></tr>
+<tr><td data-head="Line">Extension relationship</td><td data-head="It says">this work is sometimes added to that work</td><td data-head="From, to">the extra use case, the normal one</td></tr>
+<tr><td data-head="Line">Generalization</td><td data-head="It says">this is a kind of that</td><td data-head="From, to">two actors, or two use cases</td></tr>
+</tbody>
+</table></div>
+<p>A line that is not allowed is refused, and the line at the bottom says why. An actor, for example, cannot be the start of an
+extension.</p>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>Extension points, and attributes inside actors or use cases. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-class.html">← Make a class diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-deployment.html">Make a deployment diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

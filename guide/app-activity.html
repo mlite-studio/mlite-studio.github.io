@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make an activity diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-an-activity-diagram">Make an activity diagram</h1>
+<p><b>What you get:</b> a piece of work, step by step, and who does each step: an elf packs a present.</p>
+<p><b>Before you start:</b> make an empty <b>Activity diagram</b> and open it (<a href="app-make.html">how</a>). The app makes the activity that holds
+it at the same time.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/activity.jpg" aria-label="An activity diagram made from an empty package: two columns, a start point, the actions Wrap and Label, a pin and the arrows between them, then a third column"><source src="img/activity.mp4" type="video/mp4"></video><figcaption>Film: An activity diagram made from an empty package: two columns, a start point, the actions Wrap and Label, a pin and the arrows between them, then a third column.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click the tool <b>Vertical Partitions</b> and click the diagram. You get two columns, one for each person. Type <code>Elf</code> for the first.</li>
+<li>Click <b>Initial Node</b> and click in the first column: the start.</li>
+<li>Click <b>Action</b>, click in the first column, type <code>Wrap</code>. In the second column, make <code>Label</code>. An action belongs to the column you click.</li>
+<li>Click <b>Control Flow</b>, then the start, then <i>Wrap</i>: the order of the steps.</li>
+<li>Click <b>Activity Final Node</b> and click under <i>Label</i>: the end. Join them with a <b>Control Flow</b>.</li>
+</ol>
+<h2 id="a-thing-that-goes-from-step-to-step">A thing that goes from step to step</h2>
+<ol>
+<li>Click <b>Output Pin</b>, then the action <i>Wrap</i>. Type <code>present</code>. A pin is a small square on the border of the action.</li>
+<li>Click <b>Object Flow</b>, then the pin, then <i>Label</i>: the present goes to the next step. If another arrow lies on the pin, click the edge
+of the pin, not its middle.</li>
+</ol>
+<p><b>Flow (auto)</b> chooses for you: an object flow when one end is a pin or an object, else a control flow.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><b>Sibling Partition</b> adds a column. <b>Sub-Partitions</b> cuts one in two; do it before you put
+actions in it, because Modelio shows actions or partitions inside a partition, not both. <b>Horizontal Partitions</b> makes rows in place of columns.</li>
+<li><b>Decision-Merge</b> and <b>Fork/Join</b> split the way, or bring it together again.</li>
+<li>An arrow has a <b>Guard</b> (its condition) and a <b>Weight</b>: click it and look on the right.</li>
+<li>An action with pins stays where you put it, in mlite and in Modelio. A pin may stand a few pixels lower than you put it, when its name reaches over the action.</li>
+</ul>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>Structured nodes, time events, value pins and exception handlers. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-state-machine.html">← Make a state machine diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sequence.html">Make a sequence diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

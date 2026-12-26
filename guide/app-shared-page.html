@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Follow a story: read a shared page · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="follow-a-story-read-a-shared-page">Follow a story: read a shared page</h1>
+<p><b>What you get:</b> a walk through a model that somebody sent you as one HTML file.</p>
+<p><b>Before you start:</b> open the file in a web browser. You need nothing else, not even a network. Nothing you do there is sent anywhere.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="488" poster="img/tour.jpg" aria-label="A tour of a page: the whole diagram first, then from one message to the next, a class diagram, and other stories at the end"><source src="img/tour.mp4" type="video/mp4"></video><figcaption>Film: A tour of a page: the whole diagram first, then from one message to the next, a class diagram, and other stories at the end.</figcaption></figure>
+<h2 id="follow-the-tour">Follow the tour</h2>
+<ol>
+<li>Read the card, then press <b>Next</b>. The arrow keys work too.</li>
+<li>The box or the line the card talks about is marked, and the rest is pale.</li>
+<li>On the first card, and at the end, you can choose another tour, if the page has several.</li>
+</ol>
+<h2 id="look-around-by-yourself">Look around by yourself</h2>
+<p>Click anywhere: it is the full app. Search, open other diagrams, zoom (<a href="app-look.html">how</a>). The cross closes the card. <b>Take the tour</b>,
+at the top, brings it back. <b>About this page</b> tells whose model it is and which version of the app shows it.</p>
+<p>You can also change things. You cannot break anything: load the page again, and it is as it was sent.</p>
+<h2 id="send-your-changes-back">Send your changes back</h2>
+<ol>
+<li>Make your changes (<a href="app-edit.html">how</a>).</li>
+<li>Click the floppy disk. Your browser downloads a small file, for example <code>Santas Workshop-changes-2026-12-23-2157.jsonl</code>.</li>
+<li>Send this file to the person who sent you the page.</li>
+</ol>
+<p>You saved more than once? Send only the newest file. It has all your changes.</p>
+<p>While you have changes that are not in a downloaded file, the floppy disk has a red dot, and the browser asks before you close the page.</p>
+<h2 id="if-you-receive-such-a-file">If you receive such a file</h2>
+<p>Put it next to the project and give it to the <a href="cli-change.html#3-look-before-you-save">command line</a>, first to look, then to save:</p>
+<pre><code>mlite check santas-workshop --apply "Santas Workshop-changes-2026-12-23-2157.jsonl"
+mlite save santas-workshop --apply "Santas Workshop-changes-2026-12-23-2157.jsonl"</code></pre>
+<p>Use it once, on the project as it was when you made the page.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>There is no card</b>: the page was made without a tour, or the card is closed. Look for <b>Take the tour</b> at the top.</li>
+<li><b>You want to send somebody to one step</b>: add <code>#stop-3</code> to the address of the page for step 3.</li>
+<li><b>You want to make such a page</b>: <a href="app-tours.html">make a tour</a>, then <a href="cli-share.html">share a page with it</a>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-document.html">← Make a document of the model</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-tours.html">Make a tour, and present it →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

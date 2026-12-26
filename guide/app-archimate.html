@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make an ArchiMate view · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-an-archimate-view">Make an ArchiMate view</h1>
+<p><b>What you get:</b> one picture with people, software and machines: Santa delivers with a route planner on the sleigh's computer.</p>
+<p><b>Before you start:</b> open a model in the app (<a href="app-look.html">how</a>). ArchiMate is a drawing language for organisations. A <b>view</b> is one
+ArchiMate diagram.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="636" poster="img/layers.jpg" aria-label="An ArchiMate view made from an empty viewpoint: Santa, the process Deliver, a route planner and a computer with the lines between them, then an actor inside a grouping"><source src="img/layers.mp4" type="video/mp4"></video><figcaption>Film: An ArchiMate view made from an empty viewpoint: Santa, the process Deliver, a route planner and a computer with the lines between them, then an actor inside a grouping.</figcaption></figure>
+<h2 id="1-start-the-view">1. Start the view</h2>
+<ol>
+<li>In the tree, open the part of the model with three olive hexagons and find a <b>viewpoint</b> (an eye). In a new project it is named <i>ViewPoint</i> and has an empty view in it already. In Santa's workshop it is in the
+second <i>Santas Workshop</i> and is named <i>Santa's viewpoint</i>.</li>
+<li>Right-click it: <b>Create diagram</b>, then <b>ArchiMate view</b>. Type a name and press Enter.</li>
+<li>Click the new view in the tree to open it.</li>
+</ol>
+<h2 id="2-add-people-software-and-machines">2. Add people, software and machines</h2>
+<p>The palette has a group for each layer: <b>Business</b>, <b>Application</b>, <b>Technology</b> and so on. A click on a group's title folds it. Click a tool,
+click the view, type the name. The colours tell what a tool is for:</p>
+<div class="wide"><table>
+<thead><tr><th>Colour</th><th>For example</th></tr></thead>
+<tbody>
+<tr><td data-head="Colour">yellow</td><td data-head="For example">Business Actor, Business Process: people and their work</td></tr>
+<tr><td data-head="Colour">blue</td><td data-head="For example">Application Component: software</td></tr>
+<tr><td data-head="Colour">green</td><td data-head="For example">Device, System Software: machines</td></tr>
+<tr><td data-head="Colour">violet</td><td data-head="For example">Goal, Requirement: the reasons. <a href="app-requirements.html">More</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="3-draw-the-lines">3. Draw the lines</h2>
+<p>Click a tool of <b>Relationships</b>, below the layers, then the first box, then the second. In the film: <i>Santa</i> is <b>assigned</b> to <i>Deliver</i>, and the route
+planner <b>serves</b> <i>Deliver</i>. ArchiMate says which lines may join which boxes. When it does not allow one, the box gets a red frame
+and the line at the bottom says why.</p>
+<h2 id="4-a-box-inside-a-box">4. A box inside a box</h2>
+<p>Click inside another box. A small menu asks what holds the new one there. <i>Aggregation</i> is right for a group and its members. The
+sign of the relationship is then drawn at the foot of the outer box.</p>
+<h2 id="good-to-know">Good to know</h2>
+<p>The strength of an influence (<code>+</code>, <code>--</code>), the direction of an association, and read or write for an access: click the line and look on the right.</p>
+<h2 id="not-there-yet">Not there yet</h2>
+<ul>
+<li>You cannot drag a box into another box: make it there.</li>
+</ul>
+<p><a href="app-limits.html">All limits</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>The diagram <i>ViewPointDiagram</i> has a red padlock</b>: it only shows how the views belong together. It is read only.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sequence.html">← Make a sequence diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-bpmn.html">Make and change a BPMN process →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Names, notes and properties · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="names-notes-and-properties">Names, notes and properties</h1>
+<p><b>What you get:</b> better names and descriptions, written once and seen everywhere the element is used.</p>
+<p><b>Before you start:</b> open a model in the app (<a href="app-look.html">how</a>) and click an element, on a diagram or in the tree. What the
+model says about it is on the right.</p>
+<p class="picture"><a href="img/app-properties.png"><img src="img/app-properties.png" alt="The class Sleigh is chosen; on the right its name and its description, which has just been changed" width="960" height="600" loading="lazy"></a></p>
+<h2 id="change-the-name">Change the name</h2>
+<p>Type the new name in <b>Name</b> and press Enter. It changes on every diagram that shows the element.</p>
+<h2 id="write-a-description">Write a description</h2>
+<p>Type in <b>Documentation</b>, then click somewhere else. A line has this field too. This is the text that Modelio keeps as the element's <i>description</i> note. If
+there was none, the app makes one.</p>
+<h2 id="the-two-ends-of-a-line">The two ends of a line</h2>
+<p>Click a line between two classes. Each end has three fields: <b>Role</b> (what the other side calls it), <b>How many</b> (<code>1</code>, <code>0..1</code> for
+none or one, <code>*</code> for any number, <code>1..*</code> for at least one) and <b>Is the whole</b> (a sleigh is the whole, its bells are parts: choose
+<i>composition</i> and the black diamond appears). Press Enter after typing.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="319" poster="img/fields.jpg" aria-label="An association&#x27;s ends get a role, a number and a composition; then an arrow between two states gets its guard"><source src="img/fields.mp4" type="video/mp4"></video><figcaption>Film: An association&#x27;s ends get a role, a number and a composition; then an arrow between two states gets its guard.</figcaption></figure>
+<p>Other lines have other fields: <a href="app-state-machine.html#say-when-the-state-changes">the arrows of a state machine</a>, and the strength of
+an ArchiMate influence.</p>
+<h2 id="add-a-stereotype">Add a stereotype</h2>
+<p>A <b>stereotype</b> is a label that your project defines, such as «Need». It can change the picture of a box, and have its own values.</p>
+<ol>
+<li>Click a box, a line, or an element in the tree. On the right, find <b>Element</b>.</li>
+<li>Choose from the list <b>Add a stereotype</b>. It has only those that fit. No list: your project has none for this element.</li>
+<li>To take one off, click the red cross beside its name.</li>
+</ol>
+<figure><video controls muted loop playsinline preload="none" width="960" height="308" poster="img/stereotype.jpg" aria-label="In an attack tree, the gate OR loses its stereotype and gets AND: its picture changes at once"><source src="img/stereotype.mp4" type="video/mp4"></video><figcaption>Film: In an attack tree, the gate OR loses its stereotype and gets AND: its picture changes at once.</figcaption></figure>
+<p>If it holds values, the app first says how many. They stay in the project, and come back when you add the stereotype again.</p>
+<p><a href="app-edit.html#several-boxes-at-once">Several boxes at once</a>: choose them, then use the same list.</p>
+<h2 id="the-values-of-a-stereotype">The values of a stereotype</h2>
+<p>They are below the name of the stereotype. Choose from the list or type, then click somewhere else.</p>
+<h2 id="what-else-is-there">What else is there</h2>
+<ul>
+<li><b>Abstract</b>: for a class, a component or an interface. An abstract class is only a general idea: <code>Present</code> is abstract,
+because a real present is always a toy or a lump of coal. Its name is in slanted letters.</li>
+<li><b>Owner</b>: the element that holds this one. Click it to go there.</li>
+<li><b>Attributes</b>, <b>Operations</b>: <a href="app-members.html">the lines inside a class</a>.</li>
+<li><b>Traceability</b>: which requirements it satisfies, and what it is traced to. See <a href="app-requirements.html">requirements</a>.</li>
+<li><b>Shown in</b>: every diagram that shows it. Click one to open it.</li>
+<li><b>Symbol</b>: how this box or line looks on this diagram. See <a href="app-colours.html">colours</a>.</li>
+<li><b>Element</b>: what Modelio keeps about it. Most of it is only shown here.</li>
+</ul>
+<p>Click the title of a part to close it. It stays closed for the next elements too.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>The field shows the old text again</b>: the model cannot hold what you typed. The line at the bottom of the window says why.</li>
+<li><b>The fields are grey</b>: the element is on a read-only diagram, or belongs to a library (a ready-made model that your project only uses). Change it in Modelio.</li>
+<li><b>Your text is gone</b>: did you press Undo? Redo brings it back.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-members.html">← Attributes and operations</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-stereotypes.html">Make your own stereotypes →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

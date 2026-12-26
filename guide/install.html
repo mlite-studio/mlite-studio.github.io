@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Install the command line · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="install-the-command-line">Install the command line</h1>
+<p><b>What you get:</b> the program <code>mlite</code>, ready to use in a terminal (the window where you type commands).</p>
+<p><b>Before you start:</b> you need a Mac with Apple silicon, a Windows PC, or any computer with
+<a href="https://nodejs.org">Node</a> 22 or later.</p>
+<h2 id="on-a-mac">On a Mac</h2>
+<ol>
+<li>Download the file for macOS from <a href="https://mlite-studio.github.io/cli/">https://mlite-studio.github.io/cli/</a>.</li>
+<li>Open a terminal in your download folder and unpack the file. Put your version's number in place of <code>0.3.0</code>:
+<pre><code>tar xzf mlite-0.3.0-macos-arm64.tar.gz</code></pre></li>
+<li>macOS marks downloaded programs and may refuse to start them. Remove the mark:
+<pre><code>xattr -dr com.apple.quarantine mlite-0.3.0-macos-arm64</code></pre></li>
+<li>Copy the program to a folder where your terminal looks for programs:
+<pre><code>mkdir -p ~/.local/bin
+cp mlite-0.3.0-macos-arm64/mlite* ~/.local/bin/</code></pre></li>
+</ol>
+<h2 id="on-windows">On Windows</h2>
+<p>This version is a preview: it was built on a Mac and we have not tried it on Windows.</p>
+<ol>
+<li>Download the Windows file from the same page and unzip it.</li>
+<li>Put all its files in one folder that is on your <code>PATH</code> (the list of folders where Windows looks for programs).</li>
+<li>Windows may warn about an unknown publisher, because the program is not signed.</li>
+</ol>
+<h2 id="on-linux-and-others">On Linux and others</h2>
+<ol>
+<li>Download the <code>wasm</code> file from the same page and unzip it. Keep its files together.</li>
+<li>Type <code>node mlite.mjs</code> wherever this guide says <code>mlite</code>.</li>
+</ol>
+<h2 id="see-that-it-works">See that it works</h2>
+<pre><code>mlite --version</code></pre>
+<pre class="out"><code>mlite …</code></pre>
+<p>Then go on to <a href="cli-look.html">look at a model</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>command not found: mlite</code></b>: the terminal does not look in <code>~/.local/bin</code>. Add this line to the file <code>~/.zshrc</code>,
+then open a new terminal: <code>export PATH="$HOME/.local/bin:$PATH"</code>.</li>
+<li><b>macOS says it cannot check the program</b>: do step 3 again, on the copy in <code>~/.local/bin</code> too.</li>
+<li><b>You want to be sure the download is right</b>: the download page gives a check code (SHA-256) for each file.
+<code>shasum -a 256 &lt;file&gt;</code> prints the code of yours. The two must be the same.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span></span><a href="index.html">All pages</a><span><a rel="next" href="cli-new.html">Start a new model →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

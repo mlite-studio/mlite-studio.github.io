@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Share a page with a tour · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="share-a-page-with-a-tour">Share a page with a tour</h1>
+<p><b>What you get:</b> one HTML file with your model inside. Whoever gets it opens it in a web browser and is led through the
+model step by step. They need no Modelio, no installation and no network.</p>
+<p class="picture"><a href="img/tour-stop.png"><img src="img/tour-stop.png" alt="A shared page: the card of a tour on the right says what the marked box on the diagram is" width="760" height="475" loading="lazy"></a></p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>, version 0.2.0 or newer. Keep the file <code>mlite-app.html</code> from the download in the
+same folder as <code>mlite</code>. Be in the folder that holds <code>santas-workshop</code>.</p>
+<blockquote><p><b>The whole model is in the page</b>, not only what the tour shows. Whoever has the file can read all of it. Look at
+what the model holds before you send it.</p></blockquote>
+<h2 id="1-make-a-page">1. Make a page</h2>
+<p>Santa's workshop has some tours already. This one is a short visit:</p>
+<pre><code>mlite pack santas-workshop --tour visit --title "Santa's workshop" -o workshop.html</code></pre>
+<pre class="out"><code>written workshop.html</code></pre>
+<p>Open <code>workshop.html</code> in a browser. Without <code>--tour</code>, the page shows the model with no guide.</p>
+<h2 id="2-write-your-own-tour">2. Write your own tour</h2>
+<p>The easy way is in the app: <a href="app-tours.html#make-your-first-tour">make your first tour</a>, save, and go on with step 3. By hand, a tour is a file in the folder <code>tours</code> of the project. Save this as <code>santas-workshop/tours/coal.json</code>:</p>
+<pre><code>{
+  "title": "Coal or toy?",
+  "summary": "What a child finds under the tree",
+  "stops": [
+    {"diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "title": "It starts with a child",
+     "element": "3376056a-4a54-4073-9d9b-949b1192abb7", "text": "Each box is a class: a kind of thing. A child has a name, an age and a niceness."},
+    {"diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "title": "A present, of some kind",
+     "element": "762a13c2-9276-4e4d-9b47-963de904ba0e", "text": "The hollow triangle under this box means: a toy is a present. So is a lump of coal."},
+    {"diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "title": "Bad luck",
+     "element": "6c3dcab9-2007-4e52-8b83-3371ba36fc90", "text": "This one is for the naughty list."}
+  ]
+}</code></pre>
+<p>Each stop opens a <code>diagram</code> and marks one <code>element</code> on it. Both are IDs: <code>mlite find santas-workshop --diagram &lt;ID&gt;</code> lists
+what a diagram shows, with the IDs. Keep titles and texts short.</p>
+<h2 id="3-make-the-page-again">3. Make the page again</h2>
+<pre><code>mlite pack santas-workshop --tour coal --tour visit --title "Santa's workshop" -o workshop.html</code></pre>
+<p>With several tours, the page opens on the first and offers the others.</p>
+<p>The tour is a new file in the project. Commit it with the model, or Git will tell you about it each time:</p>
+<pre><code>git -C santas-workshop add tours
+git -C santas-workshop commit -q -m "A tour about coal"</code></pre>
+<h2 id="4-look-at-it-then-send-it">4. Look at it, then send it</h2>
+<p>Open the page and press <b>Next</b> through every step. Then send the file. Add <code>#stop-3</code> to the page's address to open it on step 3.
+What the reader can do with it: <a href="app-shared-page.html">read a shared page</a>.</p>
+<h2 id="5-send-a-link-to-one-diagram-or-element">5. Send a link to one diagram or element</h2>
+<p>Put the page on a web server first, for example your team's site. Then:</p>
+<ol>
+<li>Open it, and right-click a diagram, a box or a line. On a phone, open <b>Details</b>.</li>
+<li>Choose <b>Copy link</b> and paste it in your message.</li>
+</ol>
+<p>The link looks like <code>https://example.org/workshop.html#show-762a13c2-9276-4e4d-9b47-963de904ba0e</code>. It opens the page with that element marked. On a page
+with a tour, the tour waits: <b>Take the tour</b> starts it. The link holds the ID, no name from your model.</p>
+<p>The browser's Back goes through the diagrams you opened.</p>
+<ul>
+<li><b>Copy link is missing</b>: you made this element in the page yourself, or you opened another model. The reader's page would not have it.</li>
+<li><b><code>link: nothing in this model has the ID it names</code></b>: the page is older or newer than the link. It opens as usual.</li>
+<li><b>The link starts with <code>file:</code></b>: you opened the page from your disk. The link works on your computer only.</li>
+</ul>
+<h2 id="6-send-the-project-without-the-app">6. Send the project without the app</h2>
+<p>Somebody who has the app, or <code>mlite</code>, needs no page: <code>mlite pack santas-workshop -o santa.mlite</code> puts the project in one small file, <a href="app-phone.html#open-a-model">for a phone too</a>.
+Each command that reads a project reads it. It has no tour, and nobody can save into it.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>the file is damaged</code></b>: a part of the <code>.mlite</code> file got lost on its way. Send it again.</li>
+<li><b><code>no mlite-app.html beside mlite</code></b>: put that file next to the program, or say where it is with <code>--app &lt;file&gt;</code>.</li>
+<li><b><code>the tour's stop 2 (...): nothing in the model has the ID ...</code></b>: the ID is wrong. No page was written.</li>
+<li><b><code>... is not shown on its diagram</code></b>: the element is not on that diagram. Choose another diagram for this stop.</li>
+<li><b>A warning about a home folder</b>: a text in your model names a folder of your computer. Look at the file it names before you share.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-document.html">← Write the model as a document</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-agent.html">Use an AI agent →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Change a model and save it · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="change-a-model-and-save-it">Change a model and save it</h1>
+<p><b>What you get:</b> a class with a new name and a box in a new place, saved in Modelio's own files.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. Be in the folder that holds <code>santas-workshop</code>. The project must be in Git
+with nothing waiting to be committed, because Git is how you take a change back. If you can, work in a second copy (<code>git clone</code>). This must print nothing:</p>
+<pre><code>git -C santas-workshop status --short</code></pre>
+<p>Close the project in Modelio, if it is open there.</p>
+<h2 id="1-find-the-ids">1. Find the IDs</h2>
+<p>You need the ID of the diagram and of each element you want to change:</p>
+<pre><code>mlite find santas-workshop --diagram aabc3485-a693-4839-9ee0-d722a4b17538</code></pre>
+<pre class="out"><code>…
+Class 68c2e696-2f94-469e-9f0f-b0108ca990a2 "Toy" owner 964c4991-c7dd-4482-a462-a4e6b334a4a2 "Letters and presents" box 920 420 200 100
+Class 6c3dcab9-2007-4e52-8b83-3371ba36fc90 "Lump of coal" owner 964c4991-c7dd-4482-a462-a4e6b334a4a2 "Letters and presents" box 620 420 200 100
+…</code></pre>
+<p><a href="cli-look.html#4-find-a-diagram-and-draw-it">How to find the diagram's ID, and what the numbers mean</a>. <code>rename</code> changes one element.
+If another one has the same name, it keeps it.</p>
+<h2 id="2-write-your-changes-in-a-file">2. Write your changes in a file</h2>
+<p>Save this as <code>edits.jsonl</code>, next to <code>santas-workshop</code> and not inside it. Each line is one change:</p>
+<pre><code>{"cmd": "rename", "id": "6c3dcab9-2007-4e52-8b83-3371ba36fc90", "name": "Lump of recycled coal"}
+{"cmd": "move", "diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "element": "68c2e696-2f94-469e-9f0f-b0108ca990a2", "x": 920, "y": 480}</code></pre>
+<h2 id="3-look-before-you-save">3. Look before you save</h2>
+<p>These two commands try the changes in memory and write nothing into the project:</p>
+<pre><code>mlite check santas-workshop --apply edits.jsonl
+mlite render santas-workshop aabc3485-a693-4839-9ee0-d722a4b17538 --apply edits.jsonl -o after.svg</code></pre>
+<p>The line <code>mlite check ...</code> must say <code>errors=0</code> (<a href="cli-check.html">what the other lines mean</a>). Open <code>after.svg</code> in a browser:</p>
+<p class="picture"><a href="img/letters-after.png"><img src="img/letters-after.png" alt="The same diagram: the class is now named Lump of recycled coal, and the box Toy is lower" width="760" height="394" loading="lazy"></a></p>
+<h2 id="4-save">4. Save</h2>
+<pre><code>mlite save santas-workshop --apply edits.jsonl</code></pre>
+<pre class="out"><code>read back … files
+…
+written data/fragments/Santas Workshop/admin/stamp.dat</code></pre>
+<p>mlite reads the new files again before it puts them in place, and says so first. Modelio writes a name in every file that uses it, so one new name can change several files.</p>
+<pre><code>git -C santas-workshop diff --stat</code></pre>
+<pre class="out"><code>…
+ 6 files changed, 9 insertions(+), 9 deletions(-)</code></pre>
+<p><code>git -C santas-workshop diff</code> shows each change itself. The place of a box is packed in one long line that you cannot read.</p>
+<h2 id="5-keep-it-or-take-it-back">5. Keep it, or take it back</h2>
+<p>Keep it: <code>git -C santas-workshop commit -am "Recycled coal"</code>. Or take it back. This throws away everything you did not commit:</p>
+<pre><code>git -C santas-workshop restore .</code></pre>
+<h2 id="more-changes">More changes</h2>
+<ul>
+<li>Add, connect, show, hide, delete: <a href="cli-new.html">Start a new model</a> shows how.</li>
+<li>Change a description: find its note with <code>mlite find &lt;project&gt; --kind Note --owner &lt;element ID&gt;</code>, then write
+<code>{"cmd": "set", "id": "&lt;note ID&gt;", "text": "The new text."}</code>.</li>
+<li>Let mlite find a place for a box, or put a colour behind some boxes: <a href="cli-layout.html">place boxes</a>.</li>
+<li><a href="cli-saved.html">What can be saved</a>, kind by kind.</li>
+<li>Every change you can write: <code>mlite help commands</code> (long, and written for AI agents).</li>
+</ul>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>Modelio has this project open: close it in Modelio, then save</code></b>: do that, then save again.</li>
+<li><b><code>not written ...: viewpoint diagrams are read only</code></b>: mlite only shows these diagrams. Nothing was saved. Make this change in Modelio.</li>
+<li><b><code>changed on the disk since it was read</code></b>, or <b><code>the project changed since it was read, by another save</code></b>: another program changed the files at the same moment. Nothing was saved. Run the command again.</li>
+<li><b><code>mlite saves only into format 3</code></b>, or <b><code>a save was stopped before its end</code></b>: <a href="cli-saved.html#a-save-that-is-refused">what these mean</a>.</li>
+<li><b><code>line 2: ...</code></b>: the second line of your file has a mistake. Nothing was saved. Each change must be on one line.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-impact.html">← See what a change would hit</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-layout.html">Place boxes and highlight a group →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

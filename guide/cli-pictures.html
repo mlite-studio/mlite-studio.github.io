@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Draw every diagram, as SVG or PNG · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="draw-every-diagram-as-svg-or-png">Draw every diagram, as SVG or PNG</h1>
+<p><b>What you get:</b> a folder with a picture of each diagram of a model, ready for a document or a web page.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>. Open a terminal in the folder that holds <code>santas-workshop</code>.
+These commands do not change the model.</p>
+<h2 id="1-draw-them-all">1. Draw them all</h2>
+<pre><code>mlite render santas-workshop --all -o pictures</code></pre>
+<pre class="out"><code>written pictures/North-Pole-data-centre_North-Pole-data-centre_02022828.svg
+…
+written pictures/diagrams.json</code></pre>
+<p>mlite makes the folder if it is not there. A file is named after the element that holds the diagram, the diagram, and the start
+of its ID. So two diagrams never share a file, and a file keeps its name the next time.</p>
+<h2 id="2-as-png">2. As PNG</h2>
+<p>Word and many other programs do not take SVG. Add <code>--png</code>:</p>
+<pre><code>mlite render santas-workshop --all --png -o pictures-png</code></pre>
+<p>A PNG is twice as large as the SVG, so that it stays sharp, and white behind. It looks the same on every computer. For one diagram,
+a file name that ends in <code>.png</code> is enough:</p>
+<pre><code>mlite render santas-workshop aabc3485-a693-4839-9ee0-d722a4b17538 -o letters.png</code></pre>
+<h2 id="3-only-some-of-them">3. Only some of them</h2>
+<pre><code>mlite render santas-workshop --all --kind ArchimateView -o views
+mlite render santas-workshop --all --from "Santas Workshop/Santa's Workshop/Robo-Santa" -o robot</code></pre>
+<p><code>--kind</code> keeps one <a href="kinds.html">kind of diagram</a>. <code>--from</code> keeps what is in one package, at any depth: give its
+<a href="cli-look.html#a-path-instead-of-an-id">ID or its path</a>.</p>
+<h2 id="the-list-for-a-script">The list for a script</h2>
+<p><code>pictures/diagrams.json</code> has one line for each diagram: <code>id</code>, <code>kind</code>, <code>name</code>, <code>owner</code> and <code>file</code>. With the program <code>jq</code>, this prints
+each name beside its file:</p>
+<pre><code>jq -r '.[] | .name + "\t" + .file' pictures/diagrams.json</code></pre>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>1 of 27 diagrams not drawn</code></b>: the message says which, and why. The others are there. In the list, that one has an <code>error</code>.</li>
+<li><b><code>--kind … not a kind of diagram</code></b>: the message ends with the nearest names. A capital letter counts here.</li>
+<li><b>An old file stays</b> when you rename or delete a diagram: mlite deletes nothing. The files of today are those in <code>diagrams.json</code>.</li>
+<li><b><code>letters_left_out</code></b>: the PNG's font has Latin, Greek and Cyrillic letters. For others, such as Chinese, use SVG.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-look.html">← Look at a model</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-impact.html">See what a change would hit →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

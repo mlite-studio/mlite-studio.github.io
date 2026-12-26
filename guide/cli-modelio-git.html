@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Modelio and Git · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="modelio-and-git">Modelio and Git</h1>
+<p><b>What you get:</b> a safe way to work on one model with both Modelio and mlite.</p>
+<p><b>Before you start:</b> your model is a Modelio 6.2 project. mlite works on the same files as Modelio, so there is nothing to export or import.</p>
+<p><b>No Git?</b> Close the project in Modelio, copy its whole folder, and work in the copy. Looking changes nothing; only a save writes. To go back, delete
+the copy and take the first folder again. With Git you also see what changed, and can take back one step: the rest of this page.</p>
+<p>The rule is simple: <b>one program at a time</b>, and <b>commit before you change the program</b>.</p>
+<h2 id="from-modelio-to-mlite">From Modelio to mlite</h2>
+<ol>
+<li>In Modelio, save, then close the project.</li>
+<li>Commit, so that you have a version to go back to. This must then print nothing:
+<pre><code>git -C santas-workshop status --short</code></pre></li>
+<li>Now use mlite: <a href="cli-change.html">change a model</a>, or <a href="app-save.html">save from the app</a>.</li>
+</ol>
+<p>For this page, make one small change. Save this as <code>edits.jsonl</code>:</p>
+<pre><code>{"cmd": "rename", "id": "6c3dcab9-2007-4e52-8b83-3371ba36fc90", "name": "Lump of recycled coal"}</code></pre>
+<pre><code>mlite save santas-workshop --apply edits.jsonl</code></pre>
+<h2 id="see-what-changed">See what changed</h2>
+<pre><code>mlite diff santas-workshop</code></pre>
+<p>This says it in words: <a href="cli-compare.html">see what changed</a>. And this lists the files:</p>
+<pre><code>git -C santas-workshop status --short</code></pre>
+<pre class="out"><code> M "data/fragments/Santas Workshop/admin/stamp.dat"
+…</code></pre>
+<p><code>git -C santas-workshop diff</code> shows the changes in the files. <code>M</code> is a changed file, <code>D</code> a deleted one, and <code>??</code> a new one. mlite changes only the values you changed. The file <code>stamp.dat</code> always changes:
+it tells Modelio to read the project again.</p>
+<h2 id="from-mlite-to-modelio">From mlite to Modelio</h2>
+<ol>
+<li>Keep your work:
+<pre><code>git -C santas-workshop add -A
+git -C santas-workshop commit -q -m "Recycled coal"</code></pre></li>
+<li>Open the project in Modelio. It shows the change. Modelio first builds its list of elements again, so opening can take a little longer.</li>
+</ol>
+<p>The small preview picture of a changed diagram stays old until you save that diagram in Modelio.</p>
+<h2 id="take-a-change-back">Take a change back</h2>
+<ul>
+<li><b>Not committed yet</b>, throw it all away: <code>git restore .</code> for changed files, then <code>git clean -n</code> to list the new ones and
+<code>git clean -f -d</code> to delete them. Be sure: Git cannot bring them back.</li>
+<li><b>Already committed</b>, make a new commit that undoes the last one:
+<pre><code>git -C santas-workshop revert --no-edit HEAD</code></pre></li>
+</ul>
+<h2 id="what-not-to-put-in-git">What not to put in Git</h2>
+<p>Modelio makes some files again on each computer. Name them in a file <code>.gitignore</code> in the project folder. At least: <code>.runtime/</code></p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>Modelio has this project open</code></b>, but it is closed: Modelio stopped without cleaning up. Open and close the project once in
+Modelio, or delete the file <code>.runtime/lock.dat</code>.</li>
+<li><b>On Windows, a message about Modelio's index</b>: quit Modelio completely before you save with mlite.</li>
+<li><b>Two people changed the model at the same time</b>: Git may not be able to join the two versions. Share a model by taking turns.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-check.html">← Check a model</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-compare.html">See what changed →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

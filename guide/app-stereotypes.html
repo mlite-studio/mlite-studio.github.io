@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make your own stereotypes · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-your-own-stereotypes">Make your own stereotypes</h1>
+<p>A <b>stereotype</b> is a word of your own that you put on elements, such as «Gift». It can have <b>properties</b>: a gift has a weight, and it is fragile
+or not. You make it once for the project. Then everybody who opens the project can use it, in Modelio too.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="308" poster="img/own-stereotypes.jpg" aria-label="In the tree, a new profile Workshop gets the stereotype Gift with a weight; then a class gets it"><source src="img/own-stereotypes.mp4" type="video/mp4"></video><figcaption>Film: In the tree, a new profile Workshop gets the stereotype Gift with a weight; then a class gets it.</figcaption></figure>
+<h2 id="make-a-stereotype">Make a stereotype</h2>
+<ol>
+<li>In the tree, open <b>LocalModule</b>. It holds the <b>profiles</b> of the project. A profile is a group of stereotypes.</li>
+<li>Right-click <b>LocalModule</b> and choose <b>New profile</b>. Type a name, such as <code>Workshop</code>, then press Enter.</li>
+<li>Right-click the profile and choose <b>New stereotype</b>. Type <code>Gift</code>, then press Enter.</li>
+<li>On the right, at <b>For</b>, choose what you will put it on: classes, packages, actors...</li>
+</ol>
+<h2 id="give-it-an-icon">Give it an icon</h2>
+<p>A class shows a stereotype by its <b>icon</b> only. So give yours one, and you see it on the diagrams.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="308" poster="img/own-icon.jpg" aria-label="The stereotype Gift gets a picture; the class Train shows it in its box and in the tree"><source src="img/own-icon.mp4" type="video/mp4"></video><figcaption>Film: The stereotype Gift gets a picture; the class Train shows it in its box and in the tree.</figcaption></figure>
+<ol>
+<li>Click the stereotype in the tree.</li>
+<li>On the right, at <b>Icon</b>, click <b>Choose a picture...</b> and choose a file on your computer.</li>
+</ol>
+<p>The app makes a large picture small: an icon is 24 by 24 pixels at most. A simple picture on a clear ground looks best. PNG, JPEG and SVG files all work.
+The picture is saved in your project, and Modelio shows it too. It is sent to nobody.</p>
+<p>At <b>Picture</b> you can give a second one, 48 by 48 at most. It is drawn in place of the whole box, when you set <b>Representation mode</b> of the box to
+<b>Image</b>.</p>
+<p>To remove one, click the red cross beside it.</p>
+<h2 id="give-it-properties">Give it properties</h2>
+<ol>
+<li>Right-click the stereotype and choose <b>New property</b>. Type <code>weight</code>, then press Enter.</li>
+<li>On the right, at <b>Type</b>, choose <b>whole number</b>. For <code>fragile</code>, choose <b>yes or no</b>.</li>
+</ol>
+<p>For a choice from a list, make the list first: right-click the profile, <b>New list of values</b>. Then right-click the list,
+<b>Create element</b>, <b>Literal</b>, for each value. The list is now one of the types: <b>one of Wrapping</b>.</p>
+<h2 id="use-it">Use it</h2>
+<p>Click a class. On the right, choose «Gift» at <a href="app-properties.html#add-a-stereotype">Add a stereotype</a>, then fill in the weight.</p>
+<h2 id="change-or-delete-it">Change or delete it</h2>
+<ul>
+<li><b>Another name</b>: click it and press F2. The elements keep the stereotype and their values.</li>
+<li><b>Delete</b>: if it is in use, the app first says on how many elements. They stay, without the stereotype. <b>Undo</b> brings all back.</li>
+<li>A list that a property uses cannot be deleted. Give the property another type first.</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<ul>
+<li><b>Add a stereotype does not show it</b>: look at <b>For</b>. A stereotype for classes is not offered on a package.</li>
+<li><b>The class does not show the icon</b>: in Modelio, its <b>Stereotypes mode</b> may say <i>text</i> or <i>none</i>. The app shows the class so too, and cannot change it.</li>
+<li><b>The picture was not taken</b>: the line at the bottom says why. The file is damaged, or it is not a picture.</li>
+<li><b>There is no New profile</b>: right-click <b>LocalModule</b>, not the project above it.</li>
+<li><b>"it is part of the module..."</b>: that stereotype comes from a Modelio module. You cannot change it.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-properties.html">← Names, notes and properties</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-colours.html">Change the colours of a box or a line →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

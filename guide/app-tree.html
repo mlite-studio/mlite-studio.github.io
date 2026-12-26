@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Work in the tree · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="work-in-the-tree">Work in the tree</h1>
+<p><b>What you get:</b> elements made, renamed, moved, copied and deleted in the model, without a diagram.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="700" poster="img/moves.jpg" aria-label="A class is dragged in the tree: an interface turns red and says why, a package turns green and takes it; then a package is copied with its diagrams from the menu, and one Undo takes the copy away"><source src="img/moves.mp4" type="video/mp4"></video><figcaption>Film: A class is dragged in the tree: an interface turns red and says why, a package turns green and takes it; then a package is copied with its diagrams from the menu, and one Undo takes the copy away.</figcaption></figure>
+<p><b>Before you start:</b> open a model in the app (<a href="app-look.html">how</a>). The tree is on the left. It shows everything in the model. A diagram
+shows only a part of it.</p>
+<h2 id="what-is-where">What is where</h2>
+<p>Click a small triangle to open a part. For Santa's workshop, the top of the tree has three parts:</p>
+<ul>
+<li><b>LocalModule</b>: the stereotypes of the project. You can <a href="app-stereotypes.html">make your own</a> here, and <a href="app-properties.html#add-a-stereotype">put them on elements</a>.</li>
+<li><b>Santas Workshop</b> with three olive hexagons: the ArchiMate part, with people, goals and requirements.</li>
+<li><b>Santas Workshop</b> with the letters UML: the rest. Its packages are yellow folders.</li>
+</ul>
+<p>Under each element are first its diagrams, then what it holds. <i>2 links</i> holds the lines that start there: click one to choose it.</p>
+<h2 id="the-menu">The menu</h2>
+<p>Right-click an element in the tree. The menu has only what you can do with it:</p>
+<div class="wide"><table>
+<thead><tr><th>Choice</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-head="Choice"><b>Open diagram</b></td><td data-head="What it does">opens a diagram of this element</td></tr>
+<tr><td data-head="Choice"><b>Create diagram</b></td><td data-head="What it does"><a href="app-make.html">makes a new diagram</a> here</td></tr>
+<tr><td data-head="Choice"><b>Create element</b></td><td data-head="What it does">makes a new element inside this one. Type its name and press Enter</td></tr>
+<tr><td data-head="Choice"><b>Rename</b> (F2)</td><td data-head="What it does">changes the name</td></tr>
+<tr><td data-head="Choice"><b>Delete element</b> (Delete, which asks first)</td><td data-head="What it does">removes it from the model, with all it holds, and from every diagram</td></tr>
+<tr><td data-head="Choice"><b>Cut element</b> (Ctrl+X)</td><td data-head="What it does">takes it to move it: nothing changes before you paste</td></tr>
+<tr><td data-head="Choice"><b>Copy element</b> (Ctrl+C)</td><td data-head="What it does">takes it to copy it</td></tr>
+<tr><td data-head="Choice"><b>Paste element</b> (Ctrl+V)</td><td data-head="What it does">puts here what you cut or copied</td></tr>
+<tr><td data-head="Choice"><b>Move Up</b>, <b>Move Down</b> (Ctrl+U, Ctrl+D)</td><td data-head="What it does">changes its place among the elements of its kind</td></tr>
+</tbody>
+</table></div>
+<p>On a Mac, the keys are with Cmd. A grey choice cannot be used here: hold the mouse on it to read why.</p>
+<p>Some kinds then open a second list with words such as «Attack»: these are the stereotypes of your project. Choose one, or <b>No stereotype</b>.</p>
+<h2 id="move-an-element">Move an element</h2>
+<p>Drag it to its new place in the tree, for example from one package to another.</p>
+<ul>
+<li>The row under the mouse is <b>green</b> when the element can go there. It is <b>red</b> when it cannot, and a note says why.</li>
+<li>To open a closed part, hold the mouse on it for a moment.</li>
+</ul>
+<p>The element goes with all it holds and with its lines. It stays on every diagram that shows it. <b>Cut element</b>, then <b>Paste
+element</b> on the new place, does the same.</p>
+<h2 id="copy-an-element">Copy an element</h2>
+<p>Drag it with <b>Ctrl</b> held (<b>Alt</b> on a Mac), or use <b>Copy element</b>, then <b>Paste element</b>.</p>
+<ul>
+<li>The copy has the same name, as in Modelio. It is chosen in the tree: press F2 to give it another name.</li>
+<li>A package or a class is copied with all it holds: its attributes, notes and diagrams.</li>
+<li>A diagram can be copied alone. The copy shows the same elements.</li>
+</ul>
+<p>One Undo takes back a move or a copy.</p>
+<h2 id="change-the-order">Change the order</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="700" poster="img/order.jpg" aria-label="An attribute of a class is dragged between two others in the tree, and the box on the diagram follows; then Move Up in the menu moves it again"><source src="img/order.mp4" type="video/mp4"></video><figcaption>Film: An attribute of a class is dragged between two others in the tree, and the box on the diagram follows; then Move Up in the menu moves it again.</figcaption></figure>
+<p>The tree shows the elements of one kind in the order of the model, as Modelio does. To change it:</p>
+<ul>
+<li>drag an element to the <b>edge</b> of another one of its kind: a green line shows where it will go. In the middle of the row, it would go
+into that element.</li>
+<li>or choose <b>Move Up</b> or <b>Move Down</b>, or press Ctrl+U or Ctrl+D (Cmd on a Mac).</li>
+</ul>
+<p>The attributes and operations in the box of a class follow. Each kind has its own order: a class cannot go between two packages.
+ArchiMate elements are always in the order of their names. For diagrams and links there is no order to change in the app.</p>
+<h2 id="put-an-element-on-a-diagram">Put an element on a diagram</h2>
+<ol>
+<li>Open the diagram.</li>
+<li>Drag the element from the tree to the diagram.</li>
+</ol>
+<p>You can drag a link in the same way. Its two boxes come with it.</p>
+<h2 id="without-a-mouse">Without a mouse</h2>
+<p>Click an element, then press Shift+F10 to open its menu. The arrows move, Enter chooses, Escape closes. <a href="app-keys.html">All keys</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>You made an element, but it is on no diagram</b>: that is right. Drag it to a diagram to show it.</li>
+<li><b>A row turns red, or Paste is grey</b>: the element cannot go there, and the note says why. A class cannot hold a package, and a project holds
+only packages. Some kinds cannot be moved or copied <a href="app-limits.html">yet</a>.</li>
+<li><b>A note speaks of an attached document</b>: a fragment is a part of a project with its own folder. An element goes from one fragment to another,
+but not with a document attached in Modelio. Detach the document there first.</li>
+<li><b>A note speaks of a layer</b>: an ArchiMate element stays in a folder of its layer, a business actor in a business folder.</li>
+<li><b>Delete does nothing</b>: this part belongs to Modelio, such as the project itself or <b>LocalModule</b>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-requirements.html">← Requirements: say why</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-class.html">Make a class diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

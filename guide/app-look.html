@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Look around in the app · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="look-around-in-the-app">Look around in the app</h1>
+<p><b>What you get:</b> your model open in the browser: its tree, its diagrams, and what is written about each element.</p>
+<p><b>Before you start:</b> open <a href="https://mlite-studio.github.io">https://mlite-studio.github.io</a> in Chrome or Edge. There is nothing to install. The model stays on your computer.
+You need a Modelio project folder, such as <code>santas-workshop</code>.</p>
+<h2 id="1-open-a-model">1. Open a model</h2>
+<p>Click the yellow folder at the top left and choose the project folder. You can also drop the folder on the page. The
+browser asks if the app may see the folder: say yes.</p>
+<p class="picture"><a href="img/app-look.png"><img src="img/app-look.png" alt="The app: the tree of the model on the left, a class diagram in the middle, the name, the description and the diagrams of the chosen class on the right" width="960" height="600" loading="lazy"></a></p>
+<ul>
+<li><b>Left: the tree.</b> Everything in the model. Click a small triangle to open a part. <a href="app-tree.html">More about the tree</a>.</li>
+<li><b>Middle: the diagram.</b> Beside it is the palette, the tools to add things.</li>
+<li><b>Right: the chosen element.</b> Its name, its description and more. Below it are the checks.</li>
+<li><b>Bottom: one line</b> that says what just happened. If something does not work, look there first. For
+example, <code>Renamed: Letter</code>.</li>
+</ul>
+<p>The tools above the diagram are small pictures without words. Hold the pointer on one to see its name. From left to right: Mask
+selection, Tidy, Grid (lines that help you put boxes in a row), Copy image, then the zoom.</p>
+<p>The next time, your last projects are on the first page, and in the menu <b>More</b>, <b>Open recent</b>. In Chrome and Edge one click opens a folder again;
+elsewhere the app says what to choose. The cross takes one off the list, which stays in this browser.</p>
+<p class="picture"><a href="img/app-recent.png"><img src="img/app-recent.png" alt="The first page: under Last projects, letters.json and Santas Workshop, each with its time and a cross, and the button Empty the list" width="800" height="320" loading="lazy"></a></p>
+<h2 id="2-find-something">2. Find something</h2>
+<p>Type <code>lump</code> in the field above the tree and press Enter. The app goes to the class <i>Lump of coal</i>. If several diagrams show it, choose one from the list. If no diagram shows it, you see it in the tree. Press Escape in the field to
+see the tree again.</p>
+<ul>
+<li>Press <b>Ctrl+K</b> (Cmd+K on a Mac) to go to the field from anywhere, or <b>/</b> when you are not in a field.</li>
+<li>The best names come first. You can type several words in any order, and a small typing mistake is forgiven.</li>
+<li>Below the names are things whose description or note has your words. The words are marked.</li>
+<li>The buttons under the field, for example <i>Diagrams</i> or <i>Classes</i>, keep one kind.</li>
+<li>A link is not found by its name, such as an association <i>invites</i>. Look for one of the two elements it joins: the pane lists its links.</li>
+<li>The empty field shows what you visited last. The app forgets it when you close the page or open another model.</li>
+</ul>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/search.jpg" aria-label="In Santa&#x27;s workshop the word letter is typed in the search field, only the use cases are kept, a letter typed wrong is still found, and an element is opened on one of its diagrams"><source src="img/search.mp4" type="video/mp4"></video><figcaption>Film: In Santa&#x27;s workshop the word letter is typed in the search field, only the use cases are kept, a letter typed wrong is still found, and an element is opened on one of its diagrams.</figcaption></figure>
+<h2 id="3-go-to-a-diagram-that-shows-it">3. Go to a diagram that shows it</h2>
+<p>On the right, under <b>Shown in</b>, are all diagrams that show the chosen element. Click <i>Letters and presents</i>. You can also click a diagram in the tree.</p>
+<p>The arrows <b>&lt;</b> and <b>&gt;</b> at the top go back and forward, as in a browser.</p>
+<h2 id="4-zoom">4. Zoom</h2>
+<ul>
+<li>The buttons are above the diagram, on the right: <b>−</b>, the size, <b>+</b>, and <b>Fit</b> (the last one), which shows the whole diagram.</li>
+<li>With a mouse: hold Ctrl (Cmd on a Mac) and turn the wheel. On a trackpad: pinch with two fingers.</li>
+<li>Click on the size to go back to 100%. <a href="app-layout.html">More about zoom and places</a>.</li>
+</ul>
+<h2 id="5-make-room">5. Make room</h2>
+<p>Drag the bar between two parts to make one wider. Click the small button on a bar to hide a part, and again to show it.</p>
+<h2 id="copy-a-picture">Copy a picture</h2>
+<p>Click <b>Copy image</b> above the diagram, then paste it in a document or a message. It is the whole diagram, on a white background.</p>
+<h2 id="a-red-padlock">A red padlock</h2>
+<p>A diagram with a red padlock is <b>read only</b>: you can look at it, but not change it in mlite. <a href="kinds.html">Which kinds are read only</a>.</p>
+<p><b>A yellow line under the diagram</b>, such as <code>Not drawn here: 2 Signal, 1 Document</code>, names what Modelio shows on it
+and mlite does not draw yet. Nothing is lost: it stays in your project.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>The app opens no folder</b>: choose the folder that holds <code>project.conf</code>, or a folder above it.</li>
+<li><b>The bottom line says "... things outside mlite's subset left as they are"</b>, with a large number: this is normal. mlite does not know everything
+Modelio can store. It does not touch what it does not know.</li>
+<li><b>Copy image says it was refused</b>: use Chrome or Edge, and allow the page to use the clipboard.</li>
+<li><b>You changed something by mistake</b>: click Undo. Nothing is written in your folder until you click Save.</li>
+</ul>
+<p>Next: <a href="app-edit.html">change a diagram</a>, or <a href="app-make.html">make a new one</a>.</p>
+<nav class="ways" aria-label="Pages"><span></span><a href="index.html">All pages</a><span><a rel="next" href="app-make.html">Make a diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

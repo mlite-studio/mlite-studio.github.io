@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Check a model · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="check-a-model">Check a model</h1>
+<p><b>What you get:</b> a list of mistakes in the model, and a view of what depends on what.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>, and be in the folder that holds <code>santas-workshop</code>.
+These commands only read.</p>
+<h2 id="1-run-the-checks">1. Run the checks</h2>
+<pre><code>mlite check santas-workshop</code></pre>
+<p>Santa's workshop has no errors. You may see many warnings like this one, from version 0.2.0 or newer:</p>
+<blockquote><p><code>CHK-15 warning ... Note "One clean wish at a time, please." has no content type: Modelio reads it as HTML</code></p></blockquote>
+<p>It says that Modelio may show the text of this note on a single line. It is the same small thing for each note, so go on (to mend one:
+<code>{"cmd": "set", "id": "&lt;note ID&gt;", "mime": "text/plain"}</code>). A line
+that starts with <code>mlite check</code> gives the totals: <code>errors=0</code>.</p>
+<h2 id="2-see-what-a-mistake-looks-like">2. See what a mistake looks like</h2>
+<p>Let us make two mistakes on purpose. Save this text in a file named <code>mistakes.jsonl</code>, next to <code>santas-workshop</code>:</p>
+<pre><code>{"cmd": "create", "id": "77777777-7777-4777-8777-777777777777", "kind": "Class", "owner": "Santas Workshop/Santa's Workshop/Letters and presents", "name": "Toy"}
+{"cmd": "connect", "id": "66666666-6666-4666-8666-666666666666", "kind": "Generalization", "source": "Santas Workshop/Santa's Workshop/Letters and presents/Present", "target": "68c2e696-2f94-469e-9f0f-b0108ca990a2"}</code></pre>
+<p>The first line adds a second class named <code>Toy</code>. The second line says that a present is a kind of toy, but the model
+already says that a toy is a kind of present. With <code>--apply</code>, mlite tries the changes in memory. Your files stay as they are.</p>
+<pre><code>mlite check santas-workshop --apply mistakes.jsonl</code></pre>
+<pre class="out"><code>CHK-02 warning 68c2e696-2f94-469e-9f0f-b0108ca990a2 2 Classes are named "Toy" in the same owner
+CHK-02 warning 77777777-7777-4777-8777-777777777777 2 Classes are named "Toy" in the same owner
+CHK-05 error 68c2e696-2f94-469e-9f0f-b0108ca990a2 68c2e696-2f94-469e-9f0f-b0108ca990a2 is its own ancestor through generalizations
+CHK-05 error 762a13c2-9276-4e4d-9b47-963de904ba0e 762a13c2-9276-4e4d-9b47-963de904ba0e is its own ancestor through generalizations
+CHK-11 warning 77777777-7777-4777-8777-777777777777 Class "Toy" is shown on no diagram
+…
+mlite error … message="2 check errors"</code></pre>
+<p>Each line gives the rule, how serious it is, the ID of the element and what is wrong. An <b>error</b> is a model that makes no
+sense. A <b>warning</b> is worth a look, but may be what you want. <code>mlite show santas-workshop &lt;ID&gt;</code> tells you which element it is.
+When there is an error, the program ends with exit code 1. A script can use that number to stop.</p>
+<p>What to do about the harder ones is <a href="#if-it-does-not-work">at the end of this page</a>.</p>
+<h2 id="3-see-what-depends-on-an-element">3. See what depends on an element</h2>
+<p>Before you change the letter, look at what is linked to it, two steps away:</p>
+<pre><code>mlite deps santas-workshop "Santas Workshop/Santa's Workshop/Letters and presents/Letter" --both --depth 2</code></pre>
+<pre class="out"><code>-&gt; Association Class "Wish" Santas Workshop/Santa's Workshop/Letters and presents/Wish
+  -&gt; Association Class "Present" Santas Workshop/Santa's Workshop/Letters and presents/Present
+&lt;- Dependency «trace» Component "Letter scanner" Santas Workshop/Santa's Workshop/Workshop software/Letter scanner
+…</code></pre>
+<p><code>-&gt;</code> is a link from the letter to another element. <code>&lt;-</code> is a link from another element to the letter. Add <code>--tsv</code> to get a table for a spreadsheet.</p>
+<h2 id="4-count-what-is-there">4. Count what is there</h2>
+<pre><code>mlite census santas-workshop</code></pre>
+<p>It counts each kind of element, says where they are, and names what the files hold that mlite does not read (<code>unread</code>).</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>Many warnings <code>CHK-01 ... has no name</code></b>: common in real models. Start with the errors.</li>
+<li><b>An error <code>CHK-16 ... its file is in the folder of fragment ...</code></b>: mlite 0.1.1 or 0.1.2 moved or copied this element to another
+fragment (a folder in <code>data/fragments</code>) and put its file in the wrong folder. Close Modelio. Move the element back with <code>{"cmd": "reparent", "id": "&lt;the element&gt;", "owner": "&lt;its old package&gt;"}</code>, or <code>delete</code> it if it is a copy. Then save.</li>
+<li><b>An error <code>CHK-17 ... 2 objects have this ID</code></b>: mlite 0.1.2 or earlier gave the ends of two associations the same IDs, and Modelio would keep only one
+pair. Write down both associations (<code>mlite show santas-workshop &lt;the ID&gt;</code>) and delete them in one save. Then connect them again in
+a second save, with IDs 4 apart (<code>…60</code>, <code>…64</code>), and show their lines on their diagrams again.</li>
+<li><b>An error <code>CHK-14</code></b>: mlite 0.1.1 left something in a diagram when it deleted an attribute or an operation. Hide the box of that class and save, then show it again and save.</li>
+<li><b>A warning <code>CHK-18 ... its operands stand as ... but the model lists them as ...</code></b>: the app's version 0.5 could save the parts of a frame
+in the wrong order, and Modelio may show <code>[else]</code> on top. If mlite draws them as you want them, save with
+<code>{"cmd": "arrange", "id": "&lt;the ID in the line&gt;"}</code>. Your mlite must be 0.2.0 or newer.</li>
+<li><b>An error <code>CHK-19 ... Modelio's files have no place for it</code></b>: mlite 0.1.2 or earlier let you draw a line between two things that Modelio never joins, for
+example a generalization from a lifeline to a package. Modelio loses it when it saves. Delete the line with <code>{"cmd": "delete", "id": "&lt;the ID in the line&gt;"}</code>.
+The message says what you can join instead. A warning <code>CHK-19</code> is a line that Modelio keeps, but would not let you draw.</li>
+<li><b>An error <code>CHK-20 ... lists its note</code></b>: Modelio does not open this process. Delete the note and save, then write it again and save.</li>
+<li><b>An error <code>CHK-21 ... Modelio cannot load it</code></b>: do not open the project in Modelio yet: it would lose a part of this diagram, without a message. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code> (in the app: move a box of that diagram, save). Your mlite must be 0.2.0 or newer.</li>
+<li><b>An error <code>CHK-22 ... lists it as its own too</code></b>: mlite 0.1.1 or 0.1.2 copied an operation, and the copy has the activity of the first one instead of its own. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>. Your mlite must be 0.2.0 or newer.</li>
+<li><b>An error <code>CHK-23 ... stands inside the box of</code></b>: mlite 0.2.0 or earlier put a note into this box. With a note in a class's box, Modelio opens the whole diagram <b>empty</b>. Nothing is lost: copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>. The diagram opens again. The note is still in the model: <code>show</code> it without <code>parent</code>, in a second save. Your mlite must be 0.3.0 or newer.</li>
+<li><b><code>mlite save</code> did not stop at an error</b>: <code>save</code> does not run the checks. Always run <code>check</code> yourself first.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-layout.html">← Place boxes and highlight a group</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-modelio-git.html">Modelio and Git →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

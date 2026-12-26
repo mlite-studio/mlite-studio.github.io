@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Place boxes and highlight a group · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="place-boxes-and-highlight-a-group">Place boxes and highlight a group</h1>
+<p><b>What you get:</b> a new box that mlite places for you, and a coloured zone behind some boxes.</p>
+<p><b>Before you start:</b> you know how to <a href="cli-change.html">change a model and save it</a>. Be in the folder that holds <code>santas-workshop</code>, and have the
+project in Git with nothing waiting to be committed.</p>
+<p class="picture"><a href="img/zone.png"><img src="img/zone.png" alt="The class diagram Letters and presents with a new class Envelope, placed by mlite, and a pale zone named Under the tree behind Lump of coal and Toy" width="760" height="357" loading="lazy"></a></p>
+<h2 id="let-mlite-place-a-new-box">Let mlite place a new box</h2>
+<p>First, write the new box with any place, here <code>0</code> and <code>0</code>. Save this as <code>envelope.jsonl</code>:</p>
+<pre><code>{"cmd": "create", "id": "77777777-7777-4777-8777-777777777777", "kind": "Class", "owner": "Santas Workshop/Santa's Workshop/Letters and presents", "name": "Envelope", "show": {"diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "x": 0, "y": 0, "width": 160, "height": 60}}
+{"cmd": "connect", "id": "66666666-6666-4666-8666-666666666666", "kind": "Usage", "source": "8488e52b-fec7-4417-b71a-17d71f581d83", "target": "77777777-7777-4777-8777-777777777777", "show": {"diagram": "aabc3485-a693-4839-9ee0-d722a4b17538"}}</code></pre>
+<p>Then ask for a place. mlite answers with a change, and <code>&gt;&gt;</code> adds it at the end of your file:</p>
+<pre><code>mlite layout santas-workshop aabc3485-a693-4839-9ee0-d722a4b17538 --apply envelope.jsonl --place 77777777-7777-4777-8777-777777777777 &gt;&gt; envelope.jsonl</code></pre>
+<p>Then save:</p>
+<pre><code>mlite save santas-workshop --apply envelope.jsonl</code></pre>
+<p><code>layout</code> changes nothing by itself. Without <code>--place</code>, it places all boxes of the diagram again. <code>--container &lt;ID&gt;</code> places only the
+boxes inside one box. <code>--only &lt;ID&gt;,&lt;ID&gt;</code> lays out only these boxes, where they are now, as <b>Tidy these</b> does in the app. <code>--spacing 40</code> is the room between two boxes. The answer <code>[]</code> means that there is nothing to change.</p>
+<p>It does not place the boxes of a sequence diagram, because their order has a meaning. The same is true for a diagram with partitions or pins.</p>
+<h2 id="put-a-colour-behind-some-boxes">Put a colour behind some boxes</h2>
+<p>A <b>free drawing</b> is a shape that belongs to the picture, not to the model. Save this as <code>zone.jsonl</code>:</p>
+<pre><code>{"cmd": "draw", "diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "drawing": "zone", "kind": "Rectangle", "layer": "background", "x": 590, "y": 400, "width": 560, "height": 140, "text": "Under the tree", "style": {"FILLCOLOR": "255;240;200", "VALIGN": "Top"}}</code></pre>
+<pre><code>mlite save santas-workshop --apply zone.jsonl
+mlite render santas-workshop aabc3485-a693-4839-9ee0-d722a4b17538 -o zone.svg</code></pre>
+<p><code>drawing</code> is a name that you choose. Use the same name again to change the zone. This line removes it:
+<code>{"cmd": "erase", "diagram": "&lt;diagram ID&gt;", "drawing": "zone"}</code>.</p>
+<p>In the app you do this with the mouse: <a href="app-drawings.html">draw on a diagram</a>. You can also draw ellipses, texts, images and lines: <code>mlite help draw</code> lists the shapes and what each takes.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>You do not know where the boxes are</b>: <code>mlite find &lt;project&gt; --diagram &lt;ID&gt;</code> prints the place and the size of each one.</li>
+<li><b>The zone hides the boxes</b>: write <code>"layer": "background"</code>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-change.html">← Change a model and save it</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-check.html">Check a model →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

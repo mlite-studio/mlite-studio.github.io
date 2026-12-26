@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<title>Make a state machine diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-a-state-machine-diagram">Make a state machine diagram</h1>
+<p><b>What you get:</b> the life of one thing, from state to state: a sleigh is parked, then it flies.</p>
+<p><b>Before you start:</b> in the tree, right-click a package, or the class whose life you describe. Make an empty <b>State machine diagram</b>
+and open it (<a href="app-make.html">how</a>). The app makes the state machine that holds it at the same time.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="469" poster="img/state-machine.jpg" aria-label="A state machine diagram made from an empty package: a start point, the states Parked and Flying joined by arrows, and two states made inside Flying, which grows"><source src="img/state-machine.mp4" type="video/mp4"></video><figcaption>Film: A state machine diagram made from an empty package: a start point, the states Parked and Flying joined by arrows, and two states made inside Flying, which grows.</figcaption></figure>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Click the tool <b>Initial State</b> and click the diagram: a small round point, where the life starts. It asks for no name.</li>
+<li>Click <b>State</b>, click the diagram, type <code>Parked</code>. Make another one: <code>Flying</code>.</li>
+<li>Click <b>Transition</b>, then the round point, then <i>Parked</i>. Draw another one from <i>Parked</i> to <i>Flying</i>.</li>
+<li><b>A state in a state:</b> click <b>State</b>, then click <i>inside</i> the state <i>Flying</i>. Type <code>Climbing</code>. <i>Flying</i> grows to hold it.
+Add <code>Cruising</code> beside <i>Climbing</i>, still inside <i>Flying</i>.</li>
+</ol>
+<h2 id="say-when-the-state-changes">Say when the state changes</h2>
+<p>Click an arrow. On the right you can fill in three fields. Press Enter after each one.</p>
+<div class="wide"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-head="Field">Trigger</td><td data-head="Meaning">what starts the change</td><td data-head="Example"><code>take off</code></td></tr>
+<tr><td data-head="Field">Guard</td><td data-head="Meaning">only if this is true</td><td data-head="Example"><code>all presents loaded</code></td></tr>
+<tr><td data-head="Field">Effect</td><td data-head="Meaning">what is done on the way</td><td data-head="Example"><code>ring the bells</code></td></tr>
+</tbody>
+</table></div>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><b>Region</b> cuts a state into parts that live at the same time. Click the state: the new part comes under the others.</li>
+<li><b>Entry Point</b> and <b>Exit Point</b> go on the border of the state you click. Drag the state: they go with it.</li>
+<li>The palette also has the final and terminate states, fork, join, junction, choice and the two history states.</li>
+<li>To see the trigger on the arrow itself, the diagram's style must show it. The guard is always there: <code>[all presents loaded]</code>.</li>
+</ul>
+<h2 id="not-there-yet">Not there yet</h2>
+<p>Transitions that stay inside one state (<i>internal transitions</i>). <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-deployment.html">← Make a deployment diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-activity.html">Make an activity diagram →</a></span></nav>
+<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>
