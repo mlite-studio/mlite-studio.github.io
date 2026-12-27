@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>Save, and go back to Modelio · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -32,7 +32,7 @@ what was saved.</p>
 <p>The bottom line says how many files were written. One new name can change several files, because Modelio writes a name in each file that uses it.</p>
 <h2 id="3-see-what-changed">3. See what changed</h2>
 <p>If you use Git, <code>git status</code> lists the files and <code>git diff</code> shows each change. Only what you changed is different, plus a
-file <code>stamp.dat</code>, which tells Modelio to read the project again. The command line says it in words: <a href="cli-compare.html"><code>mlite diff</code></a>.</p>
+file <code>stamp.dat</code>, which tells Modelio to read the project again. In words: <a href="app-compare.html">compare two versions</a> in the app, or <a href="cli-compare.html"><code>mlite diff</code></a> on the command line, which reads a commit too.</p>
 <h2 id="4-open-it-in-modelio">4. Open it in Modelio</h2>
 <p>Open the project in Modelio 6.2. Your changes are there. The small preview picture of a diagram stays old until you save that diagram in Modelio.</p>
 <h2 id="save-as-another-folder">Save as: another folder</h2>
@@ -71,14 +71,16 @@ and close the project once in Modelio, or delete the file <code>.runtime/lock.da
 Modelio 6.2, which brings it to its own format. Keep a copy first. Then open the folder here again.</li>
 <li><b>"Not saved: nothing written: read back before it was put in place"</b>: the app reads the new files again before it writes them, and one of them did not say
 what it should. This is a fault of mlite, not yours. Your project stays as it was. Please send us the message and what you changed.</li>
-<li><b>"Not saved" and a number of files written</b>: the save stopped in the middle, and some files are new and others old. If the project is in Git,
-<code>git status</code> shows which. Save again, or go back with Git.</li>
+<li><b>"Not saved" and a number of files written</b>: the save stopped in the middle, and some files are new and others old. Look at the reason, for example a full disk,
+then save again: the save goes on where it stopped. If a file changed on the disk, open the folder again first: the app did not write over that file.</li>
+<li><b>"The last save of this project stopped before its end"</b>, when you open a project: click Save. It finishes that save, so that Modelio reads the new files.</li>
+<li><b>Two tabs with the same project</b>: they save one after the other. The second is refused when the first one saved: open the folder again there.</li>
 <li><b>"... changes not saved yet"</b>: the rest is saved, these are not. The red dot stays, and they are gone when you close the page. The words between the
 brackets say why, and the names after them say which boxes or elements. Every save says it again until they are saved.
 Undo these changes and save again. <a href="app-limits.html">Known cases</a>.</li>
-<li><b>"referenced by objects mlite does not read"</b>: something that mlite does not know points at an element you deleted. Undo, and delete it in Modelio.</li>
-<li><b>"... is still the type of the attribute ..."</b>: the class you deleted is the type of what the message names. Undo, give those another type, save, then delete the class.</li>
-<li><b>On Windows, a message about Modelio's index</b>: quit Modelio completely, and delete the folder that the message names.</li>
+<li><b>"referenced by objects mlite does not read"</b>: something that mlite does not know points at an element you deleted. Undo, and delete it in Modelio. A new name you gave it before is not saved either.</li>
+<li><b>"... is still the type of the attribute ..."</b>: the class you deleted is the type of what the message names. Undo, give those another type, then delete the class.</li>
+<li><b>On Windows, a message about Modelio's index</b>: quit Modelio completely, and save again. The red dot stays until the index is gone.</li>
 <li><b>The browser asks if you want to leave the page</b>: you have changes that are not saved. Stay, save, and close the page then.</li>
 <li><b>The app asks before it opens another project</b>: <i>Cancel</i> keeps your project open. <i>OK</i> closes it; the question says whether your changes stay in this browser or are lost.</li>
 <li><b>You closed the page and said "Leave", or the browser stopped</b>: open the project again. The app <a href="#changes-you-did-not-save">offers your changes</a>.</li>
@@ -86,8 +88,8 @@ Undo these changes and save again. <a href="app-limits.html">Known cases</a>.</l
 <li><b>"... was made by a newer mlite"</b>: somebody sent you a file from a newer app or program. When it cannot be opened, the message says which version it needs. When it opens, the message names what was left out: a file you export
 does not have that any more, so the app asks first. Get the newer one at <a href="https://mlite-studio.github.io">https://mlite-studio.github.io</a>, or load that page again.</li>
 </ul>
-<nav class="ways" aria-label="Pages"><span><a rel="prev" href="kinds.html">← Kinds of diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-document.html">Make a document of the model →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="kinds.html">← Kinds of diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-compare.html">Compare two versions of a model, in the app →</a></span></nav>
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

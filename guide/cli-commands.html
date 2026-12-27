@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>Every command · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -20,7 +20,7 @@
 <tr><td data-head="Command"><code>mlite find &lt;project&gt;</code></td><td data-head="What it does">list elements, links and diagrams</td><td data-head="Main options"><code>--name</code>, <code>--kind</code>, <code>--owner &lt;element&gt;</code>, <code>--diagram &lt;diagram&gt;</code>, <code>--limit 500</code></td></tr>
 <tr><td data-head="Command"><code>mlite show &lt;project&gt; &lt;element&gt;</code></td><td data-head="What it does">everything about one of them</td><td data-head="Main options"><code>--json</code>, <code>--full</code> (a diagram's saved data too)</td></tr>
 <tr><td data-head="Command"><code>mlite deps &lt;project&gt; &lt;element&gt;</code></td><td data-head="What it does">follow the links</td><td data-head="Main options"><code>--out</code>, <code>--in</code>, <code>--both</code>, <code>--depth 2</code>, <code>--kind</code>, <code>--ownership</code>, <code>--tsv</code>, <code>--json</code></td></tr>
-<tr><td data-head="Command"><code>mlite impact &lt;project&gt; &lt;element&gt;</code></td><td data-head="What it does">what is hit if I change it (<a href="cli-impact.html">see what a change would hit</a>)</td><td data-head="Main options"><code>--depth 1</code>, <code>--kind uses,is</code>, <code>--doubtful</code>, <code>--json</code></td></tr>
+<tr><td data-head="Command"><code>mlite impact &lt;project&gt; &lt;element&gt;</code></td><td data-head="What it does">what is hit if I change it, or what it needs (<a href="cli-impact.html">see what a change would hit</a>)</td><td data-head="Main options"><code>--way both</code>, <code>--depth 1</code>, <code>--kind uses,is</code>, <code>--doubtful</code>, <code>--json</code></td></tr>
 <tr><td data-head="Command"><code>mlite census &lt;project&gt;</code></td><td data-head="What it does">count each kind, and where it is</td><td data-head="Main options"><code>--by package</code> or <code>fragment</code>, <code>--compare &lt;project&gt;</code>, <code>--save &lt;file&gt;</code>, <code>--json</code></td></tr>
 <tr><td data-head="Command"><code>mlite diff &lt;project&gt;</code></td><td data-head="What it does">what changed since the last commit (<a href="cli-compare.html">see what changed</a>)</td><td data-head="Main options"><code>--git &lt;revision&gt;</code>, <code>--summary</code>, <code>--full</code>, <code>--json</code>, <code>--pictures &lt;folder&gt;</code>, <code>--png</code></td></tr>
 <tr><td data-head="Command"><code>mlite diff &lt;old&gt; &lt;new&gt;</code></td><td data-head="What it does">what changed between two folders or files</td><td data-head="Main options">the same, without <code>--git</code></td></tr>
@@ -79,7 +79,7 @@ message names the one you probably meant: <code>unknown command "resize"; did yo
 diagram, and more. They need the program <code>jq</code>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-agent.html">← Use an AI agent</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-saved.html">What the command line can save →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

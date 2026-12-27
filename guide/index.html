@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>mlite: the user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -33,7 +33,7 @@ Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 <tr><td data-head="I want to...">read a model on a phone</td><td data-head="In the app"><a href="app-phone.html">On a phone</a></td><td data-head="On the command line">not on a phone</td></tr>
 <tr><td data-head="I want to...">see what is in a model</td><td data-head="In the app"><a href="app-look.html">Look around</a></td><td data-head="On the command line"><a href="cli-look.html">Look at a model</a></td></tr>
 <tr><td data-head="I want to...">save a diagram as a picture</td><td data-head="In the app"><a href="app-look.html#copy-a-picture">Look around</a></td><td data-head="On the command line"><a href="cli-pictures.html">Draw every diagram</a></td></tr>
-<tr><td data-head="I want to...">know what a change would hit</td><td data-head="In the app"><a href="app-impact.html">See what a change would hit</a></td><td data-head="On the command line"><a href="cli-impact.html">See what a change would hit</a></td></tr>
+<tr><td data-head="I want to...">know what a change would hit, or what an element needs</td><td data-head="In the app"><a href="app-impact.html">See what is linked to an element</a></td><td data-head="On the command line"><a href="cli-impact.html">See what a change would hit</a></td></tr>
 </tbody>
 </table></div>
 <h3 id="change">Change</h3>
@@ -46,6 +46,7 @@ Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 <tr><td data-head="I want to...">write attributes and operations</td><td data-head="In the app"><a href="app-members.html">Attributes and operations</a></td><td data-head="On the command line"><a href="cli-new.html">Start a new model</a></td></tr>
 <tr><td data-head="I want to...">change a name or a description</td><td data-head="In the app"><a href="app-properties.html">Names, notes and properties</a></td><td data-head="On the command line"><a href="cli-change.html">Change a model and save it</a></td></tr>
 <tr><td data-head="I want to...">make stereotypes of your own</td><td data-head="In the app"><a href="app-stereotypes.html">Make your own stereotypes</a></td><td data-head="On the command line"><a href="cli-saved.html#stereotypes">What can be saved</a></td></tr>
+<tr><td data-head="I want to...">make a kind of diagram of your own, with its own palette</td><td data-head="In the app"><a href="app-own-diagrams.html">Your own kind of diagram</a></td><td data-head="On the command line"><a href="app-own-diagrams.html#write-it-as-a-text">Write it as a text</a></td></tr>
 <tr><td data-head="I want to...">change colours</td><td data-head="In the app"><a href="app-colours.html">Colours</a></td><td data-head="On the command line"><a href="cli-layout.html#put-a-colour-behind-some-boxes">Place boxes</a></td></tr>
 <tr><td data-head="I want to...">draw a zone, a text or a picture on a diagram</td><td data-head="In the app"><a href="app-drawings.html">Draw on a diagram</a></td><td data-head="On the command line"><a href="cli-layout.html#put-a-colour-behind-some-boxes">Place boxes</a></td></tr>
 <tr><td data-head="I want to...">say why a part is there</td><td data-head="In the app"><a href="app-requirements.html">Requirements</a></td><td data-head="On the command line"><a href="cli-commands.html">Every command</a></td></tr>
@@ -62,7 +63,7 @@ Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 <tr><td data-head="I want to...">find mistakes in a model</td><td data-head="In the app"><a href="app-edit.html#the-checks">Change a diagram</a></td><td data-head="On the command line"><a href="cli-check.html">Check a model</a></td></tr>
 <tr><td data-head="I want to...">save, and go back to Modelio</td><td data-head="In the app"><a href="app-save.html">Save</a></td><td data-head="On the command line"><a href="cli-modelio-git.html">Modelio and Git</a></td></tr>
 <tr><td data-head="I want to...">keep a project safe, and take changes back</td><td data-head="In the app"><a href="cli-modelio-git.html">With or without Git</a></td><td data-head="On the command line"><a href="cli-modelio-git.html">With or without Git</a></td></tr>
-<tr><td data-head="I want to...">see what changed since the last version</td><td data-head="In the app">not in the app</td><td data-head="On the command line"><a href="cli-compare.html">See what changed</a></td></tr>
+<tr><td data-head="I want to...">see what changed since the last version</td><td data-head="In the app"><a href="app-compare.html">Compare two versions</a></td><td data-head="On the command line"><a href="cli-compare.html">See what changed</a></td></tr>
 </tbody>
 </table></div>
 <h3 id="share-and-look-up">Share and look up</h3>
@@ -91,9 +92,9 @@ examples are Santa's workshop's: <code>mlite find</code> prints yours. Or begin 
 <li><b>Git</b>: a program that remembers every version of a folder. With it you can see and take back what mlite changed.</li>
 </ul>
 <h2 id="which-version-is-this-about">Which version is this about?</h2>
-<p>The command line's pages are about version 0.3.0, the app's pages about the app 0.10. In an older one some things are missing: 0.2.0 has no <code>mlite diff</code>, for
+<p>The command line's pages are about version 0.4.0, the app's pages about the app 0.11. In an older one some things are missing: 0.2.0 has no <code>mlite diff</code>, for
 example. <code>mlite --version</code> tells you yours.</p>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>Names, notes and properties · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -19,6 +19,37 @@ model says about it is on the right.</p>
 <h2 id="write-a-description">Write a description</h2>
 <p>Type in <b>Documentation</b>, then click somewhere else. A line has this field too. This is the text that Modelio keeps as the element's <i>description</i> note. If
 there was none, the app makes one.</p>
+<h2 id="give-it-a-type">Give it a type</h2>
+<p>An example thing is <i>of</i> a class: <code>mine</code> is a <code>Toy</code>. The class is its <b>type</b>. Attributes, ports, parts and example things (the tool <b>Instance</b>) have one.</p>
+<ol>
+<li>Click the box, or its line in the tree. On the right, just under <b>Name</b>, is <b>Type</b>: the name of the type, or <i>no type</i>.</li>
+<li>Type a few letters in the field below it. The app offers the classes of your model, and the simple types: <code>string</code>, <code>integer</code>, <code>boolean</code>.</li>
+<li>Click one, or type the whole name and press Enter.</li>
+</ol>
+<p class="picture"><a href="img/app-type.png"><img src="img/app-type.png" alt="The example thing mine has no type yet; on the right, three letters are typed under Type and the class Toy is offered" width="960" height="600" loading="lazy"></a></p>
+<ul>
+<li><b>Go to the type</b>: click its name.</li>
+<li><b>Take it off</b>: click the red cross beside it.</li>
+<li><b>On the diagram</b>: right-click the box and choose <b>Type…</b>.</li>
+<li><b>While you make it</b>: type <code>mine : Toy</code> as its name.</li>
+<li><b>How many</b> is the row below: <code>1</code>, <code>0..1</code>, <code>*</code>.</li>
+</ul>
+<p>Some things have another word in this place:</p>
+<div class="wide"><table>
+<thead><tr><th>You click</th><th>The row</th><th>What to give</th></tr></thead>
+<tbody>
+<tr><td data-head="You click">a value of an example thing (<b>Attribute Link</b>)</td><td data-head="The row"><b>Attribute</b>, then <b>Value</b></td><td data-head="What to give">choose one of the attributes of its class; type the value</td></tr>
+<tr><td data-head="You click">an operation</td><td data-head="The row"><b>Result</b></td><td data-head="What to give">the type of what it gives back</td></tr>
+<tr><td data-head="You click">a collaboration use</td><td data-head="The row"><b>Type</b></td><td data-head="What to give">the collaboration</td></tr>
+<tr><td data-head="You click">a box of a communication diagram</td><td data-head="The row"><b>Represents</b></td><td data-head="What to give">the example thing or the part it stands for</td></tr>
+<tr><td data-head="You click">a line of the tool <b>Binding</b></td><td data-head="The row"><b>Role</b></td><td data-head="What to give">choose a role of the collaboration</td></tr>
+</tbody>
+</table></div>
+<p><b>A part that gets another type</b> gets the ports of that type. A port with the same name stays, with its lines. The other ports go, with their lines. One
+Undo brings all back.</p>
+<p><b>A port of a part</b> has the type of the port in the class. Click the name beside <b>Represents</b> to go there, and change it there. Then come back: the
+part's port offers the new type.</p>
+<p>Below some types you read why they cannot be changed here: for example, the type of an object in an activity diagram is changed in Modelio.</p>
 <h2 id="the-two-ends-of-a-line">The two ends of a line</h2>
 <p>Click a line between two classes. Each end has three fields: <b>Role</b> (what the other side calls it), <b>How many</b> (<code>1</code>, <code>0..1</code> for
 none or one, <code>*</code> for any number, <code>1..*</code> for at least one) and <b>Is the whole</b> (a sleigh is the whole, its bells are parts: choose
@@ -57,7 +88,7 @@ because a real present is always a toy or a lump of coal. Its name is in slanted
 <li><b>Your text is gone</b>: did you press Undo? Redo brings it back.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-members.html">← Attributes and operations</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-stereotypes.html">Make your own stereotypes →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

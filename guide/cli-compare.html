@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>See what changed · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -12,7 +12,7 @@
 <h1 id="see-what-changed">See what changed</h1>
 <p><b>What you get:</b> a list of what is not the same between two versions of a model, in words, and a picture of each changed diagram.</p>
 <p><b>Before you start:</b> <a href="install.html">install mlite</a>. Open a terminal in the folder that holds <code>santas-workshop</code>, a <a href="cli-modelio-git.html">Git</a> clone.
-These commands do not change the model.</p>
+These commands do not change the model. The app does the same with two copies: <a href="app-compare.html">compare two versions</a>.</p>
 <h2 id="1-since-the-last-commit">1. Since the last commit</h2>
 <p>For this page, make some changes. Save this as <code>edits.jsonl</code>:</p>
 <pre><code>{"cmd": "rename", "id": "6c3dcab9-2007-4e52-8b83-3371ba36fc90", "name": "Lump of recycled coal"}
@@ -58,7 +58,7 @@ git -C santas-workshop stash pop -q</code></pre>
 <li><b>An element is <code>removed</code> and one of the same name <code>added</code></b>: it was deleted and made again. For Modelio that is another element.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-modelio-git.html">← Modelio and Git</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-document.html">Write the model as a document →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

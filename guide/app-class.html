@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>Make a class diagram · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -52,7 +52,7 @@
 <tr><td data-head="You want">an error that an operation can give</td><td data-head="Tool"><b>Raised Exception</b></td><td data-head="Do">click the operation, then the class of the error</td></tr>
 <tr><td data-head="You want">a class with a part left open</td><td data-head="Tool"><b>Template Parameter</b></td><td data-head="Do">click the class, type <code>Item</code> or <code>size : integer = 10</code></td></tr>
 <tr><td data-head="You want">that part filled in</td><td data-head="Tool"><b>Template Instantiation</b></td><td data-head="Do">click the class that is made, then its template, type <code>Item -&gt; Toy</code></td></tr>
-<tr><td data-head="You want">a point where others connect</td><td data-head="Tool"><b>Port</b></td><td data-head="Do">click the border of a class or a component, type its name</td></tr>
+<tr><td data-head="You want">a point where others connect</td><td data-head="Tool"><b>Port</b></td><td data-head="Do">click the border of a class or a component, type <code>out : Toy</code></td></tr>
 <tr><td data-head="You want">what a port offers, or needs</td><td data-head="Tool"><b>Provided Interface</b>, <b>Required Interface</b></td><td data-head="Do">click the port, then the interface; or an empty place, and type the interface's name</td></tr>
 <tr><td data-head="You want">an example thing</td><td data-head="Tool"><b>Instance</b></td><td data-head="Do">click an empty place, type <code>mine : Toy</code>; in a class it is a part of that class</td></tr>
 <tr><td data-head="You want">a value of that thing</td><td data-head="Tool"><b>Attribute Link</b></td><td data-head="Do">click it, type <code>colour = red</code></td></tr>
@@ -62,6 +62,7 @@
 <tr><td data-head="You want">another diagram, small, beside what it tells more about</td><td data-head="Tool"><b>Related diagram link</b></td><td data-head="Do">click the box, then an empty place, and choose the diagram</td></tr>
 </tbody>
 </table></div>
+<p>Forgot the type of an instance, a part or a port? <a href="app-properties.html#give-it-a-type">Give it a type</a> later, on the right.</p>
 <p>A tool that takes several clicks keeps a green frame round what you clicked. Escape puts it down.
 <b>Constraint</b>, <b>Document</b> and <b>Related diagram link</b> are in the palette of every UML diagram the app can change.
 Double-click the small diagram to open it. Drag it, or pull its corner, as any box.</p>
@@ -69,7 +70,7 @@ Double-click the small diagram to open it. Drag it, or pull its corner, as any b
 <p>No tool puts an information flow on the line of an association, or a picture of another diagram on this one. When Modelio made them, the
 diagram shows them. <a href="app-limits.html">All limits</a>.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-tree.html">← Work in the tree</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-use-case.html">Make a use case diagram →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<title>Make your own kind of diagram · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="make-your-own-kind-of-diagram">Make your own kind of diagram</h1>
+<p>The palette of a class diagram has more than forty tools. Your team needs five. So make your own kind of diagram: it has a name, an icon, and
+only the tools you choose. For Modelio it is still a class diagram, and Modelio opens it as one.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/own-diagram.jpg" aria-label="A new kind of diagram, Delivery route, is made on a profile; its diagram shows three tools only, and two gifts are drawn with them"><source src="img/own-diagram.mp4" type="video/mp4"></video><figcaption>Film: A new kind of diagram, Delivery route, is made on a profile; its diagram shows three tools only, and two gifts are drawn with them.</figcaption></figure>
+<h2 id="make-it">Make it</h2>
+<ol>
+<li>You need a <b>profile</b> in the project, best with a stereotype or two, such as «Gift»: <a href="app-stereotypes.html">make your own stereotypes</a>.</li>
+<li>In the tree, right-click the profile and choose <b>New kind of diagram...</b></li>
+<li>Type its name, such as <code>Delivery route</code>. At <b>Based on</b>, choose the diagram it starts from: class, use case, activity, ArchiMate...</li>
+<li>Choose an icon if you want one. The app makes a large picture small.</li>
+<li>Tick the tools of its palette. <b>Your stereotypes are tools too</b>: the tool <b>Gift</b> makes a class that is a «Gift» from the start. The arrows
+move a tool up or down, also into the next group. You can give the groups other names and add groups.</li>
+<li>Click <b>Make it</b>.</li>
+</ol>
+<h2 id="use-it">Use it</h2>
+<p>Right-click a package, then <b>Create diagram</b>: your kind stands at the end of the list. Such a diagram has your icon in the tree, and your
+palette.</p>
+<ul>
+<li><b>You miss a tool?</b> Click <b>All tools</b> under the palette. The whole palette is there until you open another diagram.</li>
+<li><b>You want to change the palette?</b> Right-click the diagram and choose <b>Palette of «Delivery route»...</b> It changes for all diagrams of this kind.
+Undo does not take this back: change it again, or choose Cancel in time.</li>
+<li><b>A diagram you have already</b>: click it, and at <b>Add a stereotype</b> on the right choose your kind.</li>
+</ul>
+<h2 id="where-it-is-kept">Where it is kept</h2>
+<p>The kind is a stereotype, in the model. Its palette is in a small file, <code>palettes.json</code>, in the project folder beside <code>data</code>. <b>Save</b> writes both.
+Modelio does not look at this file, and it shows its own whole palette. Send the whole folder, or keep it in Git, and your colleagues have your
+palette in mlite.</p>
+<p>A page made by <a href="cli-share.html"><code>mlite pack</code></a> has the palettes in it. An exchange file (<code>.json</code>) and a project in one file (<code>.mlite</code>) do not: the kinds
+are there, with the whole palette.</p>
+<h2 id="write-it-as-a-text">Write it as a text</h2>
+<p>An agent or a script can do the same. First the kind and a diagram, one line each, for
+<a href="cli-change.html"><code>mlite save --apply</code></a>:</p>
+<pre><code>{"cmd": "create", "id": "@k", "kind": "Stereotype", "owner": "Santa/LocalModule/Workshop", "name": "Delivery route", "for": "ClassDiagram"}
+{"cmd": "create", "id": "@d", "kind": "ClassDiagram", "owner": "Santa/santa", "name": "Night round"}
+{"cmd": "add_stereotype", "id": "@d", "stereotype": "@k"}</code></pre>
+<p>Then the file <code>palettes.json</code> in the project folder:</p>
+<pre><code>{"palettes": [
+  {"diagram": "Delivery route", "groups": [
+    {"name": "Workshop", "tools": [{"stereotype": "Gift"}, "Association"]},
+    {"name": "Words", "tools": ["Note", "UmlConstraint"]}
+  ]}
+]}</code></pre>
+<ul>
+<li><code>diagram</code> is the stereotype: its name, its ID, or <code>Workshop.Delivery route</code> when two have one name.</li>
+<li>A tool is a name such as <code>Class</code>, <code>Package</code>, <code>Actor</code>, <code>UmlComposition</code>, <code>State</code> or <code>BpmnTask</code>: mostly the kind it makes. Write a wrong one, and
+<code>mlite check</code> lists all that this diagram has.</li>
+<li><code>{"stereotype": "Gift"}</code> is the tool of a stereotype. When it fits more than one tool, say which: <code>{"stereotype": "Gift", "tool": "Component"}</code>.</li>
+</ul>
+<p>Look with <code>mlite check &lt;project&gt;</code>: a warning <code>CHK-24</code> names each thing in the file that is not there.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>The palette is the usual one</b>: this diagram does not have your stereotype, or nothing of its palette is left in the project.</li>
+<li><b>The line at the bottom says that something is gone</b>: the palette names a stereotype that was deleted. The tool is left out, and the file keeps its line.</li>
+<li><b>"No palette is kept here"</b>: you opened a file, or <code>palettes.json</code> is damaged; the window says which. Open the project's folder, or repair the file.</li>
+<li><b>There is no New kind of diagram</b>: right-click a profile of your own under <b>LocalModule</b>, not one of a module.</li>
+<li><b>A SysML diagram is not in the list</b>: they cannot be a base.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-stereotypes.html">← Make your own stereotypes</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-colours.html">Change the colours of a box or a line →</a></span></nav>
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

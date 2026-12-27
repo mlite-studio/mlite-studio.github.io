@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>What the command line can save · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -67,7 +67,7 @@ saved so and read all of it. An element with an attached document stays in its f
 {"cmd": "create", "id": "@g", "kind": "Stereotype", "owner": "Santa/LocalModule/Workshop", "name": "Gift", "for": "Class"}
 {"cmd": "create", "id": "@w", "kind": "PropertyDefinition", "owner": "Santa/LocalModule/Workshop/Gift", "name": "weight", "type": "Integer"}</code></pre></li>
 <li>An <b>icon</b> shows it on diagrams: <code>{"cmd": "set", "id": "Santa/LocalModule/Workshop/Gift", "icon": "gift.png"}</code>, a PNG file beside your edits,
-24 by 24 pixels at most. <code>image</code>, 48 by 48, is drawn in place of the box. <code>""</code> takes one off.</li>
+24 by 24 pixels at most. <code>image</code>, 48 by 48, is drawn in place of the box. <code>""</code> takes one off. <code>"for": "ClassDiagram"</code> makes <a href="app-own-diagrams.html#write-it-as-a-text">a kind of diagram</a>.</li>
 <li>A wrong name is refused, and the message lists the names that exist. If two stereotypes have one name, write the profile before it: <code>Shop.Need</code>.</li>
 <li>One that does not fit is refused too: <code>«Risk» is not for a Class: it may carry «AND», «Attack», ...</code>.</li>
 <li>When it is taken off, its values stay in the file, as in Modelio. The line <code>values_kept</code> says how many. They are back when you add it again.</li>
@@ -76,7 +76,7 @@ saved so and read all of it. An element with an attached document stays in its f
 <ul>
 <li><b><code>referenced by objects mlite does not read</code></b>: another thing in the files, which mlite does not read, still names the element you delete. Delete it in Modelio.</li>
 <li><b><code>Customer is still the type of the attribute ...</code></b>: the class you delete is the type of the attributes, parameters or results that the message names (up to three).
-Give them another type and save, then delete the class in a second save.</li>
+Give them another type, then delete the class: one save does both (up to 0.3.0, save in between).</li>
 <li><b><code>ends ArchiMate does not allow</code></b>: this relationship cannot join these two elements. The line names both kinds and the relationships that can.</li>
 <li><b><code>diagrams are read only</code></b>: also when you give a new name to an element that a read-only diagram shows. Do it in Modelio.</li>
 </ul>
@@ -89,15 +89,15 @@ To change it, open it once in Modelio 6.2, which brings it to its own format. Ke
 <li><b><code>nothing written: read back before it was put in place</code></b>: mlite reads the new files again before it writes them, and one of them did not say what it
 should. This is a fault of mlite, not yours. Your project stays as it was. Please send us the whole message, the answer of <code>mlite --version</code> and your file of changes.</li>
 <li><b><code>a save was stopped before its end</code></b>: mlite was stopped while it saved, so some files may be new and others old. Look with <code>git status</code> and
-<code>mlite check</code>. Go back with Git if you want. Then delete the file that the message names. The message also names
-other files the save left, with names that end in <code>.mlite-new</code>: delete these too. The same message comes when two saves run at once: wait for the first, then save again.</li>
+<code>mlite check</code>. Go back with Git if you want. Then rename the file <code>stamp.dat.mlite-new</code> that the message names to <code>stamp.dat</code>, in place of the old one:
+this tells Modelio to read the files again. The message also names other files the save left, with names that end in <code>.mlite-new</code>: delete these. The same message comes when two saves run at once: wait for the first, then save again.</li>
 <li><b><code>the project changed since it was read, by another save</code></b>: another save ended while mlite worked on yours. Nothing of yours was saved. Run the command again.</li>
 <li><b><code>ID ... has capital letters</code></b>, or <b><code>ID ... is already used</code></b>: a new element needs a new ID in small letters. The message gives the ID in small letters; <code>uuidgen | tr A-Z a-z</code> makes a new one.</li>
 <li><b><code>written and not put back: ...</code></b>: a file could not be written, and one before it could not be put back. Its old text is beside it, in a file whose name ends
 in <code>.mlite-new</code>. Give that file its old name again, or go back with Git.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-commands.html">← Every command</a></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

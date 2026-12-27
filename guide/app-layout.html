@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>Make a diagram easy to read · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -18,7 +18,9 @@
 <p>To place only some boxes, <a href="app-edit.html#several-boxes-at-once">choose them</a> and click <b>Tidy these</b> on the right: see below.
 To place only the boxes inside one package, right-click the package and choose <b>Lay out contents</b>.</p>
 <p>Tidy leaves some diagrams as they are, because the place of a box has a meaning there: sequence diagrams, and diagrams with
-lanes, pools, partitions, pins, entry and exit points, or a state with several regions. The line at the bottom says so. <i>Tidy these</i> also leaves the steps in lanes.</p>
+lanes, pools, partitions, or a state with several regions. The line at the bottom says so. <i>Tidy these</i> also leaves the steps in lanes.</p>
+<p><b>Ports</b> stay on the border of their box. On a diagram with ports (internal block, parametric, component), what gives something goes to the left and what takes it to the right, each port turns to what it is joined to,
+and a box gets higher when its ports need more room. On a parametric diagram the values are on the left and the law on the right.</p>
 <h2 id="put-some-boxes-in-order">Put some boxes in order</h2>
 <figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/arrange.jpg" aria-label="A class diagram: four boxes that lie anyhow are chosen, Tidy these lays them out where they are while the others stay; then three boxes get the same width, are aligned left and spaced evenly down, and undo takes a step back"><source src="img/arrange.mp4" type="video/mp4"></video><figcaption>Film: A class diagram: four boxes that lie anyhow are chosen, Tidy these lays them out where they are while the others stay; then three boxes get the same width, are aligned left and spaced evenly down, and undo takes a step back.</figcaption></figure>
 <p><a href="app-edit.html#several-boxes-at-once">Choose the boxes</a>. The buttons are then on the right, at the top, and in the menu of a right-click on one of them.</p>
@@ -53,7 +55,7 @@ lanes, pools, partitions, pins, entry and exit points, or a state with several r
 <li><b>In Safari, a pinch zooms the whole page</b>: use the buttons.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-edit.html">← Change a diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-members.html">Attributes and operations →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<title>Compare two versions of a model, in the app · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="compare-two-versions-of-a-model-in-the-app">Compare two versions of a model, in the app</h1>
+<p><b>What you get:</b> a list, in words, of what is not the same in two copies of a model, and each changed diagram before and after.</p>
+<p><b>Before you start:</b> open one of the two copies. <a href="app-look.html">How to open one</a>. You need the other copy as a project folder, as one file
+(<code>.mlite</code>) or as an exchange file (<code>.json</code>). Nothing here changes either of them.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="431" poster="img/compare.jpg" aria-label="The menu More, Compare with; a file is chosen; a list of changes on the left, the diagram Letters and presents before and after on the right with frames round what changed; then the deleted Sleigh, then a note with its two texts"><source src="img/compare.mp4" type="video/mp4"></video><figcaption>Film: The menu More, Compare with; a file is chosen; a list of changes on the left, the diagram Letters and presents before and after on the right with frames round what changed; then the deleted Sleigh, then a note with its two texts.</figcaption></figure>
+<h2 id="1-choose-the-other-copy">1. Choose the other copy</h2>
+<p>Click <b>More</b> (the menu at the end of the toolbar), then <b>Compare with...</b> Choose the folder or the file, or drop it on the window.</p>
+<p>Say which one is older. <b>Before</b> means: the other copy is the older one, and you see what has changed since. The app does not guess. You can switch it later.</p>
+<p>The model you opened stays open. Changes that you did not save yet are part of the comparison.</p>
+<h2 id="2-read-the-list">2. Read the list</h2>
+<p class="picture"><a href="img/app-compare.png"><img src="img/app-compare.png" alt="On the left the list: Lump of coal renamed, Sack new, Sleigh gone, four diagrams; on the right the diagram Letters and presents twice, before and after, a green frame round Sack, a red dashed one round Sleigh, dotted ones round what moved" width="960" height="600" loading="lazy"></a></p>
+<ul>
+<li><b>In the model:</b> what has another name, place, text or value.</li>
+<li><b>New</b> and <b>Gone:</b> what is only in the newer copy, and only in the older one.</li>
+<li><b>On diagrams:</b> boxes and lines that came, went, moved or look different.</li>
+</ul>
+<p>Is the list long? Type a word in the field above it. Only the lines with that word stay.</p>
+<h2 id="3-see-it-before-and-after">3. See it before and after</h2>
+<p>Click a line. On the right you see the values side by side, and the diagram in both copies:</p>
+<ul>
+<li>a <b>green</b> frame: new;</li>
+<li>a <b>red dashed</b> frame: gone;</li>
+<li>an <b>orange dotted</b> frame: there in both, not drawn the same.</li>
+</ul>
+<p>What you clicked has a blue glow. Both pictures scroll and zoom together: Ctrl (Cmd on a Mac) and the wheel, or the buttons. If more than one diagram shows the element, choose
+another one above the pictures. An element that no diagram shows has its values only.</p>
+<p>In a narrow window and on a phone there is one picture. <b>Before</b> and <b>After</b> switch it.</p>
+<p><b>Open this diagram</b> goes to it in your open model. <b>Back</b> or Escape returns to where you were.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>It is another model:</b> nothing in one is also in the other. Two projects with the same names are still two models: mlite compares by the identity Modelio gives each element.</li>
+<li><b>An element is gone and one of the same name is new:</b> it was deleted and made again. For Modelio that is another element.</li>
+<li><b>One of the two is an exchange file:</b> it holds less than a project. Only what both can hold is compared, and a line at the top says so.</li>
+<li><b>Differences in what mlite does not read</b>, at the end of the list: something in Modelio's files changed that mlite does not know.</li>
+<li><b>A version in Git:</b> the app does not read commits. Use <a href="cli-compare.html"><code>mlite diff</code></a>, or put the older version in a folder of its own and choose that.</li>
+<li>You cannot take over a single change from the other copy. Make it again in your model.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-save.html">← Save, and go back to Modelio</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-document.html">Make a document of the model →</a></span></nav>
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

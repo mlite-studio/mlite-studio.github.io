@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.10, command line 0.3.0">
+<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
 <title>See what a change would hit · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
 <h1 id="see-what-a-change-would-hit">See what a change would hit</h1>
-<p><b>What you get:</b> the elements that need a look when you change one, and why each of them.</p>
+<p><b>What you get:</b> the elements that need a look when you change one, and why each of them. And the other way: what an element needs itself.</p>
 <p><b>Before you start:</b> <a href="install.html">install mlite</a>, and be in the folder that holds <code>santas-workshop</code>.
-This command only reads. The app shows the same as a picture: <a href="app-impact.html">see what a change would hit, in the app</a>.</p>
+This command only reads. The app shows the same as a picture: <a href="app-impact.html">see what is linked to an element, in the app</a>.</p>
 <h2 id="1-ask-about-one-element">1. Ask about one element</h2>
 <p>You want to change what a present is. Who has to look at it?</p>
 <pre><code>mlite impact santas-workshop "Santas Workshop/Santa's Workshop/Letters and presents/Present"</code></pre>
@@ -36,7 +36,18 @@ Diagrams that need a look:
 <p>In each step the elements on which most depends come first. A change in an attribute or a port counts as a change in the element that owns it.</p>
 <p><a href="cli-check.html#3-see-what-depends-on-an-element"><code>mlite deps</code></a> shows the links as they are drawn. <code>impact</code> knows for each kind of link who needs the other: a toy is a present,
 so a toy is hit when presents change, and not the other way round.</p>
-<h2 id="2-ask-for-less-or-for-more">2. Ask for less, or for more</h2>
+<h2 id="2-ask-the-other-way-what-does-it-need">2. Ask the other way: what does it need?</h2>
+<pre><code>mlite impact santas-workshop "Santas Workshop/Santa's Workshop/Letters and presents/Letter" --way needs</code></pre>
+<pre class="out"><code>Class "Letter" needs 2 elements within 2 steps
+
+1 step: 1
+  Class "Wish": Letter is made of Wish
+
+2 steps: 1
+  Class "Present": Letter is made of Wish, which knows Present
+…</code></pre>
+<p>A change in one of these would hit the letter. <code>--way both</code> prints the two answers one after the other: what it needs, then what it hits.</p>
+<h2 id="3-ask-for-less-or-for-more">3. Ask for less, or for more</h2>
 <pre><code>mlite impact santas-workshop 762a13c2-9276-4e4d-9b47-963de904ba0e --depth 1
 mlite impact santas-workshop 762a13c2-9276-4e4d-9b47-963de904ba0e --kind is,uses
 mlite impact santas-workshop 762a13c2-9276-4e4d-9b47-963de904ba0e --doubtful</code></pre>
@@ -44,7 +55,7 @@ mlite impact santas-workshop 762a13c2-9276-4e4d-9b47-963de904ba0e --doubtful</co
 <li><code>--depth 1</code> shows only who is hit directly.</li>
 <li><code>--kind</code> follows only some links: <code>is</code>, <code>uses</code>, <code>has</code> (is made of, knows), <code>realizes</code>, <code>serves</code>, or one kind such as <code>Generalization</code>.</li>
 <li><code>--doubtful</code> follows the links that do not say who needs whom: an ArchiMate association, or a requirement when the component that satisfies it changes.</li>
-<li><code>--json</code> prints the same for a program, with a size for each element: how much depends on it.</li>
+<li><code>--json</code> prints the same for a program, with a size for each element: how much depends on it. With <code>--way both</code> it has a part <code>needs</code> and a part <code>hit</code>.</li>
 </ul>
 <p>What only comes next, like the next task of a process, has a list of its own and does not count as hit.
 Each kind of link has its own rule.</p>
@@ -55,7 +66,7 @@ Each kind of link has its own rule.</p>
 <li><b>A type is missing</b>: an exchange file (<code>.json</code>) written by mlite 0.2.0 or before does not say which class an attribute has as its type. Export it again, or ask the project folder.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-pictures.html">← Draw every diagram, as SVG or PNG</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-change.html">Change a model and save it →</a></span></nav>
-<footer class="note">For the app 0.10 and the command line 0.3.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>
