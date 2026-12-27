@@ -9,36 +9,40 @@ changes back into the project. **Open it: <https://mlite-studio.github.io>**
 
 Work on a copy of your project or in a Git clone, and look at your diagrams in Modelio after a first save.
 
-## New in 0.10
+## Did you change a project with 0.10 or earlier? Please check
 
-- **See what will be saved.** Click the number beside the floppy disk: a list says in plain words what is different, and which files Save writes. Click a
-  line to go there.
-- **Unsaved work comes back.** You closed the page too early? Open the project again, and the app offers your changes. Your last projects are on the first
-  page. All of it stays in your browser; **Keep nothing in this browser**, in the menu **More**, removes it.
-- **Several boxes at once.** Drag a frame round them, or hold Ctrl (Cmd on a Mac) and click. Then move, align, space, resize, tidy, hide or delete them together, with one undo.
-- **Draw on from a box.** Pull a line from its blue handle, to another box or to an empty place, where the next box is made. Or press N.
-- **A better search** (Ctrl+K): the best names first, small typing mistakes forgiven, notes searched too. It takes you to the thing on its diagram.
-- **What does a change hit?** Right-click an element: a picture shows what needs a look when you change it, and why.
-- **A document of your model**: **More**, then **Document...**. One page with every description, table and diagram, to read, send or print.
-- **Stereotypes**: put one on a box or a line, take it off, or make your own, with properties and an icon, in the tree under **LocalModule**.
+Three faults of the published versions. This version has none of them. Check **before** you save the project in Modelio, and keep your copy or your Git history.
 
-New in 0.9: a tooltip on every tool, free drawings on every diagram you can edit, an ArchiMate part for an older project.
+- **You copied a class that has associations.** The copy lists the associations of the first class as its own. Modelio may give them to the copy, and the first class loses them.
+  *How to see it:* open the project here. The checks at the bottom right name the class (`CHK-25`). *How to put it right:* click **Take it out here** beside the warning, then save. When the
+  files do not say which class is the right one, both are named: click it at the class that should **not** have the association.
+- **0.10: you copied a sequence diagram, and before you saved you hid or deleted something on the copy, or added a lifeline.** The copy lost its messages, and the bars on its lifelines. The first diagram is not touched.
+  *How to see it:* no check names it. Look at each copied sequence diagram. *How to put it right:* delete the copy in the tree, copy the first one again, repeat your change and save.
+- **A save stopped half way**, for example on a full disk, and the next one said *Nothing to save*. Modelio may go on showing the model as it was.
+  *How to see it:* Modelio does not show a change that you see here. *How to put it right:* make any small change in this version and save. Modelio then reads the files again.
 
-**Do you send exchange files (`.json`)?** App 0.9 and the command line 0.2.0 do not open most files saved by this version (they say
-``unknown field `mentions` ``). Take the new app and the new command line together. Project folders and `.mlite` files are not concerned.
+## New in 0.11
 
-### Mended in 0.10
+- **Compare two versions of a model.** **More**, then **Compare with...**: a list in words, and each changed diagram before and after, with a frame round what changed.
+- **What is linked to this?** Right-click an element: on the left what it needs, on the right what a change in it hits, each with the reason. In 0.10 you saw only the right side.
+- **Give things a type.** Click an example object, a part, a port or a value: **Type** is on the right, just under the name. Type a few letters and choose.
+- **Internal block and parametric diagrams, from nothing.** An empty diagram says the first steps. **Part**, **Port**, **Constraint** and **Value** offer what there is, or make a new one. **Item Flow** goes from port to port and draws the connector too.
+- **Each tool says what it can be put on.** Rest the mouse on it. With the tool in hand, the places that fit light up.
+- **Tidy works on diagrams with ports.** What gives stands on the left, what takes on the right, and each port turns to what it is joined to.
+- **Drag the text of an item flow** where you want it. **Put labels back**, in the menu of a line, undoes that later.
+- **Your own kind of diagram**, with its own name, icon and tools: right-click a profile in the tree, then **New kind of diagram...**
+- **Saving is safer.** A save that stopped half way is finished by the next one, also after you closed the page. The app looks at each file again just before it writes it, so it does not write over the work of
+  another program. Two tabs with the same project save one after the other.
+- **The user guide is on the web**, one short page for each job: in the menu **More**, or at <https://mlite-studio.github.io/guide/>.
 
-Some edits stopped every save in 0.9, with the words *read back before it was put in place*. Nothing wrong was written into your project.
+New in 0.10: a list of what will be saved, unsaved work comes back, several boxes at once, a better search, a document of your model, stereotypes of your own.
 
-- **A new name for a transition, a control or object flow, an include or an extend.** Modelio's diagrams do not show such a name unless a style asks for it, so the app does not offer it any more.
-- **A new size for an actor, or for a box drawn as a picture.** It is saved now.
-- **Some rarer ones**, such as a line's name put back in its place, or a process step dragged above the page. They are saved now.
+**Do you send exchange files (`.json`)?** App 0.10 and the command line 0.3.0 open the files of this version. If you moved the text of an item flow, they leave its new place out and say so in one line. App 0.9 and the command line
+0.2.0 do not open most files: they are too old. Project folders and `.mlite` files are not concerned.
 
-Are you stuck in 0.9? Undo that edit, then save.
+### Did you use 0.9 or earlier?
 
-An action with an input pin could also open in Modelio further to the right, or cut off. It stands where you put it now. For an older one, move it a little
-in this version, then save.
+An action with an input pin could open in Modelio further to the right, or cut off. Move it a little in this version, then save.
 
 ### Did you change a project with 0.7 or earlier? Please check
 
