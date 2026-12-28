@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>What the command line can save · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -74,7 +74,7 @@ saved so and read all of it. An element with an attached document stays in its f
 </ul>
 <h2 id="a-change-that-is-refused">A change that is refused</h2>
 <ul>
-<li><b><code>referenced by objects mlite does not read</code></b>: another thing in the files, which mlite does not read, still names the element you delete. Delete it in Modelio.</li>
+<li><b><code>... cannot be deleted: referenced by objects mlite does not read</code></b>: another thing in the files, which mlite does not read, still names the element you delete. Delete it in Modelio. With <code>--partial</code> the rest is saved, your other deletes too (up to 0.4.0, one refused delete kept them all back).</li>
 <li><b><code>Customer is still the type of the attribute ...</code></b>: the class you delete is the type of the attributes, parameters or results that the message names (up to three).
 Give them another type, then delete the class: one save does both (up to 0.3.0, save in between).</li>
 <li><b><code>ends ArchiMate does not allow</code></b>: this relationship cannot join these two elements. The line names both kinds and the relationships that can.</li>
@@ -97,7 +97,7 @@ this tells Modelio to read the files again. The message also names other files t
 in <code>.mlite-new</code>. Give that file its old name again, or go back with Git.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-commands.html">← Every command</a></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

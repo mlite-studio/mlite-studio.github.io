@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<title>Send the whole project as one .zip file · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="send-the-whole-project-as-one-zip-file">Send the whole project as one .zip file</h1>
+<p><b>What you get:</b> one file with every file of the project in it, to send, to keep, or to import into Modelio.</p>
+<p><b>Before you start:</b> <a href="app-look.html">open the project's folder</a> in the app, or <a href="app-make.html">begin a new project</a>.</p>
+<h2 id="1-make-the-file">1. Make the file</h2>
+<p>In the menu <b>More</b> (three dots), choose <b>Export project as .zip...</b> The window says what will be in the file:</p>
+<p class="picture"><a href="img/app-zip.png"><img src="img/app-zip.png" alt="The window Export project as .zip: the number of files, two changes not saved yet are in it, a tick for the module archive, a file that names a home folder, and the buttons Download and Cancel" width="560" height="373" loading="lazy"></a></p>
+<ul>
+<li><b>Changes not saved yet</b> are in it. Your folder stays as it is.</li>
+<li><b>Module archives</b> are programs that somebody else made. May you pass them on? If not, take the tick away. Modelio then looks for each module on the other computer.</li>
+<li><b>Files that name a home folder</b> show the name of a computer's user, for example in a path. Whoever gets the file can read it.</li>
+<li>Not in it: the history of Git (<code>.git</code>), and Modelio's own temporary files, which it makes again.</li>
+</ul>
+<p>Click <b>Download</b>. The file goes to your downloads; the app sends nothing.</p>
+<h2 id="2-use-it">2. Use it</h2>
+<ul>
+<li><b>In Modelio:</b> import it as a project. It gets the name of its folder.</li>
+<li><b>In the app:</b> in the menu <b>More</b>, choose <b>Open project .zip or exchange file...</b> A <code>.zip</code> that Modelio exported opens too. You can look at everything, not change it.</li>
+<li><b>To change something:</b> unzip it, and open its folder with <b>Open</b>.</li>
+<li><b>On a phone:</b> <a href="app-phone.html#open-a-model">open it from the app's menu</a>.</li>
+</ul>
+<p>With the command line: <a href="cli-zip.html">send the project itself</a>.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>Export project as .zip is grey</b>: a shared page and an exchange file hold only the model. Open the project's folder. What you opened from a <code>.zip</code> is in that file already.</li>
+<li><b>"This browser gave no file whose name begins with a dot"</b>: the project's own styles may be missing in the file. Use Chrome or Edge.</li>
+<li><b>You have a <code>.mlite</code> file</b> from an older version: it still opens, to read. No new ones are made; use a <code>.zip</code>.</li>
+<li><b>"there is no Modelio project in it"</b>: this <code>.zip</code> holds something else.</li>
+<li><b>"it names a file outside the project"</b>, <b>"it holds a link"</b>: no ordinary export makes such a file. Do not open it with another program; ask who sent it.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-document.html">← Make a document of the model</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-share.html">Share the model as a page →</a></span></nav>
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

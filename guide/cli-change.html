@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Change a model and save it · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -59,13 +59,13 @@ written data/fragments/Santas Workshop/admin/stamp.dat</code></pre>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b><code>Modelio has this project open: close it in Modelio, then save</code></b>: do that, then save again.</li>
-<li><b><code>not written ...: viewpoint diagrams are read only</code></b>: mlite only shows these diagrams. Nothing was saved. Make this change in Modelio.</li>
+<li><b><code>viewpoint diagrams are read only</code></b>, or <b><code>... cannot be deleted here, for that changes ...</code></b>: the change would reach something that mlite only shows. Nothing was saved. Take the line out of your file, and make this change in Modelio.</li>
 <li><b><code>changed on the disk since it was read</code></b>, or <b><code>the project changed since it was read, by another save</code></b>: another program changed the files at the same moment. Nothing was saved. Run the command again.</li>
 <li><b><code>mlite saves only into format 3</code></b>, or <b><code>a save was stopped before its end</code></b>: <a href="cli-saved.html#a-save-that-is-refused">what these mean</a>.</li>
 <li><b><code>line 2: ...</code></b>: the second line of your file has a mistake. Nothing was saved. Each change must be on one line.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-impact.html">← See what a change would hit</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-layout.html">Place boxes and highlight a group →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

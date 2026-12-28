@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<title>Share the model as a page · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="share-the-model-as-a-page">Share the model as a page</h1>
+<p><b>What you get:</b> one HTML file that shows your model. Whoever gets it opens it in a web browser. They need no Modelio, no installation and no network.</p>
+<figure><video controls muted loop playsinline preload="none" width="760" height="341" poster="img/share-page.jpg" aria-label="Share as a page is chosen in the menu, a title is typed, a tour is left out, and the downloaded page opens on the tour"><source src="img/share-page.mp4" type="video/mp4"></video><figcaption>Film: Share as a page is chosen in the menu, a title is typed, a tour is left out, and the downloaded page opens on the tour.</figcaption></figure>
+<p><b>Before you start:</b> <a href="app-look.html">open the project's folder</a> in the app, or <a href="app-make.html">begin a new project</a>.</p>
+<blockquote><p><b>The whole model is in the page</b>, not only what a tour shows. Whoever has the file can read all of it. Look at
+what the model holds before you send it.</p></blockquote>
+<h2 id="1-make-the-page">1. Make the page</h2>
+<p>In the menu <b>More</b> (three dots), choose <b>Share as a page...</b> The window says how large the page will be and what is in it:</p>
+<p class="picture"><a href="img/share-page.png"><img src="img/share-page.png" alt="The window Share as a page: the size, that the whole model is in it, a field for the title, a tick for each tour, one change not saved yet, and the buttons Download and Cancel" width="488" height="388" loading="lazy"></a></p>
+<ul>
+<li><b>Title</b> is what the reader sees at the top of the page.</li>
+<li><b>Tours</b>: take the tick away from a tour you do not want in it. The page opens on the first one. No tour yet? <a href="app-tours.html">Make one</a>.</li>
+<li><b>Changes not saved yet</b> are in the page. Your folder stays as it is.</li>
+<li><b>Files that name a home folder</b> show the name of a computer's user. Whoever gets the page can read it.</li>
+</ul>
+<p>Click <b>Download</b>. The page goes to your downloads; the app sends nothing.</p>
+<h2 id="2-look-at-it-then-send-it">2. Look at it, then send it</h2>
+<p>Open the file and go through it once. Then send it, or put it on a web server. What the reader can do with it: <a href="app-shared-page.html">read a shared page</a>.</p>
+<p>The page does not change when your model does. Make it again when you want to show the new state.</p>
+<p>With the command line: <a href="cli-share.html">share a page with a tour</a>. It makes the same page.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>Share as a page is grey</b>: no project folder is open. A page is made of a project's folder. Unzip a <code>.zip</code> first, and open its folder.</li>
+<li><b>"this is such a page already"</b>: you are in a shared page. Send its file.</li>
+<li><b>"Not possible"</b> beside a tour: a step names something that is not in the model any more. Mend the tour, then try again.</li>
+<li><b>You want somebody to work on the model</b>: a page is only to look at. <a href="app-zip.html">Send the whole project as a <code>.zip</code></a>.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-zip.html">← Send the whole project as one .zip file</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-shared-page.html">Follow a story: read a shared page →</a></span></nav>
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

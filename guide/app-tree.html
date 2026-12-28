@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Work in the tree · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -22,6 +22,7 @@ shows only a part of it.</p>
 <li><b>Santas Workshop</b> with the letters UML: the rest. Its packages are yellow folders.</li>
 </ul>
 <p>Under each element are first its diagrams, then what it holds. <i>2 links</i> holds the lines that start there: click one to choose it.</p>
+<p>In the ArchiMate part, folders with nothing in them and diagrams nobody has drawn on are left out. A line such as <b>7 empty folders not shown</b> stands in their place. Click it to see them, and again to hide them.</p>
 <h2 id="the-menu">The menu</h2>
 <p>Right-click an element in the tree. The menu has only what you can do with it:</p>
 <div class="wide"><table>
@@ -71,6 +72,7 @@ ArchiMate elements are always in the order of their names. For diagrams and link
 <li>Open the diagram.</li>
 <li>Drag the element from the tree to the diagram.</li>
 </ol>
+<p>If the diagram shows the package that the element belongs to, the element goes inside it, and the package grows to hold it.</p>
 <p>You can drag a link in the same way. Its two boxes come with it.</p>
 <h2 id="without-a-mouse">Without a mouse</h2>
 <p>Click an element, then press Shift+F10 to open its menu. The arrows move, Enter chooses, Escape closes. <a href="app-keys.html">All keys</a>.</p>
@@ -85,7 +87,7 @@ but not with a document attached in Modelio. Detach the document there first.</l
 <li><b>Delete does nothing</b>: this part belongs to Modelio, such as the project itself or <b>LocalModule</b>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-requirements.html">← Requirements: say why</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-class.html">Make a class diagram →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

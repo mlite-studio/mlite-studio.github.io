@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Make an ArchiMate view · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -13,14 +13,12 @@
 <p><b>What you get:</b> one picture with people, software and machines: Santa delivers with a route planner on the sleigh's computer.</p>
 <p><b>Before you start:</b> open a model in the app (<a href="app-look.html">how</a>). ArchiMate is a drawing language for organisations. A <b>view</b> is one
 ArchiMate diagram.</p>
-<figure><video controls muted loop playsinline preload="none" width="960" height="636" poster="img/layers.jpg" aria-label="An ArchiMate view made from an empty viewpoint: Santa, the process Deliver, a route planner and a computer with the lines between them, then an actor inside a grouping"><source src="img/layers.mp4" type="video/mp4"></video><figcaption>Film: An ArchiMate view made from an empty viewpoint: Santa, the process Deliver, a route planner and a computer with the lines between them, then an actor inside a grouping.</figcaption></figure>
+<figure><video controls muted loop playsinline preload="none" width="960" height="636" poster="img/layers.jpg" aria-label="An ArchiMate view made in an empty project: Santa, the process Deliver, a route planner and a computer with the lines between them, then an actor inside a grouping"><source src="img/layers.mp4" type="video/mp4"></video><figcaption>Film: An ArchiMate view made in an empty project: Santa, the process Deliver, a route planner and a computer with the lines between them, then an actor inside a grouping.</figcaption></figure>
 <h2 id="1-start-the-view">1. Start the view</h2>
-<ol>
-<li>In the tree, open the part of the model with three olive hexagons and find a <b>viewpoint</b> (an eye). In a new project it is named <i>ViewPoint</i> and has an empty view in it already. In Santa's workshop it is in the
-second <i>Santas Workshop</i> and is named <i>Santa's viewpoint</i>.</li>
-<li>Right-click it: <b>Create diagram</b>, then <b>ArchiMate view</b>. Type a name and press Enter.</li>
-<li>Click the new view in the tree to open it.</li>
-</ol>
+<p>In a new project, click <b>New ArchiMate view</b> in the middle of the app. In a project you opened, right-click the project at the top of the tree and choose <b>New ArchiMate view</b>. The view opens: type its name and press Enter.</p>
+<p>mlite makes what the view needs with it: the ArchiMate part of the model (three olive hexagons), and in it a <b>viewpoint</b> (an eye), which holds views that belong together. Undo takes all of it away.</p>
+<p>To put a view into another viewpoint, right-click that viewpoint: <b>Create diagram</b>, then <b>ArchiMate view</b>. In Santa's workshop it is named <i>Santa's viewpoint</i>.</p>
+<p>What you make on a view goes into the folder of its layer, such as <i>Business</i>. The tree does not show folders with nothing in them: a line says <b>6 empty folders not shown</b>. Click it to see them.</p>
 <h2 id="2-add-people-software-and-machines">2. Add people, software and machines</h2>
 <p>The palette has a group for each layer: <b>Business</b>, <b>Application</b>, <b>Technology</b> and so on. A click on a group's title folds it. Click a tool,
 click the view, type the name. The colours tell what a tool is for:</p>
@@ -52,7 +50,7 @@ sign of the relationship is then drawn at the foot of the outer box.</p>
 <li><b>The diagram <i>ViewPointDiagram</i> has a red padlock</b>: it only shows how the views belong together. It is read only.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sequence.html">← Make a sequence diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-bpmn.html">Make and change a BPMN process →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

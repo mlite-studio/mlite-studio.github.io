@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Kinds of diagram · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -41,13 +41,12 @@ The app can make and change all the kinds marked "yes", <a href="app-bpmn.html">
 <pre><code>mlite render santas-workshop d9b34fb2-3b5e-4804-a6e9-4e2bd81d17ee -o life.svg</code></pre>
 <p class="picture"><a href="img/life.png"><img src="img/life.png" alt="The state machine Life of a present: from wished to unwrapped, with arrows between the states" width="640" height="146" loading="lazy"></a></p>
 <h2 id="what-read-only-means">What "read only" means</h2>
-<p>This file gives a new name to a viewpoint diagram. Save it as <code>viewpoint.jsonl</code>:</p>
-<pre><code>{"cmd": "rename", "id": "b19512fb-4c7c-4653-9f20-0b78484143fa", "name": "Viewpoints"}</code></pre>
-<p>mlite says no, writes nothing and ends with exit code 3:</p>
+<p>This file takes a box off a viewpoint diagram. Save it as <code>viewpoint.jsonl</code>:</p>
+<pre><code>{"cmd": "hide", "diagram": "b19512fb-4c7c-4653-9f20-0b78484143fa", "element": "67d83115-d241-43db-b492-3411858d90b2"}</code></pre>
+<p>mlite says no, writes nothing and ends with exit code 1:</p>
 <pre><code>mlite save santas-workshop --apply viewpoint.jsonl</code></pre>
-<pre class="out"><code>not written …: viewpoint diagrams are read only
-…</code></pre>
-<p>Make this change in Modelio.</p>
+<pre class="out"><code>… viewpoint diagrams are read only: Modelio lays one out from its viewpoint…</code></pre>
+<p>Make this change in Modelio. A new name for the diagram, or a viewpoint you delete, is saved.</p>
 <h2 id="add-to-the-other-kinds">Add to the other kinds</h2>
 <p>The mlite skill, a download for <a href="cli-agent.html">AI agents</a>, has an example for each kind. It is long, but an
 <a href="cli-agent.html">AI agent</a> can read it for you. This one makes an ArchiMate view and puts the lead reindeer on it. Save it as <code>view.jsonl</code>:</p>
@@ -64,7 +63,7 @@ between two things (<code>mlite help create</code> explains the command).</p>
 The app shows them without a palette and says so in its bottom line. <code>mlite find</code> and <code>mlite show</code> find what they show: objects, their values, collaborations, messages. The rectangles, texts, images and lines you draw
 freely on a diagram are in the picture. The command line can <a href="cli-layout.html#put-a-colour-behind-some-boxes">make and change them</a>; the app shows and keeps them.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysml.html">← Make and change SysML diagrams</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-save.html">Save, and go back to Modelio →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

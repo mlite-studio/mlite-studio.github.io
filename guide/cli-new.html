@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Start a new model · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -17,12 +17,12 @@
 <pre><code>mlite new garage --name "Sleigh garage"</code></pre>
 <p>This makes the folder <code>garage</code>. Look inside:</p>
 <pre><code>mlite tree garage --depth 2</code></pre>
-<pre class="out"><code>Package "Sleigh garage" … below 13
+<pre class="out"><code>Package "Sleigh garage" … below 3
 …
   Package "sleigh garage" … below 0
 …</code></pre>
 <p>The first line is the project. The line <code>Package "sleigh garage"</code>, in small letters, is the package where your own elements go. A
-package is a folder of the model. Its path is <code>Sleigh garage/sleigh garage</code>. mlite also makes two other parts; leave them.</p>
+package is a folder of the model. Its path is <code>Sleigh garage/sleigh garage</code>. mlite also makes a part for stereotypes, <code>LocalModule</code>; leave it. For a project with an ArchiMate part, add <code>--archimate</code>.</p>
 <p>You would rather click than type? The app begins the same project without the command line: <a href="app-make.html">make a diagram</a>. Or open the folder <code>garage</code> in the app now.</p>
 <h2 id="2-write-what-you-want-in-it">2. Write what you want in it</h2>
 <p>Save this as <code>garage.jsonl</code>, next to the folder <code>garage</code>. Each line is one change:</p>
@@ -69,7 +69,7 @@ mlite render garage "Sleigh garage/sleigh garage/Garage" -o garage.svg</code></p
 <li><b>You ran <code>save</code> twice</b>: the second time, the IDs exist already and mlite refuses. That is right: the model is saved.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="install.html">← Install the command line</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-import.html">Import code →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

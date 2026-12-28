@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Share a page with a tour · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -13,6 +13,7 @@
 <p><b>What you get:</b> one HTML file with your model inside. Whoever gets it opens it in a web browser and is led through the
 model step by step. They need no Modelio, no installation and no network.</p>
 <p class="picture"><a href="img/tour-stop.png"><img src="img/tour-stop.png" alt="A shared page: the card of a tour on the right says what the marked box on the diagram is" width="760" height="475" loading="lazy"></a></p>
+<p>In the app, <a href="app-share.html"><b>Share as a page...</b></a> in the menu makes the same page.</p>
 <p><b>Before you start:</b> <a href="install.html">install mlite</a>, version 0.2.0 or newer. Keep the file <code>mlite-app.html</code> from the download in the
 same folder as <code>mlite</code>. Be in the folder that holds <code>santas-workshop</code>.</p>
 <blockquote><p><b>The whole model is in the page</b>, not only what the tour shows. Whoever has the file can read all of it. Look at
@@ -61,19 +62,17 @@ with a tour, the tour waits: <b>Take the tour</b> starts it. The link holds the 
 <li><b><code>link: nothing in this model has the ID it names</code></b>: the page is older or newer than the link. It opens as usual.</li>
 <li><b>The link starts with <code>file:</code></b>: you opened the page from your disk. The link works on your computer only.</li>
 </ul>
-<h2 id="6-send-the-project-without-the-app">6. Send the project without the app</h2>
-<p>Somebody who has the app, or <code>mlite</code>, needs no page: <code>mlite pack santas-workshop -o santa.mlite</code> puts the project in one small file, <a href="app-phone.html#open-a-model">for a phone too</a>.
-Each command that reads a project reads it. It has no tour, and nobody can save into it.</p>
+<h2 id="6-send-the-project-itself">6. Send the project itself</h2>
+<p>Somebody who has Modelio, the app or <code>mlite</code> needs no page: <a href="cli-zip.html">send the whole project as a <code>.zip</code></a>.</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
-<li><b><code>the file is damaged</code></b>: a part of the <code>.mlite</code> file got lost on its way. Send it again.</li>
 <li><b><code>no mlite-app.html beside mlite</code></b>: put that file next to the program, or say where it is with <code>--app &lt;file&gt;</code>.</li>
 <li><b><code>the tour's stop 2 (...): nothing in the model has the ID ...</code></b>: the ID is wrong. No page was written.</li>
 <li><b><code>... is not shown on its diagram</code></b>: the element is not on that diagram. Choose another diagram for this stop.</li>
 <li><b>A warning about a home folder</b>: a text in your model names a folder of your computer. Look at the file it names before you share.</li>
 </ul>
-<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-document.html">← Write the model as a document</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-agent.html">Use an AI agent →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-zip.html">← Send the whole project as a .zip, from the command line</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-agent.html">Use an AI agent →</a></span></nav>
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

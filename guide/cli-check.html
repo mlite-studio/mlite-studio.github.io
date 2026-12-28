@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Check a model · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -57,21 +57,21 @@ fragment (a folder in <code>data/fragments</code>) and put its file in the wrong
 <li><b>An error <code>CHK-17 ... 2 objects have this ID</code></b>: mlite 0.1.2 or earlier gave the ends of two associations the same IDs, and Modelio would keep only one
 pair. Write down both associations (<code>mlite show santas-workshop &lt;the ID&gt;</code>) and delete them in one save. Then connect them again in a second save, with IDs 4 apart (<code>…60</code>, <code>…64</code>), and show their lines on their diagrams again.</li>
 <li><b>An error <code>CHK-14</code></b>: mlite 0.1.1 left something in a diagram when it deleted an attribute or an operation. Hide the box of that class and save, then show it again and save.</li>
-<li><b>A warning <code>CHK-18 ... its operands stand as ... but the model lists them as ...</code></b>: the app's version 0.5 could save the parts of a frame in the wrong order, and Modelio may show <code>[else]</code> on top. If mlite draws them as you want them, save with
-<code>{"cmd": "arrange", "id": "&lt;the ID in the line&gt;"}</code>. Your mlite must be 0.2.0 or newer.</li>
+<li><b>A warning <code>CHK-18 ... its operands stand as ...</code></b>: the app 0.5 could save the parts of a frame in another order than Modelio shows. If mlite draws them as you want them, save <code>{"cmd": "arrange", "id": "&lt;the ID in the line&gt;"}</code> (mlite 0.2.0 or newer).</li>
 <li><b>An error <code>CHK-19 ... Modelio's files have no place for it</code></b>: mlite 0.1.2 or earlier let you draw a line between two things that Modelio never joins, for example a generalization from a lifeline to a package. Modelio loses it when it saves. Delete the line with <code>{"cmd": "delete", "id": "&lt;the ID in the line&gt;"}</code>.
-The message says what you can join instead. A warning <code>CHK-19</code> is a line that Modelio keeps, but would not let you draw.</li>
+The message says what you can join instead. An <code>InformationFlow</code> in this error keeps Modelio from opening its package: delete it too. A warning <code>CHK-19</code> is a line that Modelio keeps, but would not let you draw.</li>
 <li><b>An error <code>CHK-20 ... lists its note</code></b>: Modelio does not open this process. Delete the note and save, then write it again and save.</li>
 <li><b>An error <code>CHK-21 ... Modelio cannot load it</code></b>: do not open the project in Modelio yet: it would lose a part of this diagram, without a message. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code> (in the app: move a box of that diagram, save). Your mlite must be 0.2.0 or newer.</li>
 <li><b>An error <code>CHK-22 ... lists it as its own too</code></b>: mlite 0.1.1 or 0.1.2 copied an operation, and the copy has the activity of the first one instead of its own. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>. Your mlite must be 0.2.0 or newer.</li>
 <li><b>An error <code>CHK-23 ... stands inside the box of</code></b>: mlite 0.2.0 or earlier put a note into this box. With a note in a class's box, Modelio opens the whole diagram <b>empty</b>. Nothing is lost: copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>. The diagram opens again. The note is still in the model: <code>show</code> it without <code>parent</code>, in a second save. Your mlite must be 0.3.0 or newer.</li>
 <li><b>A warning <code>CHK-24</code></b>: the file <code>palettes.json</code> names something that is not there. Mend the file: <a href="app-own-diagrams.html#write-it-as-a-text">your own kind of diagram</a>.</li>
 <li><b>A warning <code>CHK-25 ... lists as its own the end of the association</code></b>: mlite 0.3.0 or earlier, or the app 0.10 or earlier, copied a class, and the copy lists the associations of the first one. Modelio may give them to the copy, and the first class loses them. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>, before Modelio saves the project; in the app, click <b>Take it out here</b>. Where the message says that no file tells whose the end is, both classes are named: use the command of the class that should <b>not</b> have it. Your mlite must be 0.4.0 or newer.</li>
+<li><b>An error <code>CHK-26 the constraint is on the ...</code></b>: Modelio keeps no constraint there, for example on a dependency's line, and loses it when it saves. mlite up to 0.4.0 and the app up to 0.11 made such ones. Write the rule in a note, then save the command in <code>{ }</code> at the end of the line, as for <code>CHK-25</code>.</li>
 <li><b>A copied sequence diagram has no messages</b>, and no check names it: mlite 0.2.0 or 0.3.0, or the app 0.10, copied it and changed the copy in the same save. Delete the copy, copy the first one again and repeat your change.</li>
 <li><b><code>mlite save</code> did not stop at an error</b>: <code>save</code> does not run the checks. Always run <code>check</code> yourself first.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-layout.html">← Place boxes and highlight a group</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-modelio-git.html">Modelio and Git →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

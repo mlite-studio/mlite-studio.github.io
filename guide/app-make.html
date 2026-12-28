@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>Make a diagram · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -23,9 +23,8 @@ in small letters: <i>new model</i>.</li>
 <li>Type a name and press Enter.</li>
 <li>Click the new diagram in the tree to open it. It is empty. The tools beside it, the <b>palette</b>, are the tools for this kind.</li>
 </ol>
-<p>An ArchiMate view starts from a <i>viewpoint</i>, not from a package. A new project has one, with an empty view in it: <a href="app-archimate.html">make an ArchiMate view</a>.
-An older project may have no ArchiMate part. Right-click the project at the top of the tree: <b>Sub-projects</b>, then <b>ArchiMate sub-project</b>. It comes whole, with a model, its folders and a
-viewpoint with an empty view. Right-click it to add another <b>Model</b> or <b>View point</b>.</p>
+<p>An ArchiMate view starts from the project, not from a package: right-click the project at the top of the tree and choose <b>New ArchiMate view</b>. It comes with the ArchiMate part it needs: <a href="app-archimate.html">make an ArchiMate view</a>.
+Right-click that part to add another <b>Model</b> or <b>View point</b>.</p>
 <h2 id="2-add-a-box">2. Add a box</h2>
 <ol>
 <li>Click a tool in the palette. The tools are small pictures: hold the pointer on one, and it says its name, what it makes and how to use it.
@@ -34,7 +33,7 @@ On a tablet, hold your finger on it; with the keyboard, move to it with Tab. Whi
 <li>Type the name and press Enter.</li>
 </ol>
 <p class="picture"><a href="img/app-tool.png"><img src="img/app-tool.png" alt="The pointer on the tool Composition: a small window beside the palette says its name, that it makes a UML association whose first end is the whole, and to click the whole, then its part" width="700" height="330" loading="lazy"></a></p>
-<p>Click inside a box that can hold others, such as a package, and the new box belongs to it. The outer box grows when it has no room.</p>
+<p>Click inside a box that can hold others, such as a package, and the new box belongs to it. The outer box grows when it has no room, also when you type a long name, drag a box in it to its edge or give one a longer name.</p>
 <h2 id="3-draw-a-line">3. Draw a line</h2>
 <ol>
 <li>Click a line tool in the palette.</li>
@@ -65,8 +64,8 @@ and its line together; the name you typed is a step of its own on most diagrams.
 <li><b>You opened a project folder</b>: your changes go into it. More: <a href="app-save.html">save</a>.</li>
 <li><b>You began a new project</b>: the browser asks for a folder. Choose an empty one, or make one in that window. The app writes a whole Modelio project into it: Modelio 6.2
 opens it. From then on, Save writes there. A folder that is not empty is refused, and nothing is written.</li>
-<li><b>You use Safari or Firefox</b>: they cannot write into a folder. Your browser downloads the project as one file, <code>New model.mlite</code>. You can look at it, send it, and
-<a href="app-phone.html">read it on a phone</a>, but not change it. To go on drawing another day, choose also <b>Export exchange file</b> in the menu <b>More</b>, and open that file next time.</li>
+<li><b>You use Safari or Firefox</b>: they cannot write into a folder. Your browser downloads the whole project as <code>New model.zip</code>. Modelio imports it, and you can
+<a href="app-phone.html">read it on a phone</a>. To go on drawing another day, unzip it, open its folder with <b>Open</b>, and at the end choose <b>Export project as .zip...</b> in the menu <b>More</b>.</li>
 </ul>
 <p>Save before you close the page. If you forget, the app <a href="app-save.html#changes-you-did-not-save">offers your changes</a> the next time you start it.</p>
 <h2 id="now-choose-your-kind">Now choose your kind</h2>
@@ -91,7 +90,7 @@ opens it. From then on, Save writes there. A folder that is not empty is refused
 <li><b>The line at the bottom says "refused"</b>: the reason follows.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-look.html">← Look around in the app</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-phone.html">Read a model on a phone →</a></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

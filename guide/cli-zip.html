@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<title>Send the whole project as a .zip, from the command line · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="send-the-whole-project-as-a-zip-from-the-command-line">Send the whole project as a .zip, from the command line</h1>
+<p><b>What you get:</b> one file with every file of the project in it. Modelio imports it, the app opens it, on a phone too, and <code>mlite</code> reads it.</p>
+<p><b>Before you start:</b> <a href="install.html">install <code>mlite</code></a>, and have the project's folder, the one that holds <code>project.conf</code>. In the app: <a href="app-zip.html">send a .zip</a>.</p>
+<h2 id="1-make-the-file">1. Make the file</h2>
+<pre><code>mlite pack santas-workshop -o santas-workshop.zip</code></pre>
+<pre class="out"><code>written santas-workshop.zip</code></pre>
+<p>Every file of the project is in it, also the documents and the tours. Not in it: the history of Git, and Modelio's temporary files.</p>
+<ul>
+<li><b>The modules' archives are in it</b>, programs that somebody else made. Add <code>--without-modules</code> when you may not pass them on; Modelio then looks for them on the other computer.</li>
+<li><b>A warning about a home folder</b>: a file names a folder of your computer. Look at the file it names before you send the <code>.zip</code>.</li>
+<li><b>For somebody who only wants to look:</b> make <a href="cli-share.html">a page</a> instead; it opens in any browser.</li>
+</ul>
+<h2 id="2-read-one">2. Read one</h2>
+<p>A <code>.zip</code> stands in the place of the project's folder, one that Modelio exported too:</p>
+<pre><code>mlite find santas-workshop.zip --name "Letter scanner"</code></pre>
+<p>Only <code>save</code> refuses it. Unzip it, change the project in its folder, then make the <code>.zip</code> again.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>there is no project.conf in this folder</code></b>: you named a folder inside the project, or above it. Name the one that holds <code>project.conf</code>.</li>
+<li><b><code>would be in the project itself</code></b>: write the file beside the project's folder, not into it.</li>
+<li><b><code>the file is damaged</code></b>: a part of the <code>.zip</code> got lost on its way. Send it again.</li>
+<li><b><code>it names a file outside the project</code></b>, <b><code>it holds a link</code></b>: no ordinary export makes such a <code>.zip</code>. Do not open it with another program; ask who sent it.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-document.html">← Write the model as a document</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-share.html">Share a page with a tour →</a></span></nav>
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

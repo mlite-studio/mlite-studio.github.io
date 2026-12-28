@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.11, command line 0.4.0">
+<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
 <title>What the app does not do yet · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -42,20 +42,21 @@
 <tr><td data-head="You want to...">tidy <a href="app-layout.html#put-some-boxes-in-order">only some boxes</a> when they are steps in lanes, or part of a sequence diagram</td><td data-head="Today">refused: their place says something</td><td data-head="Do this instead">align and space them, or move them by hand</td></tr>
 <tr><td data-head="You want to...">give a new size to a BPMN event, a gateway or a data object</td><td data-head="Today">refused, and the box has no handle: mlite cannot save it</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">put a class inside a component that is drawn <i>Simple</i></td><td data-head="Today">refused: a simple box shows nothing inside</td><td data-head="Do this instead">set its <i>Representation mode</i> to <i>Structured</i> first</td></tr>
+<tr><td data-head="You want to...">get back the lines inside a box drawn as its <i>Image</i> or <i>Simple</i>, after Modelio saved the diagram</td><td data-head="Today">Modelio takes them off the diagram; the relations stay in the model</td><td data-head="Do this instead">set the box to <i>Structured</i>, then drag each relation from the tree to the diagram; or, on the command line, <code>{"cmd": "show", "diagram": "&lt;ID&gt;", "links": true}</code> shows every relation between its boxes</td></tr>
 <tr><td data-head="You want to...">change object, composite structure or communication diagrams</td><td data-head="Today">shown only; the bottom line says so when you open one</td><td data-head="Do this instead"><a href="cli-saved.html#kind-by-kind">the command line</a>, or Modelio</td></tr>
 <tr><td data-head="You want to...">change the look of all boxes at once (a style)</td><td data-head="Today">not in the app</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">change a model on a phone</td><td data-head="Today"><a href="app-phone.html">reading only</a></td><td data-head="Do this instead">a window at least 700 pixels wide</td></tr>
 <tr><td data-head="You want to...">copy a link to an element in the app itself</td><td data-head="Today">the app does not know where your model is</td><td data-head="Do this instead">a <a href="cli-share.html#5-send-a-link-to-one-diagram-or-element">shared page</a> has <b>Copy link</b></td></tr>
-<tr><td data-head="You want to...">open a project folder on an iPhone</td><td data-head="Today">its browser gives no folder</td><td data-head="Do this instead"><a href="app-phone.html#open-a-model">the project in one file</a></td></tr>
-<tr><td data-head="You want to...">change a project in one file (<code>.mlite</code>)</td><td data-head="Today">reading only</td><td data-head="Do this instead">open the project folder, then make the file again</td></tr>
-<tr><td data-head="You want to...">save into a folder with Firefox or Safari</td><td data-head="Today">they cannot; a new project is <a href="app-make.html#keep-it">downloaded as one file</a></td><td data-head="Do this instead">Chrome or Edge</td></tr>
+<tr><td data-head="You want to...">open a project folder on an iPhone</td><td data-head="Today">its browser gives no folder</td><td data-head="Do this instead"><a href="app-phone.html#open-a-model">the project's .zip</a></td></tr>
+<tr><td data-head="You want to...">change a project in a <code>.zip</code></td><td data-head="Today">reading only</td><td data-head="Do this instead">unzip it, open its folder, then make the file again</td></tr>
+<tr><td data-head="You want to...">save into a folder with Firefox or Safari</td><td data-head="Today">they cannot; a project is <a href="app-make.html#keep-it">downloaded as a .zip</a></td><td data-head="Do this instead">Chrome or Edge</td></tr>
 <tr><td data-head="You want to...">work with others at the same moment</td><td data-head="Today">one person at a time</td><td data-head="Do this instead">take turns, with <a href="cli-modelio-git.html">Git</a></td></tr>
 </tbody>
 </table></div>
 <p>Sometimes a change can be made in the app but not written into Modelio's files yet. The line at the bottom then says
 how many changes are not saved, why, and which. The rest is saved. Undo the change that is not, and save again.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-menu.html">← The menu with three dots, and other small things</a></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.11 and the command line 0.4.0. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>
