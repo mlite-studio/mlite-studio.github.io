@@ -3,15 +3,31 @@
 Open a Modelio project in your browser, without Modelio: read its diagrams, change them, check the model, and save your
 changes back into the project. **Open it: <https://mlite-studio.github.io>**
 
+The same inside VS Code: [mlite for VS Code](https://mlite-studio.github.io/vscode/). In a terminal: [the command line](https://mlite-studio.github.io/cli/).
+A model to try them on: [Santa's workshop](https://mlite-studio.github.io/cli/#example). How to use each: [the user guide](https://mlite-studio.github.io/guide/).
+
 - Runs entirely in your browser: no server, no account, nothing is uploaded.
 - Opens a Modelio project folder (Open Source 6.2). To look only: a project's `.zip`, also one that Modelio exported, or an mlite exchange file (`.json`).
 - Saving back into the project folder works in Chrome and Edge.
 
 Work on a copy of your project or in a Git clone, and look at your diagrams in Modelio after a first save.
 
-## Did you save with 0.11 or earlier? Please check
+## Did you change a project with 0.12 or earlier? Please check
 
-Two faults of the published versions; we tried 0.10 and 0.11. This version has neither. Keep your copy or your Git history.
+Older versions do not know some things that Modelio can make, and two edits beside such things leave the project wrong, without a word. We tried 0.12. This version has neither fault. Keep your copy or your Git history.
+
+- **You deleted a lane of a BPMN process that held a transaction, an ad hoc sub-process, a call activity, a business rule task or a data store.** The other steps of that lane belong to the lane beside it now; these belong to none. So do the rarer complex gateway, data input and data output.
+  *How to see it:* the picture shows nothing, and no check names it. Look at the steps that stood in the deleted lane. *How to put it right:* drag each step into its lane in this version, and save. A data store, a complex gateway, a data input or output: put it into its lane in Modelio.
+- **You added a message to a sequence diagram, above a state invariant or a gate.** All that comes later moves down, but these two stayed at their old height. So a state can stand before a message that it came after.
+  *How to see it:* no check names it. Look at your sequence diagrams that have a state invariant or a gate. *How to put it right:* drag it down to its place in this version, and save.
+
+Very rare: you copied a lifeline whose part decomposition has a document attached. Both then have the one document, and Modelio may take it from the first. Delete the copy, save, and copy again.
+
+Only drawn otherwise: you added an attribute or an operation to a class whose lines were chosen by hand in Modelio. It is in the model, but its box in Modelio does not list it. Or you moved a literal to another enumeration: the box of the old one still shows it too.
+
+### Did you save with 0.11 or earlier? Please check
+
+Two faults of the published versions; we tried 0.10 and 0.11. Later versions have neither. Keep your copy or your Git history.
 
 - **A save stopped between two files**, for example on a full disk or because the page was closed, **and you saved again.** The app said *Saved*, but some files can keep what was there before: an old name, or a package that
   lists a class it no longer has, or does not list a new one. In our trial 159 of 408 such saves ended so.
@@ -27,25 +43,28 @@ Very rare, 0.11: a file with a new element's name was in the folder already, and
 
 Did you use 0.10 or earlier? Then read [the older faults](#did-you-change-a-project-with-010-or-earlier-please-check) too.
 
-## New in 0.12
+## New in 0.13
 
-- **A save can always be finished.** If it stops, save again: the files are then as if it had not stopped, also after you closed the page and opened the project again in the same browser.
-- **Undo works behind a save.** Undo what you saved and save again: the files are as they were before, byte for byte.
-- **Send the whole project as one `.zip`.** **More**, then **Export project as .zip...** Modelio imports it. The app opens such files too, also those that Modelio exported and on a phone, to look at.
-- **Share as a page.** **More**, then **Share as a page...**: one file that shows your model in any browser, with the tours you choose. The whole model is in it: the window says so first.
-  There are no new `.mlite` files any more; the ones you have still open.
-- **A clean start.** A new project has no ArchiMate part until you want one. **New ArchiMate view** makes the first view in one step. The tree leaves out empty ArchiMate folders, and a line says how many.
-- **A package grows** with a box you drag to its edge, drop into it from the tree, or give a longer name.
-- **A deletion says all it takes**, at the bottom and in **What will be saved**: also links that this app does not show.
-- **One refused deletion no longer holds back the others.** The line at the bottom names what is at fault. A change that no save could write is refused at once.
-- **More deletions and names can be saved:** a partition beside others, a viewpoint with its views, another name for a viewpoint's diagram.
-- **Small things:** after a search, a click on the diagram gives it the keys. In a narrow window the tree and the properties take turns, so the diagram keeps its room. The line at the bottom names the folder you opened.
-  A document leaves out empty diagrams, and says how many.
+- **SysML v2.** Right-click the project's name in the tree, then **Add a SysML v2 part**: a model kept as text in your project, drawn in two views that you can change. [How, with a film and an example](https://mlite-studio.github.io/guide/app-sysmlv2.html).
+  Modelio does not show this part, and leaves it as it is. The app holds the language's standard library, made by the OMG's working group, under the Eclipse Public License 2.0: [NOTICES.txt](NOTICES.txt).
+- **More of BPMN.** Tools for a transaction, an ad hoc sub-process, a call activity and a business rule task. You choose what a call activity or a service task calls. [How](https://mlite-studio.github.io/guide/app-bpmn.html).
+- **More of sequence diagrams.** Tools for a state invariant, a gate where a message comes in or goes out, and a part decomposition: another diagram that shows the inside of a lifeline. [How](https://mlite-studio.github.io/guide/app-sequence.html).
+- **Texts on arrows.** Drag the guard and the weight of an activity's arrow, the condition of a BPMN arrow, the name of a message between pools. An activity's arrow can have a name of its own.
+- **Closer to what Modelio draws.** Boxes without a size of their own, and notes, are as wide as Modelio makes them on a Mac. Lines and attributes that were chosen by hand in Modelio stay chosen.
+  What Modelio adds to a box by itself shows here too: the pins of an action, the entry and exit points of a state, the roles in a collaboration.
+  Small boxes cut long names as Modelio does. «satisfy» and «verify» lines show on every kind of diagram.
+- **Your own stereotypes.** Objects show their values, and tagged values have their names.
+- **About mlite studio**, in the menu with three dots, says which version you have.
+
+Beside the app: [mlite for VS Code](https://mlite-studio.github.io/vscode/) and [Santa's workshop](https://mlite-studio.github.io/cli/#example), a model to try, are there to download. The VS Code one has no SysML v2.
+
+**Do you send exchange files (`.json`)?** Files of 0.12 open here. A file from here opens in 0.12 too, and 0.12 says in one line what it leaves out, such as a guard that was moved, or tagged values. But if the model has one of the new kinds
+(a state invariant, a gate, a part decomposition, or one of the four BPMN steps), 0.12 refuses the file and says that it needs a newer version. App 0.9 and the command line 0.2.0 do not open most files: they are too old.
+
+New in 0.12: a save can always be finished; undo works behind a save; the whole project as one `.zip` for Modelio, which opens in 0.12 and later; a model shared as one page, and no new `.mlite` files; a new project without an ArchiMate part until you want one;
+a package that grows with what you put in it; **What will be saved** names links that go with a deletion.
 
 New in 0.11: compare two versions, what is linked to an element, types, SysML's inner diagrams from nothing, your own kinds of diagram, the user guide on the web.
-
-**Do you send exchange files (`.json`)?** They go both ways between 0.11 and this version. App 0.10 and the command line 0.3.0 open them too. If you moved the text of an item flow, they leave its new place out and say so in one line.
-App 0.9 and the command line 0.2.0 do not open most files: they are too old. A project's `.zip` opens in 0.12 and later: for an older app, unzip it and open the folder.
 
 ### Did you put a constraint on a line with 0.11 or earlier? Please check
 
@@ -87,7 +106,8 @@ Do this **before** you save the project in Modelio, and keep your copy or your G
 - A few changes are still left out of a save: hiding or deleting some boxes that hold others, moving some components drawn with their parts round them.
   The line at the bottom names them, and the rest is saved.
 - Class diagrams: an information flow on an association's line.
-- BPMN: lanes cannot be moved or resized; call activities, signals, errors, data stores and notes are made in Modelio.
+- BPMN: lanes cannot be moved or resized; signals, errors, data stores and notes are made in Modelio.
+- SysML v2: the text is not typed in the app; actions and states have no diagram; a shared page, a tour and VS Code do not show it.
 - SysML: package and requirement diagrams and units are made in Modelio.
 - BPMN elements, ports and parts are not moved in the tree.
 
