@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
 <title>Kinds of diagram · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -34,6 +34,7 @@ you can find, check and draw them, but not save a change to them.</p>
 </table></div>
 <p>"Yes" means most changes, not all: <a href="cli-saved.html">what the command line can save</a>, <a href="app-limits.html">what the app does not do yet</a>.
 The app can make and change all the kinds marked "yes", <a href="app-bpmn.html">BPMN processes</a> and <a href="app-sysml.html">SysML diagrams</a> but package diagrams: <a href="app-make.html">make a diagram</a>.</p>
+<p>A model in <a href="app-sysmlv2.html">SysML v2</a> is a text, not a part of Modelio's model. The app draws it in two views of its own.</p>
 <h2 id="try-it">Try it</h2>
 <p>Find the state machine in Santa's workshop, then draw it by its ID:</p>
 <pre><code>mlite find santas-workshop --kind StateMachineDiagram</code></pre>
@@ -62,8 +63,8 @@ between two things (<code>mlite help create</code> explains the command).</p>
 <p>Modelio 6.2 has opened diagrams of these three kinds that mlite wrote, and shown the same thing (tried by us, on test projects).
 The app shows them without a palette and says so in its bottom line. <code>mlite find</code> and <code>mlite show</code> find what they show: objects, their values, collaborations, messages. The rectangles, texts, images and lines you draw
 freely on a diagram are in the picture. The command line can <a href="cli-layout.html#put-a-colour-behind-some-boxes">make and change them</a>; the app shows and keeps them.</p>
-<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysml.html">← Make and change SysML diagrams</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-save.html">Save, and go back to Modelio →</a></span></nav>
-<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
-<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysmlv2.html">← Write a model in SysML v2</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-save.html">Save, and go back to Modelio →</a></span></nav>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

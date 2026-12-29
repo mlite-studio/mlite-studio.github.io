@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
 <title>mlite: the user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -15,19 +15,21 @@ mlite you can look at a model, check it, change it, draw its diagrams as picture
 Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 <p>mlite is an experiment. It is not a Modelio product, and it does not replace Modelio.</p>
 <p class="picture"><a href="img/letters.png"><img src="img/letters.png" alt="A class diagram drawn by mlite: a child writes a letter, the letter holds wishes, a wish becomes a present" width="760" height="353" loading="lazy"></a></p>
-<p>It comes in two forms. Both read and write the same model folder, so you can use both.</p>
+<p>It comes in three forms. All read and write the same model folder, so you can use more than one.</p>
 <ul>
 <li><b>The app</b> runs in a web browser. You click and drag. Start with <a href="app-look.html">look around in the app</a>.</li>
+<li><b>mlite for VS Code</b> is the same app inside VS Code, an editor that many programmers use. Start with <a href="vscode.html">work in VS Code</a>.</li>
 <li><b>The command line</b> is a program you type commands to. It suits scripts and AI agents. Start with
 <a href="install.html">install the command line</a>.</li>
 </ul>
-<p><b>No model yet?</b> The app opens on an empty one: <a href="app-make.html">make a diagram</a> with nothing else.</p>
+<p><b>No model yet?</b> <a href="example.html">Get the example</a>, Santa's workshop. Or <a href="app-make.html">make a diagram</a>: the app opens on an empty model.</p>
 <h2 id="i-want-to">I want to...</h2>
+<p>The pages about the app are true in VS Code too. <a href="vscode.html#what-is-different">Work in VS Code</a> lists the few things that differ.</p>
 <h3 id="start-and-look">Start and look</h3>
 <div><table class="jobs">
 <thead><tr><th>I want to...</th><th>In the app</th><th>On the command line</th></tr></thead>
 <tbody>
-<tr><td data-head="I want to...">install or open mlite</td><td data-head="In the app"><a href="app-look.html">Look around</a></td><td data-head="On the command line"><a href="install.html">Install</a></td></tr>
+<tr><td data-head="I want to...">install or open mlite</td><td data-head="In the app">in a browser: <a href="app-look.html">look around</a>; <a href="vscode.html">in VS Code</a></td><td data-head="On the command line"><a href="install.html">Install</a></td></tr>
 <tr><td data-head="I want to...">start an empty Modelio project</td><td data-head="In the app">the app starts on one: <a href="app-make.html">make a diagram</a>, then <a href="app-make.html#keep-it">save it</a></td><td data-head="On the command line"><a href="cli-new.html">Start a new model</a></td></tr>
 <tr><td data-head="I want to...">make a model from program code</td><td data-head="In the app">not in the app</td><td data-head="On the command line"><a href="cli-import.html">Import code</a></td></tr>
 <tr><td data-head="I want to...">read a model on a phone</td><td data-head="In the app"><a href="app-phone.html">On a phone</a></td><td data-head="On the command line">not on a phone</td></tr>
@@ -55,7 +57,7 @@ Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 </table></div>
 <h3 id="the-kinds-of-diagram-in-the-app">The kinds of diagram, in the app</h3>
 <p>One page each, with a short film: <a href="app-class.html">class</a>, <a href="app-use-case.html">use case</a>, <a href="app-deployment.html">deployment</a>, <a href="app-state-machine.html">state machine</a>,
-<a href="app-activity.html">activity</a>, <a href="app-sequence.html">sequence</a>, <a href="app-archimate.html">ArchiMate view</a>, <a href="app-bpmn.html">BPMN process</a>, <a href="app-sysml.html">SysML diagrams</a>. <a href="kinds.html">What each kind shows</a>, and which ones are read only.</p>
+<a href="app-activity.html">activity</a>, <a href="app-sequence.html">sequence</a>, <a href="app-archimate.html">ArchiMate view</a>, <a href="app-bpmn.html">BPMN process</a>, <a href="app-sysml.html">SysML diagrams</a>, and <a href="app-sysmlv2.html">SysML v2</a>, which is a text. <a href="kinds.html">What each kind shows</a>, and which ones are read only.</p>
 <h3 id="check-save-and-compare">Check, save and compare</h3>
 <div><table class="jobs">
 <thead><tr><th>I want to...</th><th>In the app</th><th>On the command line</th></tr></thead>
@@ -63,7 +65,7 @@ Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 <tr><td data-head="I want to...">find mistakes in a model</td><td data-head="In the app"><a href="app-edit.html#the-checks">Change a diagram</a></td><td data-head="On the command line"><a href="cli-check.html">Check a model</a></td></tr>
 <tr><td data-head="I want to...">save, and go back to Modelio</td><td data-head="In the app"><a href="app-save.html">Save</a></td><td data-head="On the command line"><a href="cli-modelio-git.html">Modelio and Git</a></td></tr>
 <tr><td data-head="I want to...">keep a project safe, and take changes back</td><td data-head="In the app"><a href="cli-modelio-git.html">With or without Git</a></td><td data-head="On the command line"><a href="cli-modelio-git.html">With or without Git</a></td></tr>
-<tr><td data-head="I want to...">see what changed since the last version</td><td data-head="In the app"><a href="app-compare.html">Compare two versions</a></td><td data-head="On the command line"><a href="cli-compare.html">See what changed</a></td></tr>
+<tr><td data-head="I want to...">see what changed since the last version</td><td data-head="In the app"><a href="app-compare.html">Compare two versions</a>; which files changed: <a href="vscode.html#open-and-change-a-model">in VS Code</a></td><td data-head="On the command line"><a href="cli-compare.html">See what changed</a></td></tr>
 </tbody>
 </table></div>
 <h3 id="share-and-look-up">Share and look up</h3>
@@ -79,10 +81,8 @@ Modelio does not need to be running, and nothing you open is sent anywhere.</p>
 </tbody>
 </table></div>
 <h2 id="the-example-santas-workshop">The example: Santa's workshop</h2>
-<p>Every page uses the same small model: Santa's workshop, with its letters, presents, sleigh and computers. It is a
-folder named <code>santas-workshop</code>. It is not a public download yet.</p>
-<p>You do not have it? Use any Modelio 6.2 project folder, and put its name where a page says <code>santas-workshop</code>. The IDs in the
-examples are Santa's workshop's: <code>mlite find</code> prints yours. Or begin with <a href="app-make.html">make a diagram</a>, which needs no example.</p>
+<p>Every page uses the same small model: Santa's workshop, with its letters, presents, sleigh and computers. It is a folder named
+<code>santas-workshop</code>, a free download: <a href="example.html">get the example</a> says how to open it in each of the three. Or begin with <a href="app-make.html">make a diagram</a>, which needs no example.</p>
 <h2 id="six-words">Six words</h2>
 <ul>
 <li><b>Model</b>: everything Modelio knows about your subject. A diagram shows a part of it.</li>
@@ -93,9 +93,9 @@ examples are Santa's workshop's: <code>mlite find</code> prints yours. Or begin 
 <li><b>Git</b>: a program that remembers every version of a folder. With it you can see and take back what mlite changed.</li>
 </ul>
 <h2 id="which-version-is-this-about">Which version is this about?</h2>
-<p>The command line's pages are about version 0.5.0, the app's pages about the app 0.12. In an older one some things are missing: 0.2.0 has no <code>mlite diff</code>, for
-example. <code>mlite --version</code> tells you yours. 0.4.0 and the app 0.11 cannot make or open a project's <code>.zip</code>.</p>
-<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
-<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+<p>The app's pages are about the app 0.13, the page on VS Code about mlite for VS Code 0.1.2, the command line's pages about version 0.6.0. In an older one some
+things are missing. <b>About mlite studio</b>, in the app's menu with three dots, tells you yours, and so does <code>mlite --version</code>.</p>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

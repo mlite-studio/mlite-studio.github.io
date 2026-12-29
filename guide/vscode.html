@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<title>Work in VS Code · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in VS Code</p>
+<h1 id="work-in-vs-code">Work in VS Code</h1>
+<p><b>What you get:</b> your Modelio project open in VS Code (Microsoft's free editor for text and code), with its diagrams to look at and to change, beside your other files.</p>
+<p><b>Before you start:</b> you need <a href="https://code.visualstudio.com">VS Code</a> 1.90 or later, and a Modelio 6.2 project folder. Take a copy, or a project that is in
+<a href="cli-modelio-git.html">Git</a>, and close it in Modelio. No project? Take <a href="example.html">Santa's workshop</a>.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="540" poster="img/vscode.jpg" aria-label="Santa&#x27;s workshop opened in VS Code by a click on project.conf; the class Child gets the name Good child, Cmd+S saves, and Source Control shows which files changed"><source src="img/vscode.mp4" type="video/mp4"></video><figcaption>Film: Santa&#x27;s workshop opened in VS Code by a click on project.conf; the class Child gets the name Good child, Cmd+S saves, and Source Control shows which files changed.</figcaption></figure>
+<h2 id="install-it">Install it</h2>
+<ol>
+<li>Download the file <code>mlite-vscode-0.1.2.vsix</code> from <a href="https://mlite-studio.github.io/vscode/">https://mlite-studio.github.io/vscode/</a>.</li>
+<li>In VS Code, open the view <b>Extensions</b>. Click the three dots at its top, then <b>Install from VSIX...</b>, and choose the file.</li>
+</ol>
+<p>It is not in VS Code's marketplace, so a search there does not find it.</p>
+<h2 id="open-and-change-a-model">Open and change a model</h2>
+<ol>
+<li><b>File</b>, <b>Open Folder...</b>: choose the folder that holds the file <code>project.conf</code>.</li>
+<li>Click <code>project.conf</code> in the Explorer, the list of files. The model opens: its tree, a diagram, and what you choose on the right.</li>
+<li>Double-click a box, type another name, press Enter. A dot on the tab says that it is not saved yet.</li>
+<li>Press Cmd+S (Ctrl+S on Windows and Linux). mlite writes only the files that changed. The view <b>Source Control</b> lists them when the folder is in Git.</li>
+</ol>
+<h2 id="the-same-as-in-the-browser">The same as in the browser</h2>
+<p>It is the same app. The tree, the palettes, the <a href="app-edit.html#the-checks">checks</a>, <a href="app-tours.html">tours</a>, <a href="app-share.html">Share as a page</a>, <a href="app-document.html">Document</a> and
+<a href="app-compare.html">Compare</a> work as this guide says, and the <a href="app-limits.html">limits</a> are the same.</p>
+<h2 id="what-is-different">What is different</h2>
+<div class="wide"><table>
+<thead><tr><th>In the browser</th><th>In VS Code</th></tr></thead>
+<tbody>
+<tr><td data-head="In the browser"><b>Open</b> asks for a folder; <b>Open recent</b> lists the last ones</td><td data-head="In VS Code">open the folder in VS Code, then click <code>project.conf</code></td></tr>
+<tr><td data-head="In the browser"><b>New project...</b>, <b>Save as...</b></td><td data-head="In VS Code">not there. A model is a folder: copy the folder</td></tr>
+<tr><td data-head="In the browser"><b>Export project as .zip...</b></td><td data-head="In VS Code">not there. You have the folder: make the <code>.zip</code> with your system</td></tr>
+<tr><td data-head="In the browser">changes you did not save are kept by the browser</td><td data-head="In VS Code">VS Code keeps them, and shows them after a restart</td></tr>
+<tr><td data-head="In the browser"><a href="app-sysmlv2.html">SysML v2</a> stands in the tree, with its diagrams</td><td data-head="In VS Code">not there. The folder <code>sysml</code> stays as it is</td></tr>
+<tr><td data-head="In the browser">the app's colours are light</td><td data-head="In VS Code">the frame takes the colours of your theme; the diagram stays as it is</td></tr>
+<tr><td data-head="In the browser">the newest version comes with the page</td><td data-head="In VS Code">you install a newer version by hand</td></tr>
+</tbody>
+</table></div>
+<h2 id="get-a-newer-version">Get a newer version</h2>
+<ol>
+<li>In the menu with three dots at the top of the model, choose <b>About mlite for VS Code</b>. It says which version you have.</li>
+<li>Compare it with the one on <a href="https://mlite-studio.github.io/vscode/">https://mlite-studio.github.io/vscode/</a>. VS Code does not look for a newer one, and mlite does not either: it uses no network.</li>
+<li>Save and close the model. Install the newer file as above, then press <b>Restart Extensions</b>.</li>
+</ol>
+<p>To remove it: save and close the model, then <b>Uninstall</b> in the view <b>Extensions</b>. Your projects stay as they are.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>You can look, but not change anything</b>: the panel is narrower than 700 pixels. Hide the side bar, or close the editor beside it.</li>
+<li><b><code>project.conf</code> opens as text</b>: right-click the file, choose <b>Open With...</b>, then <b>mlite: the model</b>. To read its text again, choose <b>Text Editor</b> there.</li>
+<li><b>"changed on the disk since it was read: nothing written"</b>: another program, or Git, changed the project. <b>File</b>, <b>Revert File</b> reads it again; what you did not save is lost.</li>
+<li><b>After "Restart Extensions", mlite asks to load the window again</b>: do it. What you changed before the restart comes back.</li>
+<li><b>Edit &gt; Find does nothing</b>: press Cmd+F (Ctrl+F). It goes to the model's search field.</li>
+<li><b>On Windows or Linux</b>: we have not tried it there. Nothing in it is made for one system, so begin with a copy. It does not work in VS Code in a browser (vscode.dev).</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span></span><a href="index.html">All pages</a><span></span></nav>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

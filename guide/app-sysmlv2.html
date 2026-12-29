@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<title>Write a model in SysML v2 · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="write-a-model-in-sysml-v2">Write a model in SysML v2</h1>
+<p><b>What you get:</b> a model in SysML v2, the new version of the language for describing machines and other systems. It is kept as text in your project. mlite draws
+the text as diagrams, and writes the text when you change them.</p>
+<p><b>Before you start:</b> open the folder of a project (<a href="app-look.html">how</a>), or <a href="app-make.html">begin a new one</a>. SysML v2 is another language than the SysML that Modelio has: for that one, see
+<a href="app-sysml.html">SysML diagrams</a>.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="693" poster="img/sysmlv2-draw.jpg" aria-label="A robot in SysML v2 from nothing: definitions, parts and ports made with the palette, a type given, a requirement satisfied, the inside of the robot with a connection and a flow, and the model saved as text"><source src="img/sysmlv2-draw.mp4" type="video/mp4"></video><figcaption>Film: A robot in SysML v2 from nothing: definitions, parts and ports made with the palette, a type given, a requirement satisfied, the inside of the robot with a connection and a flow, and the model saved as text.</figcaption></figure>
+<h2 id="begin">Begin</h2>
+<ol>
+<li>Right-click the project's name, the first row of the tree, then <b>Add a SysML v2 part</b>. A row <b>SysML v2</b> comes at the end of the tree, with one file and one package, and a diagram opens: the package's <i>General view</i>.</li>
+<li>Click <b>Part definition</b>, then an empty place. Type <code>Robot</code> and press Enter. Add a second one, <code>Battery</code>. A <i>definition</i> says what a kind of thing is.</li>
+<li>Click <b>Part</b>, then the box <i>Robot</i>. Type <code>pack</code>. The robot has a part now.</li>
+<li>Click <b>Type</b> (under <i>Lines</i>), then <i>pack</i>, then <i>Battery</i>: the pack is a battery.</li>
+<li>Click <b>Save</b>. The text is in the folder <code>sysml</code> of your project:</li>
+</ol>
+<pre class="out"><code>part def Robot {
+    part pack : Battery;
+}
+part def Battery;</code></pre>
+<h2 id="look-inside-a-part">Look inside a part</h2>
+<p>Under <i>Robot</i> in the tree, click <b>Inside of Robot</b>. This is an <i>Interconnection view</i>: the parts, their ports on the edge, and what joins them.</p>
+<ol>
+<li>Click <b>Port</b>, then a part, and type a name. A port is where a part plugs in.</li>
+<li>Click <b>Connection</b>, then a port, then the port of another part.</li>
+<li>Click <b>Flow</b> in the same way, for what goes from one to the other. Both ports must have it: an attribute or an item of the same name.</li>
+</ol>
+<p>For a diagram with a name of your own, right-click a package or a part in the tree, then <b>Create view</b>.</p>
+<h2 id="an-example-to-open">An example to open</h2>
+<ol>
+<li>Download <a href="robo-santa.zip">robo-santa.zip</a>: a robot that runs on cookies, in seven short files.</li>
+<li>Unpack it, click <b>Open</b> in the app and choose the folder <code>robo-santa</code>. Or <a href="app-zip.html">open the .zip itself</a>, to look only.</li>
+<li>In the tree, open <b>SysML v2</b>, then <code>views.sysml</code>, then <b>RobotViews</b>. Four diagrams are there: click one.</li>
+</ol>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><b>The text is the model.</b> You can change the files with any text editor. Save in the app first, and open the folder again afterwards.</li>
+<li><b>A new name goes everywhere.</b> Rename an element in the tree or on the right: every file that names it follows, in one step that you can undo.</li>
+<li><b>Where your boxes stand</b> is kept in small files beside the text (<code>.places.json</code>). A box you moved gets an ID in the text, so that it keeps its place when you rename it.</li>
+<li><b>Under a diagram, a line says what it does not show.</b> Nothing is left out in silence.</li>
+<li><b>The standard library</b> of SysML v2, with its quantities and units, is in the app: <code>ISQ::MassValue</code> and <code>SI::kg</code> are known. It is the work of others, under a licence of its own: <b>About mlite studio</b>, in the menu with
+three dots, says whose and which. Do you need another version of it? Put its folder <code>sysml.library</code> into your project: the app then takes that one.</li>
+<li><b>Modelio does not show this part, and leaves it as it is</b>, also when it exports or imports the project: tried with Modelio 6.2. It is a folder of its own beside Modelio's files. Keep a copy, or use <a href="cli-modelio-git.html">Git</a>.</li>
+</ul>
+<h2 id="what-is-not-there-yet">What is not there yet</h2>
+<ul>
+<li><b>Typing the text in the app:</b> use a text editor. It is not planned here.</li>
+<li><b>More kinds of diagram:</b> there are two, the General view and the Interconnection view. Actions, states and use cases in a text are read and stand in the tree, and no diagram shows their steps.</li>
+<li><b>Making items, actions, states and interfaces:</b> write them in the text.</li>
+<li><b>Pulling a line to another end, moving an element to another owner, colours:</b> delete the line and draw it again; do the others in the text.</li>
+<li><b>Outside the app:</b> a <a href="app-share.html">shared page</a>, a <a href="app-document.html">document</a>, a <a href="app-tours.html">tour</a> and a <a href="app-compare.html">comparison</a> show Modelio's model alone. The <a href="app-zip.html"><code>.zip</code></a> of the project holds both.
+<a href="vscode.html">VS Code</a> and the command line do not show SysML v2.</li>
+</ul>
+<p>It is a first version. mlite does not tell you every mistake in a text; for that, use a tool of the language's own makers.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b>"Add a SysML v2 part" is not in the menu</b>: the project has one already, or you opened a <code>.zip</code>, which is only to read.</li>
+<li><b>A line is not drawn</b>: a name in the text is not found, or could mean two things. The checks at the bottom right name the file and the line.</li>
+<li><b>"Which of these is it?"</b> or another question when you open a project: somebody copied or renamed an element in the text. Your answer says which box keeps its place.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysml.html">← Make and change SysML diagrams</a></span><a href="index.html">All pages</a><span><a rel="next" href="kinds.html">Kinds of diagram →</a></span></nav>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

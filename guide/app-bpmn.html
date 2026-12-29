@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
 <title>Make and change a BPMN process · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -43,22 +43,29 @@ further lane goes under the others. A step belongs to the lane it lies in.</p>
 </ol>
 <h2 id="the-condition-of-an-arrow">The condition of an arrow</h2>
 <p>Click an arrow that leaves a decision. On the right, <b>Condition</b> says when this way is taken. <b>Default flow</b> marks the way to take when
-no condition holds.</p>
-<h2 id="steps-inside-a-step">Steps inside a step</h2>
-<p>A <b>Sub-Process</b> has a diagram of its own, with the same name. Find it in the tree under the sub-process, open it, and add the steps there.</p>
+no condition holds. If the condition lies on something, drag its text to another place.</p>
+<h2 id="steps-inside-a-step-and-other-special-steps">Steps inside a step, and other special steps</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="439" poster="img/activities.jpg" aria-label="Four steps are added and joined: the business rule Naughty or nice, the transaction Buy the toys, the ad hoc sub-process Pack the sleigh and the call activity Fly; Fly is told to call the process Round the world; then two steps are added on the transaction&#x27;s own diagram"><source src="img/activities.mp4" type="video/mp4"></video><figcaption>Film: Four steps are added and joined: the business rule Naughty or nice, the transaction Buy the toys, the ad hoc sub-process Pack the sleigh and the call activity Fly; Fly is told to call the process Round the world; then two steps are added on the transaction&#x27;s own diagram.</figcaption></figure>
+<ul>
+<li><b>Sub-Process</b>: a step that holds steps. It has a diagram of its own, with the same name. Right-click the step, then <b>Open diagram</b>, and add the steps there.</li>
+<li><b>Transaction</b>: a sub-process that is done whole, or not at all. It has two borders.</li>
+<li><b>Ad-hoc Sub-Process</b>: a sub-process whose steps have no given order. It has a wave at its foot.</li>
+<li><b>Call Activity</b>: a step that is another process, or an operation. It has a thick border. To say what it calls, click it, then <b>Calls</b> on the right, or right-click it and take <b>Calls…</b>. The step then shows the name and the icon of what it calls. A service, send or receive task calls an operation the same way.</li>
+<li><b>Business Rule</b>: a task decided by rules. It has a small table.</li>
+</ul>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b>"goes in a lane: click one"</b>: this process has lanes, and you clicked outside them.</li>
-<li><b>"are made on its own diagram"</b>: you clicked a sub-process. Open its diagram.</li>
+<li><b>"are made on its own diagram"</b>: you clicked a sub-process, a transaction or an ad hoc sub-process. Open its diagram.</li>
 <li><b>"is shown by a pool"</b>: a pool only shows its steps. Right-click, <b>Open diagram</b>, and change them there.</li>
 <li><b>"The lane … is not moved or resized"</b>: mlite cannot do it yet. Add lanes in the order you want them.</li>
 <li><b>Tidy says "refused"</b>: mlite cannot arrange a process with lanes yet. Place the steps yourself.</li>
 <li><b>A long new name is cut into short lines</b>: somebody gave that name a narrow box in Modelio, and it is kept. Make the box wider in Modelio.</li>
 </ul>
 <h2 id="not-there-yet">Not there yet</h2>
-<p>Moving a lane, messages with a content of their own, notes, call activities, signals and errors. <a href="app-limits.html">All limits</a>.</p>
+<p>Moving a lane, messages with a content of their own, notes, signals and errors. <a href="app-limits.html">All limits</a>.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-archimate.html">← Make an ArchiMate view</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysml.html">Make and change SysML diagrams →</a></span></nav>
-<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
-<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
 <title>What the app does not do yet · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -19,17 +19,19 @@
 <tr><td data-head="You want to...">make a project of an exchange file (<code>.json</code>)</td><td data-head="Today">not in mlite</td><td data-head="Do this instead">keep the exchange file; draw new work in a <a href="app-make.html">new project</a></td></tr>
 <tr><td data-head="You want to...">give an attribute a default value</td><td data-head="Today">not in the app</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">choose whether a class shows its stereotype as an icon, a word or not at all</td><td data-head="Today">shown as set in Modelio, not changed</td><td data-head="Do this instead">Modelio</td></tr>
+<tr><td data-head="You want to...">type SysML v2 as text, or see its actions and states as diagrams</td><td data-head="Today"><a href="app-sysmlv2.html#what-is-not-there-yet">not in the app</a></td><td data-head="Do this instead">a text editor</td></tr>
 <tr><td data-head="You want to...">change a SysML package diagram</td><td data-head="Today">read only</td><td data-head="Do this instead"><a href="cli-saved.html">the command line</a></td></tr>
 <tr><td data-head="You want to...">add units, signals, provided or required interfaces, or the way a flow property goes, to a SysML diagram</td><td data-head="Today">mlite does not know how</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">change a viewpoint diagram</td><td data-head="Today">read only</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">move or resize a BPMN lane, or put one between others</td><td data-head="Today">mlite does not know how; <a href="app-bpmn.html">new lanes</a> go under the others</td><td data-head="Do this instead">Modelio</td></tr>
-<tr><td data-head="You want to...">add a call activity, a signal, an error, a data store or a note to a BPMN process</td><td data-head="Today">mlite does not know how</td><td data-head="Do this instead">Modelio</td></tr>
+<tr><td data-head="You want to...">add a signal, an error, a data store or a note to a BPMN process</td><td data-head="Today">mlite does not know how</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">move a message of a sequence diagram up or down</td><td data-head="Today">not in the app</td><td data-head="Do this instead">delete it and make it again at its new height</td></tr>
 <tr><td data-head="You want to...">add extension points; or ports, instances or data types to a diagram that is not a <a href="app-class.html">class</a> or a <a href="app-sysml.html">SysML diagram</a></td><td data-head="Today">not in the app</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">change what a document says, or what fills in a template, after it is made</td><td data-head="Today">shown only</td><td data-head="Do this instead"><a href="cli-saved.html">the command line</a></td></tr>
 <tr><td data-head="You want to...">put an information flow on an association's line, or a picture of another diagram on a diagram</td><td data-head="Today">mlite does not know how</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">give an actor, a node or an artifact its own attributes</td><td data-head="Today">not in the app</td><td data-head="Do this instead">Modelio</td></tr>
-<tr><td data-head="You want to...">add internal transitions, structured nodes, time events, value pins, exception handlers, gates or invariants</td><td data-head="Today">not in mlite</td><td data-head="Do this instead">Modelio</td></tr>
+<tr><td data-head="You want to...">add internal transitions, structured nodes, time events, value pins or exception handlers</td><td data-head="Today">not in mlite</td><td data-head="Do this instead">Modelio</td></tr>
+<tr><td data-head="You want to...">add a gate on the frame of an interaction use</td><td data-head="Today">shown, not made</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">move or copy a BPMN element, a port or a part <a href="app-tree.html#move-an-element">in the tree</a></td><td data-head="Today">mlite does not know how</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">move or copy an element with an attached document to another fragment (a part of the project with its own folder)</td><td data-head="Today">refused: mlite does not read the document's content</td><td data-head="Do this instead">Modelio</td></tr>
 <tr><td data-head="You want to...">put diagrams, links, ports or parts <a href="app-tree.html#change-the-order">in another order</a> in the tree</td><td data-head="Today">mlite does not keep their order</td><td data-head="Do this instead">Modelio</td></tr>
@@ -56,7 +58,7 @@
 <p>Sometimes a change can be made in the app but not written into Modelio's files yet. The line at the bottom then says
 how many changes are not saved, why, and which. The rest is saved. Undo the change that is not, and save again.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-menu.html">← The menu with three dots, and other small things</a></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
-<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

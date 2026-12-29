@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.12, command line 0.5.0">
+<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
 <title>Make a sequence diagram · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +31,16 @@ line under <i>Elf</i>. Type <code>wrap the present</code>. The answer is drawn t
 <li>Draw messages inside it, as before. It grows. Double-click the condition to change it.</li>
 </ol>
 <p><b>Interaction Operand</b> adds one more part to the frame, for example the <i>else</i> of an <code>alt</code>.</p>
+<h2 id="what-comes-from-outside-and-what-must-hold">What comes from outside, and what must hold</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="636" poster="img/sequence-gates.jpg" aria-label="An order: a gate where the request comes in, a state invariant on the shop&#x27;s line, a gate where the bill goes out, and the shop&#x27;s inside named in its head"><source src="img/sequence-gates.mp4" type="video/mp4"></video><figcaption>Film: An order: a gate where the request comes in, a state invariant on the shop&#x27;s line, a gate where the bill goes out, and the shop&#x27;s inside named in its head.</figcaption></figure>
+<ul>
+<li><b>Gate</b>: a small square at the edge, where a message comes in or goes out. Click beside the lifelines, at the height you want, and type
+its name. Left of the first line, it goes outside that lifeline by itself. Then draw a message from the gate to a lifeline, or from a lifeline to the gate. It goes at the gate's height. One message for each gate.</li>
+<li><b>State invariant</b>: what must hold at that moment, a rounded box on a lifeline. Click the lifeline at the height you want and type the
+text. Double-click it to change the text. When you make it wider, the lifeline becomes as wide, as in Modelio.</li>
+<li><b>Part Decomposition</b>: another diagram shows the inside of this lifeline. Click the lifeline and choose the interaction. Its name stands
+after <code>ref</code> in the head. On an empty place the tool makes a new lifeline too, as in Modelio.</li>
+</ul>
 <h2 id="a-frame-saved-with-version-05">A frame saved with version 0.5</h2>
 <p>Version 0.5 of the app could save the parts of a frame in the wrong order: Modelio then shows the <i>else</i> on top. When you open such
 a project, the checks at the bottom right say so (<code>CHK-18</code>). Look at the frame in the app. If it is right there, click
@@ -43,10 +53,10 @@ a project, the checks at the bottom right say so (<code>CHK-18</code>). Look at 
 <li><b>Interaction Use</b> points to another sequence diagram. The app asks which one.</li>
 </ul>
 <h2 id="not-there-yet">Not there yet</h2>
-<p>You cannot move a message up or down: delete it and draw it again. You cannot choose which class a lifeline stands for. Gates and
-invariants are missing. <a href="app-limits.html">All limits</a>.</p>
+<p>You cannot move a message up or down: delete it and draw it again. You cannot choose which class a lifeline stands for.</p>
+<p><a href="app-limits.html">All limits</a>.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-activity.html">← Make an activity diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-archimate.html">Make an ArchiMate view →</a></span></nav>
-<footer class="note">For the app 0.12 and the command line 0.5.0. mlite is a preview: an independent experiment, not a Modelio product.
-<a href="../">Open the app</a> · <a href="../cli/">Get the command line</a></footer>
+<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>
