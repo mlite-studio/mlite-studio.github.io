@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-vscode" content="0.1.2">
+<title>mlite for VS Code · preview</title>
+<style>
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; background: #fff;
+         max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #d0d7de; padding-bottom: .2rem; }
+  code, pre { font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  pre { background: #f6f8fa; padding: .7rem 1rem; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #d0d7de; vertical-align: top; }
+  td.sum { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; word-break: break-all; color: #57606a; }
+  img { max-width: 100%; height: auto; border: 1px solid #d0d7de; border-radius: 6px; }
+  a { color: #0969da; }
+  .note { color: #57606a; }
+</style>
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · VS Code</p>
+<h1>mlite for VS Code 0.1.2 · preview</h1>
+
+<p>Open a Modelio project (Modelio Open Source 6.2) inside VS Code, without Modelio: look at its diagrams, change them, and save into the
+project's own files. VS Code's undo, save and Source Control work as with any file.</p>
+
+<p><a href="vscode.png"><img src="vscode.png" width="1600" height="900" alt="VS Code with a Modelio project open: the files on the left, then the model's tree, a class diagram and the properties of the chosen class"></a></p>
+
+<h2>Download</h2>
+<table>
+<tr><th>File</th><th>SHA-256</th></tr>
+<tr><td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/vscode-v0.1.2/mlite-vscode-0.1.2.vsix">mlite-vscode-0.1.2.vsix</a><br>6.4 MB</td>
+<td class="sum">3f56b83c1da60b5c4b4732a59b8401b9a965644b50c105b7c49755fe6901470e</td></tr>
+</table>
+<p class="note">One file for every system. The same check code as a file: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/vscode-v0.1.2/SHA256SUMS">SHA256SUMS</a>.
+Earlier versions: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases">all releases</a>. It is not in VS Code's marketplace.</p>
+
+<h2>Install</h2>
+<ol>
+<li>Download the file above. If your browser asks, keep it.</li>
+<li>In VS Code, open the view <b>Extensions</b>, click the three dots at its top, choose <b>Install from VSIX...</b>, and choose the file.</li>
+<li>Open the folder of a Modelio project, the one that holds <code>project.conf</code>, and click <code>project.conf</code> in the Explorer.</li>
+</ol>
+<p>Work on a <b>copy</b> of the project, or on one that is in Git, and close it in Modelio first. No project at hand?
+<a href="../cli/#example">Santa's workshop</a> is one to try things on. How to go on: <a href="../guide/vscode.html">the user guide</a>.</p>
+<p>In a terminal, step 2 is <code>code --install-extension mlite-vscode-0.1.2.vsix</code>.</p>
+
+<h2>Update</h2>
+<p>By hand: VS Code finds no newer version by itself, and the extension does not look for one. This page names the newest, <b>0.1.2</b>. Yours is
+in the menu with three dots at the top of the model, <b>About mlite for VS Code</b>. To update, save and close the model, install the newer file as above,
+then press <b>Restart Extensions</b>.</p>
+
+<h2>Where it was tried</h2>
+<table>
+<tr><td>macOS, VS Code 1.151</td><td>tried: open, edit, save, undo, tours, themes. Older versions of VS Code, from 1.90 on, should do; we have not tried them</td></tr>
+<tr><td>Windows, Linux</td><td><b>not tried.</b> No part of it is made for one system. Begin with a copy of your project, and tell us what you see</td></tr>
+<tr><td>A folder on another machine (SSH, a container, WSL)</td><td><b>not tried.</b> Install the extension there too</td></tr>
+<tr><td>VS Code in the browser (vscode.dev)</td><td>does not work. Use <a href="../">the app</a>, which needs no installation</td></tr>
+</table>
+
+<h2>What it does not do</h2>
+<ul>
+<li><b>A narrow panel only shows the model.</b> Under 700 pixels nothing can be changed: hide the side bar, or close the editor beside it.</li>
+<li><b>No Save As:</b> a model is a folder of files. Copy the folder.</li>
+<li>It has the diagrams and the limits of the app: <a href="../guide/app-limits.html">what the app does not do yet</a>.</li>
+</ul>
+
+<h2>Terms</h2>
+<p>Free to try. Send others the link to this page, not the file; no modification: <a href="LICENSE.txt">the extension's preview terms</a>. It uses no
+network and sends nothing. Third-party software in it and its licences: <a href="NOTICES.txt">NOTICES.txt</a>. It is an independent experiment, not a
+Modelio product. Modelio is a trademark of its owner; mlite is not affiliated with or endorsed by it. Visual Studio Code is a product of Microsoft,
+which has no part in mlite.</p>
+
+<h2>Report a problem</h2>
+<p>There is no public issue tracker yet. If you got this page from the authors, send them what you saw, the version, and your system. The view
+<b>Output</b>, "mlite", says what the extension did. It names files of your project: read it before you send it to anybody.</p>
+</body>
+</html>
