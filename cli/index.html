@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-cli" content="0.6.0">
+<meta name="mlite-cli" content="0.7.0">
 <title>mlite command line · preview</title>
 <style>
   body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; background: #fff;
@@ -23,7 +23,7 @@
 </head>
 <body>
 <p class="note"><a href="../">mlite studio</a> · command line</p>
-<h1>mlite command line 0.6.0 · preview</h1>
+<h1>mlite command line 0.7.0 · preview</h1>
 
 <p>mlite reads, checks and draws Modelio Open Source 6.2 projects without Modelio running. Point it at a Modelio
 project folder (a Git clone of one fragment or several), at the <code>.zip</code> of a project that Modelio exported, or at an mlite exchange file: it lists and finds elements,
@@ -32,7 +32,7 @@ ArchiMate, use case, state machine, sequence, activity, SysML, object, composite
 ArchiMate's viewpoint diagrams and saves the edits into the project's own files, moves and copies parts of a
 model with their diagrams, imports a code base as UML, starts a new, empty project, packs a whole project as a <code>.zip</code> that Modelio imports, and puts a model with a guided tour
 into one HTML page to share. It says what changed between two states of a model, writes a model as a document, and lists what a
-change would hit and what an element needs. It runs on your machine and sends nothing anywhere. It is a preview: an independent experiment, not a Modelio product.</p>
+change would hit and what an element needs. It links a model to texts in SysML v2, and follows the links. It runs on your machine and sends nothing anywhere. It is a preview: an independent experiment, not a Modelio product.</p>
 
 <p><b>New to mlite?</b> <a href="getting-started.html">Getting started in 10 minutes</a>: open, draw, check and edit a Modelio example project, UML and ArchiMate, with the command line and with an AI agent.
 <b><a href="../guide/">The user guide</a></b> has one short page for each job, for the command line, for the app and for VS Code.</p>
@@ -40,52 +40,52 @@ change would hit and what an element needs. It runs on your machine and sends no
 <p><b>Rather click than type?</b> <a href="../">The app</a> runs in your browser, and <a href="../vscode/">mlite for VS Code</a> opens a model beside your code.</p>
 
 <p><b>What is new and what it cannot do yet</b>: the
-<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/tag/cli-v0.6.0">release notes of 0.6.0</a>
+<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/tag/cli-v0.7.0">release notes of 0.7.0</a>
 (earlier versions: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases">all releases</a>).
-<b>Did you change a project with 0.5.0 or earlier, or with the app 0.12 or earlier?</b> Please read the <a href="#known-faults">known faults</a>.</p>
+<b>Did you change a project with 0.6.0 or earlier, or with the app 0.13 or earlier?</b> Please read the <a href="#known-faults">known faults</a>.</p>
 
 <h2>Download</h2>
 <p>One program, three builds. Check the one you take against
-<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/SHA256SUMS">SHA256SUMS</a>.</p>
+<a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/SHA256SUMS">SHA256SUMS</a>.</p>
 <table>
 <tr><th>System</th><th>Download</th><th>SHA-256</th></tr>
 <tr><td>macOS on Apple silicon</td>
-<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/mlite-0.6.0-macos-arm64.tar.gz">mlite-0.6.0-macos-arm64.tar.gz</a><br>10.9 MB</td>
-<td class="sum">e433de571e7d532859ef52870b4eefa0299ffb576f4277b776eaac9ab7afdd84</td></tr>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/mlite-0.7.0-macos-arm64.tar.gz">mlite-0.7.0-macos-arm64.tar.gz</a><br>11.2 MB</td>
+<td class="sum">dc00b8f35fcc4860f9a892376f1a5e6cda2a15b72214a4489bb45b1facaf5d95</td></tr>
 <tr><td>Windows x86-64<br><span class="note">preview, untested on Windows</span></td>
-<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/mlite-0.6.0-windows-x86_64.zip">mlite-0.6.0-windows-x86_64.zip</a><br>11.9 MB</td>
-<td class="sum">5c1a93e12b0dc757245d2fd3bc84cc12bf60ccee3ca2dfaa784679cd0de4f466</td></tr>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/mlite-0.7.0-windows-x86_64.zip">mlite-0.7.0-windows-x86_64.zip</a><br>12.3 MB</td>
+<td class="sum">68a4a45f0524e6ef76c64d05ce3f8b09b8ba2b1af72f20f37e77b8a8d1daf380</td></tr>
 <tr><td>Linux, and anything else that runs Node 22 or later</td>
-<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/mlite-0.6.0-wasm.zip">mlite-0.6.0-wasm.zip</a><br>8.6 MB</td>
-<td class="sum">a00f8419d2f4cd42a562b4c2da965ce87d3a03f7a95fcf63fbf2f2e8cdd2972b</td></tr>
+<td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/mlite-0.7.0-wasm.zip">mlite-0.7.0-wasm.zip</a><br>8.7 MB</td>
+<td class="sum">935c4870374e8a36ded39d33ca131107acd0f0fdf9d93c031cef1749cbf28ad0</td></tr>
 </table>
 <p class="note">Each archive holds the program, the app for pages (<code>mlite-app.html</code>, for <code>mlite pack</code>), its terms (LICENSE.txt) and the third-party notices (NOTICES.txt).
-The same install steps as text: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/INSTALL.md">INSTALL.md</a>.</p>
+The same install steps as text: <a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/INSTALL.md">INSTALL.md</a>.</p>
 
 <h2>Install and run</h2>
 <p><b>Check the download</b> (in the folder that holds it and SHA256SUMS):</p>
 <pre><code>shasum -a 256 -c SHA256SUMS --ignore-missing      # macOS and Linux (sha256sum -c works too)
-Get-FileHash mlite-0.6.0-windows-x86_64.zip   # Windows PowerShell: compare with SHA256SUMS</code></pre>
+Get-FileHash mlite-0.7.0-windows-x86_64.zip   # Windows PowerShell: compare with SHA256SUMS</code></pre>
 
 <p><b>macOS</b> (Apple silicon). The program is signed ad hoc only, not notarised by Apple, so remove the download mark before the first run:</p>
-<pre><code>tar xzf mlite-0.6.0-macos-arm64.tar.gz
-xattr -dr com.apple.quarantine mlite-0.6.0-macos-arm64 2&gt;/dev/null
-mkdir -p ~/.local/bin &amp;&amp; cp mlite-0.6.0-macos-arm64/mlite* ~/.local/bin/   # any folder on your PATH
+<pre><code>tar xzf mlite-0.7.0-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine mlite-0.7.0-macos-arm64 2&gt;/dev/null
+mkdir -p ~/.local/bin &amp;&amp; cp mlite-0.7.0-macos-arm64/mlite* ~/.local/bin/   # any folder on your PATH
 mlite --version</code></pre>
 
-<p><b>Windows</b> (preview). Unzip <code>mlite-0.6.0-windows-x86_64.zip</code>, put <code>mlite.exe</code> and
+<p><b>Windows</b> (preview). Unzip <code>mlite-0.7.0-windows-x86_64.zip</code>, put <code>mlite.exe</code> and
 <code>mlite-app.html</code> in a folder on your <code>PATH</code>, and run <code>mlite --version</code> in PowerShell or the Command Prompt.
 SmartScreen may warn about an unknown publisher: the program is not signed. It was built on a Mac and has not been
 run on Windows by us yet; please tell us what works and what does not (below).</p>
 
 <p><b>Linux and other systems</b> (WebAssembly, needs Node 22 or later). Keep <code>mlite.wasm</code> and
 <code>mlite-app.html</code> beside <code>mlite.mjs</code>:</p>
-<pre><code>unzip mlite-0.6.0-wasm.zip &amp;&amp; cd mlite-0.6.0-wasm
+<pre><code>unzip mlite-0.7.0-wasm.zip &amp;&amp; cd mlite-0.7.0-wasm
 node mlite.mjs --version
 printf '#!/bin/sh\nexec node "%s/mlite.mjs" "$@"\n' "$PWD" &gt; ~/.local/bin/mlite &amp;&amp; chmod +x ~/.local/bin/mlite</code></pre>
 <p>It is the same program as the native ones and gives the same output, a little slower.</p>
 
-<p><b>First steps.</b> <code>mlite --version</code> prints <code>mlite 0.6.0 (&lt;commit&gt;)</code>;
+<p><b>First steps.</b> <code>mlite --version</code> prints <code>mlite 0.7.0 (&lt;commit&gt;)</code>;
 <code>mlite --help</code> lists every verb and option.</p>
 <pre><code>mlite open   "path/to/project"                 # what is in it
 mlite check  "path/to/project"                 # Modelio's rules; exit 1 on an error
@@ -110,7 +110,7 @@ history of Git. Modelio imports it, the app opens it, and every command but <cod
 <p>The user guide's own model: letters, presents, elves, a sleigh and a robot, in 27 diagrams of most kinds, with tours. A project of Modelio Open Source 6.2.</p>
 <table>
 <tr><th>Download</th><th>SHA-256</th></tr>
-<tr><td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/santas-workshop.zip">santas-workshop.zip</a><br>1.2 MB</td>
+<tr><td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/santas-workshop.zip">santas-workshop.zip</a><br>1.2 MB</td>
 <td class="sum">d6d73b35435606fa2af5d05d4e3938e274beb0f3a3837b4c6b821959488494f6</td></tr>
 </table>
 <p>Unzip it: you get the folder <code>santas-workshop</code>. Open that folder <a href="../guide/example.html">in the app, in VS Code or with
@@ -124,33 +124,37 @@ to use this command line: how to explore a model, draw a diagram, edit in small 
 change a Modelio diagram.</p>
 <table>
 <tr><th>Download</th><th>SHA-256</th></tr>
-<tr><td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.6.0/mlite-skill-0.6.0.zip">mlite-skill-0.6.0.zip</a><br>61 kB</td>
-<td class="sum">beb8bb2a79d06d6e4ddfeffdb9ce3f944795aeb534dea9198ee4decd67c11c19</td></tr>
+<tr><td><a href="https://github.com/mlite-studio/mlite-studio.github.io/releases/download/cli-v0.7.0/mlite-skill-0.7.0.zip">mlite-skill-0.7.0.zip</a><br>62 kB</td>
+<td class="sum">1d8b3e61045be949a1c6a9ca34b9c6fbf3b6b047eca170f300824363eca477b6</td></tr>
 </table>
 <p>The zip holds one folder, <code>mlite/</code>. Unzip it into your agent's skills folder (for one project only,
 into the project's own skills folder instead):</p>
 <pre><code># Claude Code (project: .claude/skills/)
-unzip mlite-skill-0.6.0.zip -d ~/.claude/skills
+unzip mlite-skill-0.7.0.zip -d ~/.claude/skills
 # Codex and pi (project: .agents/skills/)
-unzip mlite-skill-0.6.0.zip -d ~/.agents/skills
+unzip mlite-skill-0.7.0.zip -d ~/.agents/skills
 # GitHub Copilot CLI (project: .github/skills/)
-unzip mlite-skill-0.6.0.zip -d ~/.copilot/skills</code></pre>
+unzip mlite-skill-0.7.0.zip -d ~/.copilot/skills</code></pre>
 <p>Check the zip against its SHA-256 above first. If you have an older mlite skill there, remove its folder <code>mlite/</code> before you unzip.
-Then restart the agent; the skill is used when you ask about a Modelio model or diagram. The skill 0.6.0 needs mlite 0.6.0 or later.
-We tried the skill of 0.2.0 with GitHub Copilot CLI: it made a small model and mended a project with one of the faults below. The skill 0.6.0
+Then restart the agent; the skill is used when you ask about a Modelio model or diagram. The skill 0.7.0 needs mlite 0.7.0 or later.
+We tried the skill of 0.2.0 with GitHub Copilot CLI: it made a small model and mended a project with one of the faults below. The skill 0.7.0
 has not been tried with an agent yet. The other folders are the ones these agents document; we have not tried Codex and pi.</p>
 
 <h2 id="known-faults">Known faults</h2>
-<p>What published versions write wrongly into a project. Each fault says its versions; where it says no more, 0.6.0 no longer has it. The first three are in 0.5.0 too, and two of the app alone are named so. <code>mlite check</code> finds many of them: where it does not,
+<p>What published versions write wrongly into a project. Each fault says its versions; where it says no more, 0.7.0 no longer has it. The first is in 0.6.0 too, the next three are in 0.5.0, and two of the app alone are named so. <code>mlite check</code> finds many of them: where it does not,
 the fault says how to see it. <code>mlite open</code> names a project of Modelio 5.4. Run both once on each project you changed with 0.4.0 or earlier, before Modelio saves the project again.</p>
 <ul>
+<li><b>Up to 0.6.0, the app up to 0.13: a save of the app that stopped, and was saved over from elsewhere, leaves half of it.</b> A save of the app can stop between two files, when the disk is full or the page is closed. The browser that stopped says so and can end the save.
+Another browser and <code>mlite save</code> say nothing: the next save there says <i>Saved</i>, and half of the stopped one stays. A new class can be in no package, or a new name in one file and not in another. We stopped a save of 7 files after each of its files:
+the app 0.13 in another browser and mlite 0.6.0 saved into all six. We have not tried earlier versions. <code>mlite check</code> does not find it afterwards; with a good state in Git, <code>mlite diff "path/to/project" --git &lt;commit&gt;</code> shows what is other. To repair it, go back with Git, or to your copy, to the state before that save, and make the
+changes again. Has nobody saved since? Open the project in the browser that stopped, choose <i>Bring them back</i>, and save. 0.7.0 says of its own and of the new app's saves that they stopped (<code>CHK-28</code>), and saves nothing until that is settled.</li>
 <li><b>Up to 0.5.0, the app up to 0.12: a deleted lane can leave steps in no lane.</b> The lane of a BPMN process held a transaction, an ad hoc sub-process, a call activity, a business rule task or a data store, which these versions do not know. The other steps of the lane belong to the
 lane beside it then; these belong to none. So do the rarer complex gateway, data input and data output. We tried 0.4.0, 0.5.0 and the app 0.12. No check names it, and the picture shows nothing: <code>mlite show</code> of such a step has no line <code>lane</code>. To repair it, <code>reparent</code> the step to its lane, or drag it there in the app, and save.
-0.6.0 does not read a data store and the rarer ones: put them into their lane in Modelio.</li>
+0.7.0 does not read a data store and the rarer ones: put them into their lane in Modelio.</li>
 <li><b>Up to 0.5.0, the app up to 0.12: a message added above a state invariant or a gate leaves them behind.</b> All that comes later in the sequence diagram moves down, but the state invariant and the gate stay at their old height. So a state can stand before a message that it came after. We tried 0.1.2, 0.4.0, 0.5.0 and
-the app 0.12. No check names it: look at your sequence diagrams that have a state invariant or a gate. To repair it, <code>move</code> it down to its place with 0.6.0, or drag it in the app, and save.</li>
+the app 0.12. No check names it: look at your sequence diagrams that have a state invariant or a gate. To repair it, <code>move</code> it down to its place with 0.7.0, or drag it in the app, and save.</li>
 <li><b>0.5.0: a copied lifeline can share a document with the first one.</b> <code>clone</code> of a lifeline whose part decomposition has a document attached makes no copy of the document: both have the one, and Modelio may take it from the first. Very rare. No check names it.
-To repair it, <code>delete</code> the copied lifeline and save: the document stays with the first one. Then <code>clone</code> again with 0.6.0.</li>
+To repair it, <code>delete</code> the copied lifeline and save: the document stays with the first one. Then <code>clone</code> again with 0.7.0.</li>
 <li><b>Up to 0.4.0: an information flow from or to what is no element of UML closes its package.</b> A flow that <code>connect</code> made with a document, a lane, a requirement or an ArchiMate element at one end: Modelio says
 <i>Internal Error</i> and does not open the package that holds the flow. <code>mlite check</code> names each (an error <code>CHK-19</code>). To repair it, <code>delete</code> the flow: the package opens again. The app made none.</li>
 <li><b>Up to 0.4.0, the app up to 0.11: a constraint can be lost.</b> It is on the line of a dependency, a usage, a trace, an abstraction or an element realization, or, by the command line only, on a pool or on an ArchiMate project, model, folder or viewpoint. Modelio has no
@@ -170,18 +174,18 @@ associations out of the copy. Where the files do not tell which class is the tru
 <li><b>0.2.0 and 0.3.0: a copied sequence diagram can lose its messages.</b> It happens when one save copies the diagram (<code>clone</code>, also of a package that holds one)
 and also hides or deletes something on the copy, or adds a lifeline to it. The copy then shows its lifelines without messages and without bars. The messages are still in the model, and the first
 diagram is not touched. The app 0.10 has the fault too. No check names it: look at each copied sequence diagram. To repair it, <code>delete</code> the copy, <code>clone</code> the first one again and
-repeat your change; with 0.6.0 one save does all three. To keep the copy, <code>delete</code> each message and <code>connect</code> it again.</li>
+repeat your change; with 0.7.0 one save does all three. To keep the copy, <code>delete</code> each message and <code>connect</code> it again.</li>
 <li><b>0.2.0 and 0.3.0: after a save that was stopped, the message gave the wrong advice.</b> It said to delete the file <code>stamp.dat.mlite-new</code>. Then Modelio may go on showing the model as it was
 before that save. The app up to 0.10 can leave a project in the same state, when a save stops half way, for example on a full disk, and the next one says <i>Nothing to save</i>. No check names it: Modelio does not
-show a change that <code>mlite show</code> does. To repair it, make any small change with 0.6.0 and save: Modelio then reads the files again.</li>
+show a change that <code>mlite show</code> does. To repair it, make any small change with 0.7.0 and save: Modelio then reads the files again.</li>
 <li><b>0.1.0 to 0.2.0: a diagram opens empty in Modelio when a note stands inside a class's box.</b> A white page, no box, no line, no message: a
 <code>show</code> with a <code>parent</code> put the note there. Inside a package's box only the note is missing, and Modelio's next save takes its box off. The notes stay in the model, and so does all
 the rest. In other boxes (a component, an interface, a node) we have not tried it; an ArchiMate element and a region may hold a note. <code>mlite check</code> names each such note (<code>CHK-23</code>).
 To repair it, save the command at the end of that message as it stands: the diagram opens again. Then <code>show</code> the note without <code>parent</code> and save again.
-0.6.0 refuses to show a note inside such a box.</li>
+0.7.0 refuses to show a note inside such a box.</li>
 <li><b>0.1.1 to 0.2.0: an action with an input pin opens in Modelio in the wrong place.</b> In an activity diagram, an action without a size that has an input pin
 opens moved to the right, or lower, and cut off; a call action only moved. Nothing is lost. The app has the fault too, up to its version 0.9. No check names it: look at your activity diagrams. It stands right after
-Modelio saves the diagram, but not a call action. To repair it, <code>move</code> the action a little with 0.6.0 and save, before or after Modelio saved it. 0.2.0 refuses to move an action with pins.</li>
+Modelio saves the diagram, but not a call action. To repair it, <code>move</code> the action a little with 0.7.0 and save, before or after Modelio saved it. 0.2.0 refuses to move an action with pins.</li>
 <li><b>0.1.1 and 0.1.2: do not move or copy elements between fragments.</b> In a project with several fragments, <code>reparent</code>
 or <code>clone</code> into another fragment leaves the element's file in the folder of its old fragment, where Modelio may not find it. Inside one fragment both
 work. <code>mlite check</code> names each such element (<code>CHK-16</code>). To repair it, <code>reparent</code> it back to an
