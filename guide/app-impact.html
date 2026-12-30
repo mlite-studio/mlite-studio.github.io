@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
 <title>See what is linked to an element, in the app · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -47,6 +47,16 @@ When there are many, not every name has room: zoom in, or point at a dot. The ap
 <li><b>Diagrams that show it</b>: the diagrams you may have to look at. Double click one to open it.</li>
 </ul>
 <p>Each kind of link has its rule: a toy is a present, so a toy is hit when presents change, and not the other way round. The same as a text: <a href="cli-impact.html">on the command line</a>.</p>
+<h2 id="6-across-to-sysml-v2-and-back">6. Across to SysML v2, and back</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="508" poster="img/sysmlv2-impact.jpg" aria-label="A part of a robot in SysML v2 is asked what is linked to it; the software that runs on it stands at its right, and what uses that; a double click asks the same of the software; then a table shows which parts and requirements are linked and which are not"><source src="img/sysmlv2-impact.mp4" type="video/mp4"></video><figcaption>Film: A part of a robot in SysML v2 is asked what is linked to it; the software that runs on it stands at its right, and what uses that; a double click asks the same of the software; then a table shows which parts and requirements are linked and which are not.</figcaption></figure>
+<p>Has your project <a href="app-sysmlv2.html#link-it-to-the-rest-of-the-model">links to SysML v2 elements</a>? Then the picture goes on over them. Ask about a part of the text, and you see the component that is allocated to it, and what uses that component. Ask about the component, and you see what the part needs.
+Each card says why, in the words of the text: <i>is a</i>, <i>is made of</i>, <i>satisfies</i>.</p>
+<p><b>Which elements have no link yet?</b> Open the menu with three dots, then <b>Linked to SysML v2...</b> Choose a kind, such as <i>Requirement</i> or <i>PartDefinition</i>: each element has its links beside it, or <i>not linked</i>.</p>
+<ul>
+<li>Links that are not sure stand on top. Click one to say who is meant.</li>
+<li><b>Only those not linked</b> leaves what is still to do.</li>
+<li>Do you need it in a spreadsheet? The <a href="cli-links.html#4-see-what-is-linked-and-what-is-not">command line</a> writes it.</li>
+</ul>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b>Hits nothing</b>: nothing depends on this element, or only in doubt. For a package, ask about what is in it.</li>
@@ -55,7 +65,7 @@ When there are many, not every name has room: zoom in, or point at a dot. The ap
 <li><b>A type is missing</b>: an exchange file (<code>.json</code>) written by mlite 0.2.0 or before does not say which class an attribute has as its type. Save it again from the project, or open the project folder.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-phone.html">← Read a model on a phone</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-edit.html">Change a diagram →</a></span></nav>
-<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

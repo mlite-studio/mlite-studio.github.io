@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
 <title>Write the model as a document · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -38,6 +38,7 @@ mlite doc santas-workshop --depth 1 -o short-doc</code></pre>
 <p><code>--from</code> takes one element and what is below it, <code>--kind</code> only elements and diagrams of these kinds, and <code>--depth</code> opens so many levels of packages and names the rest.</p>
 <h2 id="what-is-in-it">What is in it</h2>
 <ul>
+<li>A <a href="cli-links.html">link to a SysML v2 element</a> names that element and its file, and the element names the link too.</li>
 <li>A chapter for each package, in the order of the model: its description, its diagrams, then its elements.</li>
 <li>An element with a lot to say has a heading: a class its attributes and operations, a component its ports and parts, a process, an activity or a state
 machine its steps in the order they happen, a sequence its messages from the top down: what stands in a frame (<i>alt</i>, <i>opt</i>, <i>loop</i>, <i>par</i>) under its
@@ -49,7 +50,7 @@ condition, and the other sequences it refers to by name. Lifelines, lanes and da
 <p>So the text is as good as the descriptions in the model. Where a page is thin, write a note: <a href="cli-change.html">change a model</a>.</p>
 <p>What is not in it: program code that a generator keeps in notes, stereotypes' own definitions, elements of other projects.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-compare.html">← See what changed</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-zip.html">Send the whole project as a .zip, from the command line →</a></span></nav>
-<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

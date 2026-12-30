@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
 <title>Every command · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -33,6 +33,8 @@
 <tr><td data-head="Command"><code>mlite joins &lt;kind&gt; &lt;kind&gt;</code></td><td data-head="What it does">say which ArchiMate relationships may join two kinds of element, such as <code>Goal</code> and <code>Driver</code></td><td data-head="Main options"></td></tr>
 <tr><td data-head="Command"><code>mlite layout &lt;project&gt; &lt;diagram&gt;</code></td><td data-head="What it does">propose places for the boxes; print them as changes</td><td data-head="Main options"><code>--place &lt;ID&gt;,&lt;ID&gt;</code>, <code>--only &lt;ID&gt;,&lt;ID&gt;</code>, <code>--container &lt;ID&gt;</code>, <code>--spacing 40</code>, <code>-o &lt;file&gt;</code></td></tr>
 <tr><td data-head="Command"><code>mlite save &lt;project&gt; --apply &lt;file&gt;</code></td><td data-head="What it does">write changes into the project</td><td data-head="Main options"><code>--partial</code>: leave out what cannot be written</td></tr>
+<tr><td data-head="Command"><code>mlite link &lt;project&gt; &lt;from&gt; --refine &lt;to&gt;</code></td><td data-head="What it does">link an element of the model and one of the SysML v2 texts (<a href="cli-links.html">link SysML v2</a>)</td><td data-head="Main options"><code>--trace</code>, <code>--refine</code>, <code>--satisfy</code>, <code>--allocate</code>; <code>--is</code>: who a stand-in is</td></tr>
+<tr><td data-head="Command"><code>mlite links &lt;project&gt;</code></td><td data-head="What it does">every link to a SysML v2 element</td><td data-head="Main options"><code>--table</code>: what is linked and what is not, with <code>--kind K,...</code>, <code>--unlinked</code>, <code>--csv</code></td></tr>
 <tr><td data-head="Command"><code>mlite new &lt;folder&gt;</code></td><td data-head="What it does">make an empty project</td><td data-head="Main options"><code>--name &lt;name&gt;</code>, <code>--archimate</code></td></tr>
 <tr><td data-head="Command"><code>mlite import &lt;project&gt; --facts &lt;file&gt;</code></td><td data-head="What it does">turn a list of code parts into changes</td><td data-head="Main options"><code>--diagram &lt;name&gt;</code>, <code>--into &lt;element&gt;</code>, <code>--as package</code>, <code>-o &lt;file&gt;</code></td></tr>
 <tr><td data-head="Command"><code>mlite pack &lt;project&gt; -o &lt;file&gt;</code></td><td data-head="What it does">make one web page with the model</td><td data-head="Main options"><code>--tour</code>, <code>--title</code>, <code>--subtitle</code>, <code>--app &lt;file&gt;</code></td></tr>
@@ -79,7 +81,7 @@ message names the one you probably meant: <code>unknown command "resize"; did yo
 diagram, and more. They need the program <code>jq</code>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-agent.html">← Use an AI agent</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-saved.html">What the command line can save →</a></span></nav>
-<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

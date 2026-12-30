@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
 <title>What the command line can save · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -88,7 +88,7 @@ Give them another type, then delete the class: one save does both (up to 0.3.0, 
 To change it, open it once in Modelio 6.2, which brings it to its own format. Keep a copy first.</li>
 <li><b><code>nothing written: read back before it was put in place</code></b>: mlite reads the new files again before it writes them, and one of them did not say what it
 should. This is a fault of mlite, not yours. Your project stays as it was. Please send us the whole message, the answer of <code>mlite --version</code> and your file of changes.</li>
-<li><b><code>a save was stopped before its end</code></b>: mlite was stopped while it saved, so some files may be new and others old. Look with <code>git status</code> and
+<li><b><code>a save was stopped before its end</code></b>: mlite or the app was stopped while it saved, so some files may be new and others old. <code>mlite check</code> says it too, as <code>CHK-28</code>. Was it the app? Open the project in the same browser and save: that ends it. Else look with <code>git status</code> and
 <code>mlite check</code>. Go back with Git if you want. Then rename the file <code>stamp.dat.mlite-new</code> that the message names to <code>stamp.dat</code>, in place of the old one:
 this tells Modelio to read the files again. The message also names other files the save left, with names that end in <code>.mlite-new</code>: delete these. The same message comes when two saves run at once: wait for the first, then save again.</li>
 <li><b><code>the project changed since it was read, by another save</code></b>: another save ended while mlite worked on yours. Nothing of yours was saved. Run the command again.</li>
@@ -97,7 +97,7 @@ this tells Modelio to read the files again. The message also names other files t
 in <code>.mlite-new</code>. Give that file its old name again, or go back with Git.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-commands.html">← Every command</a></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

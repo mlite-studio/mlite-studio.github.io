@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
 <title>Save, and go back to Modelio · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -67,12 +67,12 @@ and close the project once in Modelio, or delete the file <code>.runtime/lock.da
 <li><b>"The folder ... is not empty"</b>: a new project and Save as need an empty folder. Nothing was written. Choose another one, or make one.</li>
 <li><b>Save as is grey in the menu</b>: a shared page and an exchange file hold only the model, not its settings and documents, and a <code>.zip</code> is only read. Open the project's folder.</li>
 <li><b>Save says that a file changed on the disk</b>: another program changed the project after you opened it, or saved into it, in any file. Nothing was written. Open the folder again and make your changes again.</li>
-<li><b>"mlite saves only into format 3, Modelio 6.2's"</b>: an older Modelio made this project (or a newer one). You can look at it and export it. To save, open it once in
-Modelio 6.2, which brings it to its own format. Keep a copy first. Then open the folder here again.</li>
+<li><b>"mlite saves only into format 3, Modelio 6.2's"</b>: an older Modelio made this project (or a newer one). You can look at it and export it. To save, open it once in Modelio 6.2, which brings it to its own format. Keep a copy first. Then open the folder here again.</li>
 <li><b>"Not saved: nothing written: read back before it was put in place"</b>: the app reads the new files again before it writes them, and one of them did not say
 what it should. This is a fault of mlite, not yours. Your project stays as it was. Please send us the message and what you changed.</li>
 <li><b>"Not saved" and a number of files written</b>: the save stopped in the middle, and some files are new and others old. Look at the reason, for example a full disk, then save again, before you close the page: the save goes on where it stopped. If a file changed on the disk, open the folder again first: the app did not write over that file. Did this happen in the app 0.11 or earlier, and you saved again there? Then <a href="https://mlite-studio.github.io/cli/#known-faults">check your files</a>.</li>
-<li><b>"The last save of this project stopped before its end"</b>, when you open a project: it is shown as before that save. <b>Bring them back</b>, then Save: the save is finished. Without your changes, Save puts the files back.</li>
+<li><b>"The last save of this project stopped before its end"</b>, when you open a project: it is shown as before that save. <b>Bring them back</b>, then Save: the save is finished. Without your changes, Save puts the files back. SysML v2 texts that were written already stay as they are.</li>
+<li><b>"A save into this project stopped before its end, or is still running, in another browser or another program"</b>, when you open a project: some files may be new and others old, and the app saves nothing here until that is settled. Open the project in the browser you saved it from, and save there. If you cannot, go back to a whole project, with Git or from a copy. Then delete the file <code>stamp.dat.mlite-new</code> that the line names, and open the project again.</li>
 <li><b>"... and somebody wrote into the project since"</b>: some files hold your changes, others may not. Go back to a whole project, with Git or from a copy, and open the folder again.</li>
 <li><b>Two tabs with the same project</b>: they save one after the other. The second is refused when the first one saved: open the folder again there.</li>
 <li><b>"... changes not saved yet"</b>: the rest is saved, these are not. The red dot stays, and they are gone when you close the page. The words between the
@@ -90,7 +90,7 @@ Undo these changes and save again. <a href="app-limits.html">Known cases</a>.</l
 does not have that any more, so the app asks first. Get the newer one at <a href="https://mlite-studio.github.io">https://mlite-studio.github.io</a>, or load that page again.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="kinds.html">← Kinds of diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-compare.html">Compare two versions of a model, in the app →</a></span></nav>
-<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

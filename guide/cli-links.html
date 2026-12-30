@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<title>Link SysML v2 to the rest of a model · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
+<h1 id="link-sysml-v2-to-the-rest-of-a-model">Link SysML v2 to the rest of a model</h1>
+<p><b>What you get:</b> a link between an element of your UML or ArchiMate model and an element of your SysML v2 texts, which Modelio opens, shows and saves too.</p>
+<p><b>Before you start:</b> <a href="install.html">install mlite</a>, and be in the folder that holds <code>santas-workshop</code>. Close the project in Modelio. This needs mlite 0.7.0 or newer.</p>
+<h2 id="1-have-a-text">1. Have a text</h2>
+<p>SysML v2 texts stand in the folder <code>sysml</code> of the project (<a href="app-sysmlv2.html">the app writes them too</a>). Save this one as <code>santas-workshop/sysml/robot.sysml</code>:</p>
+<pre class="out"><code>package Robot {
+    part def Reader { attribute speed; }
+    requirement def Night { doc /* Every letter is read in one night. */ }
+}</code></pre>
+<h2 id="2-make-a-link">2. Make a link</h2>
+<pre><code>mlite link santas-workshop "Santas Workshop/Santa's Workshop/Workshop software/Letter scanner" --allocate Robot::Reader</code></pre>
+<p>It reads like a sentence: the letter scanner, a component, is allocated to the reader, a part. The first name is a path in the model, as <a href="cli-look.html">everywhere</a>; the second is a name in the texts, with <code>::</code> between its parts. It goes the other way too:</p>
+<pre><code>mlite link santas-workshop Robot::Night --trace "Santas Workshop/Santa's Workshop/Letters and presents/Letter"</code></pre>
+<div class="wide"><table>
+<thead><tr><th>Kind</th><th>Say it when</th></tr></thead>
+<tbody>
+<tr><td data-head="Kind"><code>--trace</code></td><td data-head="Say it when">the first has to do with the second, and you want to find it again</td></tr>
+<tr><td data-head="Kind"><code>--refine</code></td><td data-head="Say it when">the first says in more detail what the second says</td></tr>
+<tr><td data-head="Kind"><code>--satisfy</code></td><td data-head="Say it when">the first meets the requirement that is the second</td></tr>
+<tr><td data-head="Kind"><code>--allocate</code></td><td data-head="Say it when">the first is carried out, or carried, by the second: software by a computer</td></tr>
+</tbody>
+</table></div>
+<p>Has the model an element of the same name? Then mlite asks which one you mean: write <code>sysml:</code> before the one in the texts.</p>
+<h2 id="3-see-all-links">3. See all links</h2>
+<pre><code>mlite links santas-workshop</code></pre>
+<pre class="out"><code>…
+allocate Santas Workshop/Santa's Workshop/Workshop software/Letter scanner -&gt; sysml:Robot::Reader  …
+…</code></pre>
+<p>The last word of a line is the link's ID. To delete a link, <a href="cli-change.html">save</a> <code>{"cmd": "delete", "id": "&lt;that ID&gt;"}</code>.</p>
+<h2 id="4-see-what-is-linked-and-what-is-not">4. See what is linked, and what is not</h2>
+<pre><code>mlite links santas-workshop --kind Component,PartDefinition</code></pre>
+<pre class="out"><code>…
+| Side | Kind | All | Linked | Not linked |
+|---|---|--:|--:|--:|
+| UML and ArchiMate | Component | 6 | 1 | 5 |
+| SysML v2 | PartDefinition | 1 | 1 | 0 |
+…
+| Santas Workshop/Santa's Workshop/Workshop software/Chimney finder | no |
+| Santas Workshop/Santa's Workshop/Workshop software/Letter scanner | is allocated to Robot::Reader (sysml/robot.sysml) |
+…</code></pre>
+<ul>
+<li><code>--table</code> alone counts every kind. <code>--unlinked</code> shows only the elements without a link.</li>
+<li>It is Markdown. <code>--csv</code> makes a table for a spreadsheet, and <code>-o links.csv</code> writes it into a file.</li>
+<li>Links that are not sure stand on top.</li>
+</ul>
+<p><code>mlite doc</code> <a href="cli-document.html">names the links in the document</a>, and <a href="cli-impact.html#4-go-across-to-sysml-v2-and-back"><code>mlite impact</code></a> follows them:</p>
+<pre><code>mlite impact santas-workshop Robot::Reader</code></pre>
+<h2 id="what-modelio-shows">What Modelio shows</h2>
+<p>Modelio does not know SysML v2. So mlite makes a <b>stand-in</b>: a class with the name of the element, in the package <code>SysML v2 elements</code>, with a small green picture. The links end at it. Your colleague sees in its description what it stands for.
+Put it on a class diagram or an ArchiMate view like any class. Leave the four lines from <code>mlite-record:</code> on as they are: they say which element it is. Your own words may stand before or after them, or in a note of their own: mlite does not touch them.</p>
+<p>Commit both together in Git: the texts, where each linked element now has an ID, and Modelio's files.</p>
+<h2 id="if-it-does-not-work">If it does not work</h2>
+<ul>
+<li><b><code>CHK-27 ... is not sure</code></b>, from <code>mlite links</code> or <code>mlite check</code>: outside mlite, somebody renamed or moved the element or a package around it, deleted it, or copied it with its ID. A copy looks the same as a move, so mlite asks: the message has both names. The link is still there, but <code>mlite impact</code> does not follow it. What you rename in the app keeps its links, and so does an element moved to another file in a package of the same name. Say who is meant:
+<pre><code>mlite link santas-workshop Robot::Reader --is Robot::Night</code></pre>
+<p>First the name that the stand-in had, then the element that it stands for from now on. Is it the same element, moved? Then that is its new name. Is the element gone for good? Delete the link.</p></li>
+<li><b><code>say it there</code></b>: both elements are in the SysML v2 texts. SysML v2 has its own words for this: write <code>satisfy</code>, <code>:&gt;</code> or <code>allocate</code> in the text.</li>
+<li><b><code>the project has no module of its own</code></b>: open the project once in Modelio, which makes one.</li>
+<li><b><code>CHK-27 ... stands for the same SysML v2 element as ...</code></b>: the class was copied, in Modelio perhaps. The links of both count. To keep one, link it to what the other is linked to, and delete the other.</li>
+</ul>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-layout.html">← Place boxes and highlight a group</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-check.html">Check a model →</a></span></nav>
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

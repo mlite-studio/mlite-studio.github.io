@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.13, command line 0.6.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
 <title>See what a change would hit · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -57,6 +57,13 @@ mlite impact santas-workshop 762a13c2-9276-4e4d-9b47-963de904ba0e --doubtful</co
 <li><code>--doubtful</code> follows the links that do not say who needs whom: an ArchiMate association, or a requirement when the component that satisfies it changes.</li>
 <li><code>--json</code> prints the same for a program, with a size for each element: how much depends on it. With <code>--way both</code> it has a part <code>needs</code> and a part <code>hit</code>.</li>
 </ul>
+<h2 id="4-go-across-to-sysml-v2-and-back">4. Go across to SysML v2, and back</h2>
+<p>Has your project <a href="cli-links.html">links to SysML v2 elements</a>? Then the answer goes on over them, both ways. With the link made there, <code>mlite impact santas-workshop Robot::Reader</code> says, among others:</p>
+<ul>
+<li><code>Component "Letter scanner" is allocated to Reader</code></li>
+<li><code>Artifact "letter-scanner.jar" is built from Letter scanner, which is allocated to Reader</code></li>
+</ul>
+<p>Behind an element of a text stands its file.</p>
 <p>What only comes next, like the next task of a process, has a list of its own and does not count as hit.
 Each kind of link has its own rule.</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
@@ -66,7 +73,7 @@ Each kind of link has its own rule.</p>
 <li><b>A type is missing</b>: an exchange file (<code>.json</code>) written by mlite 0.2.0 or before does not say which class an attribute has as its type. Export it again, or ask the project folder.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-pictures.html">← Draw every diagram, as SVG or PNG</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-change.html">Change a model and save it →</a></span></nav>
-<footer class="note">For the app 0.13, the command line 0.6.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>
