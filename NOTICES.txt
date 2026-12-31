@@ -2693,8 +2693,8 @@ Eclipse Public License 2.0: anybody can get them, free of charge, at the
 address above. You may use, copy, change and pass them on under that licence,
 and nothing in the terms of mlite studio limits this. They come without any
 warranty, from their authors or from anybody else (sections 5 and 6 of the
-licence). A page that somebody made with mlite ("Share as a page") does not
-hold them.
+licence). A page that somebody made with mlite ("Share as a page", mlite pack)
+holds them, and this notice, when its project has SysML v2 texts; else not.
 
 Copyright © 2019-2021 California Institute of Technology (Jet Propulsion Laboratory)
 Copyright © 2019-2026 DEKonsult
