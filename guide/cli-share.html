@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Share a page with a tour · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -15,7 +15,7 @@ model step by step. They need no Modelio, no installation and no network.</p>
 <p class="picture"><a href="img/tour-stop.png"><img src="img/tour-stop.png" alt="A shared page: the card of a tour on the right says what the marked box on the diagram is" width="760" height="475" loading="lazy"></a></p>
 <p>In the app, <a href="app-share.html"><b>Share as a page...</b></a> in the menu makes the same page.</p>
 <p><b>Before you start:</b> <a href="install.html">install mlite</a>, version 0.2.0 or newer. Keep the file <code>mlite-app.html</code> from the download in the
-same folder as <code>mlite</code>. Be in the folder that holds <code>santas-workshop</code>.</p>
+same folder as <code>mlite</code>, and <code>mlite-app-sysmlv2.html</code> too if your project has <a href="app-sysmlv2.html">SysML v2 texts</a>: they go into the page then, about 1 MB more. Be in the folder that holds <code>santas-workshop</code>.</p>
 <blockquote><p><b>The whole model is in the page</b>, not only what the tour shows. Whoever has the file can read all of it. Look at
 what the model holds before you send it.</p></blockquote>
 <h2 id="1-make-a-page">1. Make a page</h2>
@@ -38,7 +38,7 @@ what the model holds before you send it.</p></blockquote>
   ]
 }</code></pre>
 <p>Each stop opens a <code>diagram</code> and marks one <code>element</code> on it. Both are IDs: <code>mlite find santas-workshop --diagram &lt;ID&gt;</code> lists
-what a diagram shows, with the IDs. Keep titles and texts short.</p>
+what a diagram shows, with the IDs. A step on a SysML v2 diagram has names in place of IDs: make it in the app. Keep titles and texts short.</p>
 <h2 id="3-make-the-page-again">3. Make the page again</h2>
 <pre><code>mlite pack santas-workshop --tour coal --tour visit --title "Santa's workshop" -o workshop.html</code></pre>
 <p>With several tours, the page opens on the first and offers the others.</p>
@@ -72,7 +72,7 @@ with a tour, the tour waits: <b>Take the tour</b> starts it. The link holds the 
 <li><b>A warning about a home folder</b>: a text in your model names a folder of your computer. Look at the file it names before you share.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-zip.html">← Send the whole project as a .zip, from the command line</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-agent.html">Use an AI agent →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

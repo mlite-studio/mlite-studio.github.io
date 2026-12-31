@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Write a model in SysML v2 · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -35,6 +35,8 @@ part def Battery;</code></pre>
 <li>Click <b>Flow</b> in the same way, for what goes from one to the other. Both ports must have it: an attribute or an item of the same name.</li>
 </ol>
 <p>For a diagram with a name of your own, right-click a package or a part in the tree, then <b>Create view</b>.</p>
+<h2 id="see-what-it-does">See what it does</h2>
+<p>mlite also draws the states of a thing and the steps of an action, and messages in the order of time, with a palette for each: <a href="app-sysmlv2-behaviour.html">States, actions and messages in SysML v2</a>.</p>
 <h2 id="link-it-to-the-rest-of-the-model">Link it to the rest of the model</h2>
 <p>Say which component refines a part, or which part satisfies a requirement. The other end is in your UML or ArchiMate model.</p>
 <figure><video controls muted loop playsinline preload="none" width="960" height="452" poster="img/sysmlv2-links.jpg" aria-label="A component is linked to a part of a robot in SysML v2, the link is seen from both ends, the part is put on a class diagram, and a new name goes along"><source src="img/sysmlv2-links.mp4" type="video/mp4"></video><figcaption>Film: A component is linked to a part of a robot in SysML v2, the link is seen from both ends, the part is put on a class diagram, and a new name goes along.</figcaption></figure>
@@ -45,22 +47,13 @@ part def Battery;</code></pre>
 </ol>
 <ul>
 <li><b>To follow a link</b>, click the name in Traceability. <b>To take it off</b>, click the cross beside it.</li>
-<li><b>On a diagram:</b> drag an element of the text from the tree to a class diagram or an ArchiMate view. It is a box there, with its links as lines. Double-click the box to go to the element.</li>
+<li><b>On a diagram:</b> drag an element of the text from the tree to a class diagram or an ArchiMate view. It is a box there, with its links as lines and the last part of its name; hold the mouse over it to see the whole name. Double-click the box to go to the element.</li>
 <li><b>A new name goes along.</b> Before you delete an element that has links, mlite names them. If you delete it all the same, the links stay, and the checks name them: click the end marked <i>(not sure)</i>, then say who is meant. The same after a rename, a move or a copy in another program: if it is the element you meant, click <b>Yes, the same</b>.</li>
 <li><b>In Modelio</b> the element is a class in the package <code>SysML v2 elements</code>, made by mlite with the first link. The app does not show that package. To see it: the menu with three dots, then <b>Show SysML v2 stand-ins</b>.</li>
 </ul>
 <p><b>What does a change of a part hit in the rest of the model? Which requirements are not linked yet?</b> <a href="app-impact.html#6-across-to-sysml-v2-and-back">See what is linked to an element</a>. The command line makes the same links: <a href="cli-links.html"><code>mlite link</code></a>.</p>
 <h2 id="your-own-keywords">Your own keywords</h2>
-<p>In SysML v2 you can make words of your own, such as <code>#gadget</code>, in a small library of your team. mlite reads them and shows them.</p>
-<figure><video controls muted loop playsinline preload="none" width="960" height="525" poster="img/sysmlv2-keywords.jpg" aria-label="A kitchen written with keywords of its own: they stand above the names on the boxes, on the lines and in the tree; a click shows the values"><source src="img/sysmlv2-keywords.mp4" type="video/mp4"></video><figcaption>Film: A kitchen written with keywords of its own: they stand above the names on the boxes, on the lines and in the tree; a click shows the values.</figcaption></figure>
-<ul>
-<li><b>On a box</b> the keyword stands above the name, as you wrote it: <code>«#gadget part»</code>. A line has it too.</li>
-<li><b>Values that you add with <code>@</code></b> are in a part of the box called <i>metadata</i>. Long ones are cut there: click the box, and the right side has them whole.</li>
-<li><b>A part with a keyword is known by it.</b> If the keyword gives a type, the part has what the type has, and names in it are found.</li>
-<li><b>Your edits leave them alone.</b> Move or rename a box, and each keyword stays as you wrote it.</li>
-</ul>
-<figure><video controls muted loop playsinline preload="none" width="960" height="525" poster="img/sysmlv2-own.jpg" aria-label="A keyword put on, its values filled in, and a new part drawn with it"><source src="img/sysmlv2-own.mp4" type="video/mp4"></video><figcaption>Film: A keyword put on, its values filled in, and a new part drawn with it.</figcaption></figure>
-<p><b>Put one on:</b> click the box, type the keyword at <i>Keywords</i> on the right, or choose it there; the cross takes it off. Fill in its values below. The palette has your keywords too, a group for each library. To make a new keyword, write it in the text.</p>
+<p>In SysML v2 you can make words of your own, such as <code>#gadget</code>, in a small library of your team, with icons. mlite shows them, and you put them on with the mouse: <a href="app-sysmlv2-keywords.html">Your own keywords in SysML v2</a>.</p>
 <h2 id="an-example-to-open">An example to open</h2>
 <ol>
 <li>Download <a href="robo-santa.zip">robo-santa.zip</a>: a robot that runs on cookies, in seven short files.</li>
@@ -71,7 +64,7 @@ part def Battery;</code></pre>
 <ul>
 <li><b>The text is the model.</b> You can change the files with any text editor. Save in the app first, and open the folder again afterwards.</li>
 <li><b>A new name goes everywhere.</b> Rename an element in the tree or on the right: every file that names it follows, in one step that you can undo.</li>
-<li><b>Where your boxes stand</b> is kept in small files beside the text (<code>.places.json</code>). A box you moved gets an ID in the text, so that it keeps its place when you rename it.</li>
+<li><b>Where your boxes stand</b> is kept in small files beside the text (<code>.places.json</code>). A box you moved gets an ID in the text, so that it keeps its place when you rename it. mlite places the other boxes, and they stay where they are while you edit. When you open the project again, mlite lays them out anew from the text and those files. <b>Tidy</b> gives up all places you chose and lays the whole diagram out, and <i>Place automatically</i> in the menu of a box gives up its own. One Undo brings them back.</li>
 <li><b>Under a diagram, a line says what it does not show.</b> Nothing is left out in silence.</li>
 <li><b>The standard library</b> of SysML v2, with its quantities and units, is in the app: <code>ISQ::MassValue</code> and <code>SI::kg</code> are known. It is the work of others, under a licence of its own: <b>About mlite studio</b>, in the menu with
 three dots, says whose and which. Do you need another version of it? Put its folder <code>sysml.library</code> into your project: the app then takes that one.</li>
@@ -80,11 +73,11 @@ three dots, says whose and which. Do you need another version of it? Put its fol
 <h2 id="what-is-not-there-yet">What is not there yet</h2>
 <ul>
 <li><b>Typing the text in the app:</b> use a text editor. It is not planned here.</li>
-<li><b>More kinds of diagram:</b> there are two, the General view and the Interconnection view. Actions, states and use cases in a text are read and stand in the tree, and no diagram shows their steps.</li>
-<li><b>Making items, actions, states and interfaces:</b> write them in the text.</li>
+<li><b>More kinds of diagram:</b> there are five, the General view, the Interconnection view, the State transition view, the Action flow view and the Sequence view. A library of yours can make <a href="app-sysmlv2-keywords.html#make-a-diagram-for-them">kinds of its own</a> from these five. No diagram shows who does which action.</li>
+<li><b>Making interfaces:</b> write them in the text.</li>
 <li><b>Pulling a line to another end, moving an element to another owner, colours:</b> delete the line and draw it again; do the others in the text.</li>
-<li><b>Outside the app:</b> a <a href="app-share.html">shared page</a>, a <a href="app-document.html">document</a>, a <a href="app-tours.html">tour</a> and a <a href="app-compare.html">comparison</a> show Modelio's model alone. The <a href="app-zip.html"><code>.zip</code></a> of the project holds both.
-<a href="vscode.html">VS Code</a> does not show SysML v2. The command line draws none of it: it <a href="cli-links.html">makes links and lists them</a>.</li>
+<li><b>Outside the app:</b> a <a href="app-document.html">document</a> and a <a href="app-compare.html">comparison</a> show Modelio's model alone. A <a href="app-tours.html">tour</a> and a <a href="app-share.html">shared page</a> show SysML v2 too. The <a href="app-zip.html"><code>.zip</code></a> of the project holds both.
+<a href="vscode.html">VS Code</a> does not show SysML v2. The command line draws none of it: it <a href="cli-links.html">makes links and lists them</a>, <a href="cli-check.html">checks the texts</a>, puts them into a <a href="cli-share.html">page to send</a> and <a href="cli-commands.html#from-sysml-to-sysml-v2">writes SysML as SysML v2</a>.</li>
 </ul>
 <p>It is a first version. mlite does not tell you every mistake in a text; for that, use a tool of the language's own makers.</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
@@ -93,8 +86,8 @@ three dots, says whose and which. Do you need another version of it? Put its fol
 <li><b>A line is not drawn</b>: a name in the text is not found, or could mean two things. The checks at the bottom right name the file and the line.</li>
 <li><b>"Which of these is it?"</b> or another question when you open a project: somebody copied or renamed an element in the text. Your answer says which box keeps its place.</li>
 </ul>
-<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysml.html">← Make and change SysML diagrams</a></span><a href="index.html">All pages</a><span><a rel="next" href="kinds.html">Kinds of diagram →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysml.html">← Make and change SysML diagrams</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysmlv2-behaviour.html">States, actions and messages in SysML v2 →</a></span></nav>
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

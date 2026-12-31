@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<title>Your own keywords in SysML v2 · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="your-own-keywords-in-sysml-v2">Your own keywords in SysML v2</h1>
+<p><b>What you get:</b> words of your own on the parts of a <a href="app-sysmlv2.html">SysML v2</a> model, such as <code>#gadget</code>, with values and icons, from a small library of your team.</p>
+<p><b>Before you start:</b> open a project that has a SysML v2 part (<a href="app-sysmlv2.html#begin">how</a>). To make a new keyword, write it in the text, with any text editor.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="525" poster="img/sysmlv2-keywords.jpg" aria-label="A kitchen written with keywords of its own: they stand above the names on the boxes, on the lines and in the tree; a click shows the values"><source src="img/sysmlv2-keywords.mp4" type="video/mp4"></video><figcaption>Film: A kitchen written with keywords of its own: they stand above the names on the boxes, on the lines and in the tree; a click shows the values.</figcaption></figure>
+<h2 id="what-you-see">What you see</h2>
+<ul>
+<li><b>On a box</b> the keyword stands above the name, as you wrote it: <code>«#gadget part»</code>. A line has it too.</li>
+<li><b>Values that you add with <code>@</code></b> are in a part of the box called <i>metadata</i>. Long ones are cut there: click the box, and the right side has them whole.</li>
+<li><b>A part with a keyword is known by it.</b> If the keyword gives a type, the part has what the type has, and names in it are found.</li>
+<li><b>Your edits leave them alone.</b> Move or rename a box, and each keyword stays as you wrote it.</li>
+</ul>
+<h2 id="put-one-on">Put one on</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="525" poster="img/sysmlv2-own.jpg" aria-label="A keyword put on, its values filled in, and a new part drawn with it"><source src="img/sysmlv2-own.mp4" type="video/mp4"></video><figcaption>Film: A keyword put on, its values filled in, and a new part drawn with it.</figcaption></figure>
+<p>Click the box, type the keyword at <i>Keywords</i> on the right, or choose it there; the cross takes it off. Fill in its values below. The palette has your keywords too, a group for each library.</p>
+<h2 id="give-it-an-icon">Give it an icon</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="525" poster="img/sysmlv2-icons.jpg" aria-label="The keywords of a kitchen have icons: on the boxes, in the tree and in the palette. A new part gets its own at once"><source src="img/sysmlv2-icons.mp4" type="video/mp4"></video><figcaption>Film: The keywords of a kitchen have icons: on the boxes, in the tree and in the palette. A new part gets its own at once.</figcaption></figure>
+<p>Put the picture into your project, beside the text that defines the keyword, for example <code>sysml/gadgets/icons/gadget.svg</code>. Name it there, on the keyword:</p>
+<p>private import ImageMetadata::Icon;</p>
+<p>metadata def &lt;gadget&gt; GadgetUse :&gt; SemanticMetadata {
+@Icon { smallImage { location = "icons/gadget.svg"; type = "image/svg+xml"; } }
+}</p>
+<ul>
+<li><b>The path</b> starts at the folder of that text and stays inside <code>sysml/</code>. A picture from the net is not taken.</li>
+<li><b>SVG or PNG</b>, up to 32 KB; a PNG up to 512 pixels wide or high.</li>
+<li><b>Two keywords on one element:</b> the first one that has an icon gives it.</li>
+<li><b>An SVG must be a plain drawing.</b> With a script, an animation, a link to a file or a page inside, mlite does not show it. Save it as "plain SVG" in your drawing program.</li>
+<li><b>No icon on the box?</b> Click <b>More</b> in the line under the diagram: it says which file, and why.</li>
+</ul>
+<h2 id="make-a-diagram-for-them">Make a diagram for them</h2>
+<figure><video controls muted loop playsinline preload="none" width="960" height="525" poster="img/sysmlv2-diagrams.jpg" aria-label="A new diagram of a kind that the library makes: only the types with the keyword are on it, and the tool for them comes first"><source src="img/sysmlv2-diagrams.mp4" type="video/mp4"></video><figcaption>Film: A new diagram of a kind that the library makes: only the types with the keyword are on it, and the tool for them comes first.</figcaption></figure>
+<p>A library can say which diagrams go with its keywords:</p>
+<p>private import StandardViewDefinitions::*;</p>
+<p>view def GadgetTypesView :&gt; GeneralView { filter @GadgetType; }</p>
+<p>Right-click a package, then <b>Create view</b> and <b>GadgetTypesView</b>. For the inside of a part, write <code>InterconnectionView</code> instead, for the states of a state <code>StateTransitionView</code>, for the steps of an action <code>ActionFlowView</code>, for messages <code>SequenceView</code>.</p>
+<ul>
+<li><b>Only what passes the filter is on the diagram.</b> Write <code>@</code> and the keyword's name, short or long, with <code>and</code>, <code>or</code>, <code>not</code> and brackets. Several filters count together.</li>
+<li><b>The filter looks only at what the view exposes.</b> <code>expose Room::**;</code> is the room and all that is in it, <code>expose Room::*;</code> what stands directly in it, <code>expose Room;</code> the room alone. A view can have several <code>expose</code> lines, and shows what each of them says. When something is missing for that, the line under the diagram says so, behind <b>More</b>.</li>
+<li><b>The line under the diagram</b> says how many elements are drawn. Click <b>More</b> to see what the filter leaves out.</li>
+<li><b>A view that does not open</b> says why on the right, when you click it in the tree.</li>
+<li><b>A filter with more in it</b>, such as a value that has to be <code>true</code>, is not worked out: mlite shows everything and says so there.</li>
+<li><b>The tools under <i>For this diagram</b></i> make what passes. Draw something else, and it is in your model but not on this diagram; mlite says so.</li>
+<li><b>An icon</b> for the kind is given in the same way as for a keyword.</li>
+</ul>
+<h2 id="one-library-for-several-projects">One library for several projects</h2>
+<p>Put a copy of the library's folder, with its icons, into <code>sysml/</code> of each project, or add it there as a Git submodule: then all projects have the same one, and Git brings its new versions. mlite in a browser sees only the folder you open, so it cannot read a library that lies beside it.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysmlv2-behaviour.html">← States, actions and messages in SysML v2</a></span><a href="index.html">All pages</a><span><a rel="next" href="kinds.html">Kinds of diagram →</a></span></nav>
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Make and change SysML diagrams · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -57,6 +57,15 @@ Press Enter. The law stands in the box with a square for each parameter, its for
 <li>Click <b>Value</b>, then in the box, and type <code>mass : float</code>; or take a value the block has.</li>
 <li>Click <b>Binding</b>, then the value, then the square of the parameter it is equal to.</li>
 </ol>
+<h2 id="take-it-over-to-sysml-v2">Take it over to SysML v2</h2>
+<p>SysML v2 is the newer language, <a href="app-sysmlv2.html">a text that mlite draws</a>. mlite writes your blocks, ports, parts, requirements and stereotypes with their icons in it, with the two kinds of block diagram. Other diagrams and behaviour are left out.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="508" poster="img/sysmlv1-text.jpg" aria-label="The robot of Santa&#x27;s workshop as SysML v2 text: what will be written and what not, the same inside of the robot drawn from the text, then the requirements with the icons of their stereotypes"><source src="img/sysmlv1-text.mp4" type="video/mp4"></video><figcaption>Film: The robot of Santa&#x27;s workshop as SysML v2 text: what will be written and what not, the same inside of the robot drawn from the text, then the requirements with the icons of their stereotypes.</figcaption></figure>
+<ol>
+<li>Open the project's folder. In the menu with three dots, choose <b>SysML v2 text from SysML v1...</b></li>
+<li>Read what will be there and what is left out, then click <b>Write</b>. The first diagram opens, under <b>SysML v2</b> at the end of the tree. <b>Undo</b> takes all of it back.</li>
+<li>Click <b>Save</b>. The files are in <code>sysml/from-modelio</code>. Your Modelio model stays as it was.</li>
+</ol>
+<p>Changed the model later? Do the same again. If you changed one of those files yourself, the app names it and asks: keep yours, or take the new one.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li>To change a port or a part, double-click it, or select it and change <b>Signature</b> on the right: <code>out : Power [0..2]</code>. A flow port also has a <b>Direction</b> there.</li>
@@ -77,7 +86,7 @@ Press Enter. The law stands in the box with a square for each parameter, its for
 <p>This is the SysML that Modelio has. For the newer language, which is a text, see <a href="app-sysmlv2.html">SysML v2</a>.</p>
 <p>What else is not there: <a href="app-limits.html">what the app does not do yet</a>.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-bpmn.html">← Make and change a BPMN process</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysmlv2.html">Write a model in SysML v2 →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

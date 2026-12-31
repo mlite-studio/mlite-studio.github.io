@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Make a tour, and present it · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -29,6 +29,9 @@ have seen one before.</p>
 <li>Click <b>Done</b> and walk through your tour with <b>Next</b>.</li>
 </ol>
 <p>Three to eight steps are enough. A good order follows the lines: each step is about a box that hangs on the last one.</p>
+<p><b>SysML v2 diagrams</b> are steps like the others (<a href="app-sysmlv2.html">what they are</a>). A step finds its element by its ID, or by its name if the text gives it no ID. Rename the element in the app and the step follows. If you rename it with a text
+editor and it has no ID, the step is lost: go to it and click <b>Use this view here</b>.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="454" poster="img/tour-sysmlv2.jpg" aria-label="A tour of a robot in SysML v2: a part clicked, New tour, a title and a text, a second step on the inside of its battery, saved, then presented"><source src="img/tour-sysmlv2.mp4" type="video/mp4"></video><figcaption>Film: A tour of a robot in SysML v2: a part clicked, New tour, a title and a text, a second step on the inside of its battery, saved, then presented.</figcaption></figure>
 <h2 id="change-it">Change it</h2>
 <p>Choose the tour under <b>Tours</b>, then click <b>Edit</b> in the card.</p>
 <div class="wide"><table>
@@ -69,12 +72,12 @@ scrolled: two or three sentences read best.</p>
 <ul>
 <li><b>New tour is grey</b>: open the project's folder first. A tour needs a place to be kept. On a phone you can follow and present, not make.</li>
 <li><b>Add to tour is grey</b>: no diagram shows this element. Put it on a diagram first.</li>
-<li><b>The card says "This step needs a look"</b>: the box was deleted or taken off the diagram. Click <b>Edit</b>, click another box, then <b>Use this view here</b>.</li>
+<li><b>The card says "This step needs a look"</b>: the box was deleted or taken off the diagram. <a href="cli-check.html"><code>mlite check</code></a> finds such steps in all your tours (CHK-29). Click <b>Edit</b>, click another box, then <b>Use this view here</b>.</li>
 <li><b>The app says a file "is no tour"</b>: the file in <code>tours</code> is damaged or something else. The app leaves it as it is.</li>
 <li><b>You got a page with a tour</b>: <a href="app-shared-page.html">how to read it</a>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-shared-page.html">← Follow a story: read a shared page</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-keys.html">Keys in the app →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

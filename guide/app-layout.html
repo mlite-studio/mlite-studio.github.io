@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Make a diagram easy to read · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -18,7 +18,11 @@
 <p>To place only some boxes, <a href="app-edit.html#several-boxes-at-once">choose them</a> and click <b>Tidy these</b> on the right: see below.
 To place only the boxes inside one package, right-click the package and choose <b>Lay out contents</b>.</p>
 <p>Tidy leaves some diagrams as they are, because the place of a box has a meaning there: sequence diagrams, and diagrams with
-lanes, pools, partitions, or a state with several regions. The line at the bottom says so. <i>Tidy these</i> also leaves the steps in lanes.</p>
+pools, partitions, a lane inside a lane, or a state with several regions. The line at the bottom says so. <i>Tidy these</i> also leaves the steps in lanes.</p>
+<p>In a process with lanes, each step stays in its lane, and Tidy gives every lane the height it needs.</p>
+<p>In a use case diagram, Tidy puts the actors at the two sides. In a state machine, what follows stands on the right. Names, roles and numbers on lines are moved when they lie on something, and lines that end on one side of a box get ends apart.</p>
+<p>A <b>BPMN process</b> is drawn from left to right: its main way is straight, other ways go above or below it, and data stands under its step. A rectangle that you drew round some steps goes with them.
+When these steps end up far apart, the rectangle stays where it was, and the line at the bottom says so.</p>
 <p><b>Ports</b> stay on the border of their box. On a diagram with ports (internal block, parametric, component), what gives something goes to the left and what takes it to the right, each port turns to what it is joined to,
 and a box gets higher when its ports need more room. On a parametric diagram the values are on the left and the law on the right.</p>
 <h2 id="put-some-boxes-in-order">Put some boxes in order</h2>
@@ -30,7 +34,7 @@ and a box gets higher when its ports need more room. On a parametric diagram the
 <li><b>Same size</b>: the width, the height or both of the box you chose last. A box that must hold more stays larger, and the bottom line names it.</li>
 <li><b>Tidy these</b>: lays out only these boxes, where they are. The others do not move.</li>
 </ul>
-<p>Each click is one undo. The lines between the boxes follow, and two lines between the same two boxes stay apart. <a href="app-drawings.html">Free drawings</a> can be among them, but <i>Tidy these</i> leaves them where they are.</p>
+<p>Each click is one undo. The lines between the boxes follow, and two lines between the same two boxes stay apart. <a href="app-drawings.html">Free drawings</a> can be among them, but <i>Tidy these</i> leaves them where they are; only a rectangle round steps of a BPMN process goes with its steps.</p>
 <p>If one of the boxes cannot go there, nothing changes, and the bottom line says which one and why: a box does not leave the box or the lane that holds it.</p>
 <h2 id="put-boxes-on-a-grid">Put boxes on a grid</h2>
 <p>Click <b>Grid</b>, the third small picture. The boxes you move now jump to the lines of the grid. Click it again to stop.</p>
@@ -55,7 +59,7 @@ and a box gets higher when its ports need more room. On a parametric diagram the
 <li><b>In Safari, a pinch zooms the whole page</b>: use the buttons.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-edit.html">← Change a diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-members.html">Attributes and operations →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

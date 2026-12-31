@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Make and change a BPMN process · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -26,7 +26,7 @@
 <p>Click <b>Lane</b>, then the diagram. The first time you get two lanes, and the steps that are there go in the first one. Type its name. Each
 further lane goes under the others. A step belongs to the lane it lies in.</p>
 <h2 id="data-on-an-arrow">Data on an arrow</h2>
-<p>To show what goes from one step to the next, add a <b>Data Object</b> near the arrow. Click <b>Data Association</b>, then the arrow, then the data object.</p>
+<p>To show what goes from one step to the next, add a <b>Data Object</b> near the arrow. For data that is kept, such as a list of all orders, take a <b>Data Store</b>. Click <b>Data Association</b>, then the arrow, then the data object.</p>
 <h2 id="who-talks-to-whom-pools-and-messages">Who talks to whom: pools and messages</h2>
 <figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/collaboration.jpg" aria-label="A collaboration started from the tree: the pool Children, the pool Workshop made with its process, a step Read letter added on the process&#x27;s own diagram, and a message flow from Children to that step"><source src="img/collaboration.mp4" type="video/mp4"></video><figcaption>Film: A collaboration started from the tree: the pool Children, the pool Workshop made with its process, a step Read letter added on the process&#x27;s own diagram, and a message flow from Children to that step.</figcaption></figure>
 <ol>
@@ -41,6 +41,8 @@ further lane goes under the others. A step belongs to the lane it lies in.</p>
 <li>Click <b>Timer Boundary Event</b>, then click the step. The clock stands on the border: what to do when the step takes too long.</li>
 <li>Drag the clock along the border. Drag the step, and the clock goes with it.</li>
 </ol>
+<h2 id="colours">Colours</h2>
+<p>Click a step, an event, a decision, a lane or a pool. On the right, under <b>Symbol</b>, choose its <b>Fill color</b> (<a href="app-colours.html">more on colours</a>).</p>
 <h2 id="the-condition-of-an-arrow">The condition of an arrow</h2>
 <p>Click an arrow that leaves a decision. On the right, <b>Condition</b> says when this way is taken. <b>Default flow</b> marks the way to take when
 no condition holds. If the condition lies on something, drag its text to another place.</p>
@@ -51,6 +53,7 @@ no condition holds. If the condition lies on something, drag its text to another
 <li><b>Transaction</b>: a sub-process that is done whole, or not at all. It has two borders.</li>
 <li><b>Ad-hoc Sub-Process</b>: a sub-process whose steps have no given order. It has a wave at its foot.</li>
 <li><b>Call Activity</b>: a step that is another process, or an operation. It has a thick border. To say what it calls, click it, then <b>Calls</b> on the right, or right-click it and take <b>Calls…</b>. The step then shows the name and the icon of what it calls. A service, send or receive task calls an operation the same way.</li>
+<li><b>To the called process</b>: double-click the call activity, or right-click it and take <b>Open diagram</b>. With several diagrams, choose one. To change its name, right-click it, then <b>Rename</b>, or type it on the right.</li>
 <li><b>Business Rule</b>: a task decided by rules. It has a small table.</li>
 </ul>
 <h2 id="if-it-does-not-work">If it does not work</h2>
@@ -58,14 +61,14 @@ no condition holds. If the condition lies on something, drag its text to another
 <li><b>"goes in a lane: click one"</b>: this process has lanes, and you clicked outside them.</li>
 <li><b>"are made on its own diagram"</b>: you clicked a sub-process, a transaction or an ad hoc sub-process. Open its diagram.</li>
 <li><b>"is shown by a pool"</b>: a pool only shows its steps. Right-click, <b>Open diagram</b>, and change them there.</li>
-<li><b>"The lane … is not moved or resized"</b>: mlite cannot do it yet. Add lanes in the order you want them.</li>
-<li><b>Tidy says "refused"</b>: mlite cannot arrange a process with lanes yet. Place the steps yourself.</li>
+<li><b>"The lane … is not moved or resized"</b>: a lane cannot be dragged yet. Add lanes in the order you want them. <i>Tidy</i> gives each the height it needs.</li>
+<li><b>Tidy cannot place these boxes</b>: the process has a lane inside a lane, or the diagram shows pools. Place the steps yourself.</li>
 <li><b>A long new name is cut into short lines</b>: somebody gave that name a narrow box in Modelio, and it is kept. Make the box wider in Modelio.</li>
 </ul>
 <h2 id="not-there-yet">Not there yet</h2>
 <p>Moving a lane, messages with a content of their own, notes, signals and errors. <a href="app-limits.html">All limits</a>.</p>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-archimate.html">← Make an ArchiMate view</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysml.html">Make and change SysML diagrams →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

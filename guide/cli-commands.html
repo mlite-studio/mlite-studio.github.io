@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.14, command line 0.7.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
 <title>Every command · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -40,9 +40,22 @@
 <tr><td data-head="Command"><code>mlite pack &lt;project&gt; -o &lt;file&gt;</code></td><td data-head="What it does">make one web page with the model</td><td data-head="Main options"><code>--tour</code>, <code>--title</code>, <code>--subtitle</code>, <code>--app &lt;file&gt;</code></td></tr>
 <tr><td data-head="Command"><code>mlite pack &lt;project&gt; -o &lt;name&gt;.zip</code></td><td data-head="What it does">put the whole project in one file, to send or for a phone; Modelio imports it, the other commands read it, only <code>save</code> does not</td><td data-head="Main options"><code>--without-modules</code></td></tr>
 <tr><td data-head="Command"><code>mlite export &lt;project&gt; -o &lt;file&gt;</code></td><td data-head="What it does">write the whole model as one JSON file, for other programs</td><td data-head="Main options"><code>--properties</code>: with the property values of the stereotypes and the tagged values</td></tr>
+<tr><td data-head="Command"><code>mlite export &lt;project&gt; --sysmlv2 -o &lt;folder&gt;</code></td><td data-head="What it does">write the blocks and the SysML diagrams of a project as SysML v2 text, and a list of what is not in it</td><td data-head="Main options"><code>--overwrite</code>: also over a file that you changed</td></tr>
 </tbody>
 </table></div>
 <p><code>mlite --help</code> prints the same list.</p>
+<h2 id="from-sysml-to-sysml-v2">From SysML to SysML v2</h2>
+<p>This needs mlite 0.8.0 or newer. <code>mlite export &lt;project&gt; --sysmlv2 -o &lt;folder&gt;</code> writes these files into the folder:</p>
+<ul>
+<li><code>&lt;project&gt;.sysml</code>: the packages, blocks, value types with their units, parts, ports, connectors, default values, constraints, requirements, notes and your own stereotypes as SysML v2 text. Every tool that reads SysML v2 can open it.</li>
+<li><code>&lt;project&gt;-&lt;diagram&gt;.places.json</code>, one for each block definition and internal block diagram: where its boxes and ports stand, and their colours. The diagram itself is a <code>view</code> in the text. mlite draws it with the boxes where they are in Modelio; other tools read the view and place the boxes themselves.</li>
+<li><code>icons/&lt;stereotype&gt;.png</code>: the icon of each stereotype of your own that the text uses. The text names the file, so mlite shows it on the boxes. The larger image that Modelio can draw in place of a box is <code>icons/&lt;stereotype&gt;-image.png</code>.</li>
+<li><code>&lt;project&gt;.not-exported.md</code>: each thing that is not in the text, and why. UML components, behaviour (states, activities, sequences), all other diagrams and the stereotypes of modules are not written, nor a picture over 32 KB or 512 pixels, and a default value such as <code>5 kg</code> is listed, because it is not a plain number.</li>
+</ul>
+<p>The Modelio project is only read. It goes one way: a change in the text does not come back into the blocks.</p>
+<p>On a view made from a block definition diagram, a part stands as a box on the line that it was in Modelio, because SysML v2 has no line from one block to the other. mlite leads all lines anew: their bends are not kept.</p>
+<p>You can export again after a change in Modelio. If you changed one of the files yourself, or moved a box of such a view in mlite, mlite writes nothing and names the file. Then keep your file under another name, or say <code>--overwrite</code>.
+To see the text in the app, use the folder <code>sysml/from-modelio</code> in the project: <code>mlite export my-project --sysmlv2 -o my-project/sysml/from-modelio</code>.</p>
 <h2 id="help-in-the-terminal">Help in the terminal</h2>
 <pre><code>mlite help render
 mlite help commands
@@ -81,7 +94,7 @@ message names the one you probably meant: <code>unknown command "resize"; did yo
 diagram, and more. They need the program <code>jq</code>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-agent.html">← Use an AI agent</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-saved.html">What the command line can save →</a></span></nav>
-<footer class="note">For the app 0.14, the command line 0.7.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>
