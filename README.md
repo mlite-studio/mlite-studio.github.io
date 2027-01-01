@@ -5,17 +5,56 @@ changes back into the project. **Open it: <https://mlite-studio.github.io>**
 
 The same inside VS Code: [mlite for VS Code](https://mlite-studio.github.io/vscode/). In a terminal: [the command line](https://mlite-studio.github.io/cli/).
 A model to try them on: [Santa's workshop](https://mlite-studio.github.io/cli/#example). How to use each: [the user guide](https://mlite-studio.github.io/guide/).
+Small models with a guided tour, open in your browser at once: [the examples](https://mlite-studio.github.io/examples/).
 
 - Runs entirely in your browser: no server, no account, nothing is uploaded.
-- Opens a Modelio project folder (Open Source 6.2). To look only: a project's `.zip`, also one that Modelio exported, or an mlite exchange file (`.json`).
+- Opens a Modelio project folder (Open Source 6.2). To look only: a project's `.zip`, also one that Modelio exported. An mlite exchange file (`.json`) opens too; your changes to it go into a new file.
 - Saving back into the project folder works in Chrome and Edge.
 
-Work on a copy of your project or in a Git clone, and look at your diagrams in Modelio after a first save.
+Work on a copy of your project or in a Git clone, and look at your diagrams in Modelio after a first save: [is my project safe?](https://mlite-studio.github.io/guide/safe.html)
+
+How we tried this version: Modelio opened and saved 3,370 edits of every kind without losing meaning; 1,085 differences of drawing are known, 54 of them more than 50 pixels.
+After one of these edits Modelio's own check reports two states with the same name, because a copied state keeps its name.
+
+## Did you use 0.15 or earlier for a BPMN process with lanes? Please check
+
+Two faults; we tried 0.13, 0.14 and 0.15, and all have both. This version has neither.
+
+**A step was not saved.** You dragged a step to another lane and back to its own, where it then stood behind another step, and only then saved. The app said *1 changes not saved yet (element changed)*, with the name of the lane. It saved your other changes, but not this one, however often you tried.
+**Nothing in your project is damaged, and there is nothing to look for.** With an older version: drag the step to the other lane, save, drag it back, and save again.
+The command line 0.2.0 to 0.8.0 has the fault too, and there the whole save is refused.
+
+**You deleted the set of the lanes inside a lane.** This is rare: only Modelio could make lanes inside a lane, and their set is the row without a name under the outer lane in the tree. The steps of those lanes are still in the model, but in no lane, and the save took them off the diagram with their arrows.
+*How to see it:* the checks say *is shown on no diagram* of each step (`CHK-11`). *How to put it right:* go back to your copy, or with Git, to the state before that save. You have neither? The command line can put the steps back: [how](https://mlite-studio.github.io/cli/#known-faults). In this version the steps go to the lane round them.
+
+## Did you delete the region of a state machine, with 0.15 or earlier? Please check
+
+The region is the row without a name under the state machine in the tree, and it holds the states. The app let you delete it, and the states went with it. Modelio needs that region: its code reads it without asking whether it is there, so its model tree may show an error for this machine. We read that in Modelio's code and have not tried it.
+We tried the app 0.15; the command line 0.1.1 to 0.8.0 has the fault too. In this version *Delete* is grey there: delete the states, or the state machine.
+*How to see it:* the state machine has no such row any more; the command line 0.9.0 names it (`CHK-30`). *How to put it right:* the command line 0.9.0 gives it a new, empty region: [how](https://mlite-studio.github.io/cli/#known-faults). Or delete the state machine and make it again. To have the states back, go back to your copy, or with Git.
+
+## Did you use 0.15 or earlier? Please check these too
+
+- **You right-clicked a diagram in the tree and took *Delete element*, while an element was chosen.** The app deleted that element with its links, without a question, and the diagram stayed. The line at the bottom named what was deleted.
+  *How to see it:* no check names it. **More**, then **Compare with...**, shows what your copy has and the project has not. *How to put it right:* take the files back from your copy, or with Git, or make the element again. This version deletes the diagram.
+- **In the tree, you clicked one row, went to another with Tab, and pressed Delete or F2.** The key acted on the row clicked; Delete asked first, and named it. Now it acts on the row that has the keyboard.
+- **SysML v2, 0.15: you changed the words at an arrow whose trigger ends in a digit,** such as `Alarm2 [enabled]` or `after 5 [enabled]`. The condition was lost: the text says `accept Alarm2 [enabled]` where it said `accept Alarm2 if enabled`. *How to put it right:* write the `if` into the text again. Or, for a name such as `Alarm2`, empty the words at the arrow in this version, and then type them again.
+- **SysML v2, 0.15: you changed the words at an arrow that waits for a time with a unit behind a name,** such as `after delay [min]`. The unit became a condition: the text says `accept after delay if min`. The arrow looked right. *How to see it:* no check names it; look in `sysml/` for `accept after`, `at` or `when` with an `if` before a unit. *How to put it right:* write `after delay [min]` into the text again. A number with a unit, `after 5 [min]`, was not touched by this when only the unit changed.
+- **SysML v2, 0.15: you brought back edits that were not saved, after somebody had changed the text's file.** *Type accepted*, *Type sent*, a deleted line or the words at an arrow could land on another element, without a word. *How to see it:* no check names it; compare the files in `sysml/` with your copy, or with Git. This version finds each by its names, or says that it cannot.
+- **SysML v2, 0.14 and 0.15: you cleared the last value of an annotation,** such as `@Safety { level = 3; }`. `@Safety` went too. Now it stays, and the cross beside its name takes it off.
+- **You gave a property of a stereotype another name.** Each element that had a value has it under both names now. Nothing is lost. But a later property with the old name starts with the old values. The command line 0.3.0 to 0.8.0 does it too. Had you changed a value and saved before you gave the new name, the app went on saying that a change is not saved yet *(no property definition)*: all was saved, and it ends when you open the project again.
+  *How to see it:* no check names it. *How to put it right:* in this version, give the property its old name, save, give it its new name, and save again.
+- **You pasted a name or a text from Word or PowerPoint, and the app said *not saved yet (character XML cannot hold)*.** An unseen character in it, mostly their line break, cannot stand in Modelio's files, and this edit stayed out of each save. Nothing is damaged. This version puts a new line or a space there, and says so.
+- **Lanes** in SysML v2 no longer says that a saved project has changes.
+
+**Saving, in very rare moments.** Found by reading the code; nobody has told us of one. The app up to 0.15 saved although the browser could not tell whether Modelio or another save was at work in the project, for example because the file that says so may not be read. It did not see that a file had changed when it was as long and as old as before. And when the browser wrote a file and then would not show it, the app stopped, and did not count that file as written. **Save as** that failed half way emptied the folder you had chosen, also of a file that another program had put there in that moment.
+*How to see it:* no check names it. Do you miss a change that Modelio or somebody else made while the app was open? Look with Git, or in a copy. This version writes nothing when it cannot look, and compares what each file says before it writes over it.
 
 ## Did you use 0.14 or earlier? Please check
 
 - **You moved a message of a sequence diagram up or down.** It did not move. The app drew it with a corner and said *Saved*, but the message kept its old place in the model. Modelio's own code says that it is drawn there, and straight. Nothing else in the project is wrong. We tried 0.13 and 0.14. mlite for VS Code 0.1.2 is made from 0.13 and does it too: do not drag a message there.
   *How to see it:* open your sequence diagrams here. Such a message is at its old height again. *How to put it right:* drag it to its place in this version, and save.
+- **0.15: you typed what an action or a state of a SysML v2 text does.** A note inside those words is gone, and *Type sent*, emptied, took the values along. A double click on *exit ...* could change the entry action. The app said nothing: compare the files in `sysml/` with your copy.
 - **0.13 and 0.14: you deleted a state of a SysML v2 text.** Was the line behind it a short transition, such as `accept Press then off;`? Such a line belongs to the state above it. So it stayed, and now leaves another state. The app said nothing.
   *How to see it:* click **States of ...** in the tree and look for an arrow that leaves the wrong state. *How to put it right:* delete the arrow, draw it from the right state, and save. This version asks before it takes such a line away with its state.
 
@@ -60,24 +99,27 @@ Very rare, 0.11: a file with a new element's name was in the folder already, and
 
 Did you use 0.10 or earlier? Then read [the older faults](#did-you-change-a-project-with-010-or-earlier-please-check) too.
 
-## New in 0.15
+## New in 0.16
 
-- **What the things in a SysML v2 model do, drawn and made with the mouse.** The states that something can be in, the steps of an action, and who sends what to whom are three more kinds of diagram. The palette beside each makes states, actions, arrows, lifelines and messages, and mlite writes the text. **Lanes**, a button above a diagram of steps, shows which part does which step.
-  [How, with films](https://mlite-studio.github.io/guide/app-sysmlv2-behaviour.html).
-- **From SysML to SysML v2.** **SysML v2 text from SysML v1...**, in the menu with three dots, writes the blocks, ports, parts, requirements and your own stereotypes with their icons as SysML v2 text, with the two kinds of block diagram. It goes one way, and your model stays as it was. UML components and behaviour (states, activities, sequences) are not in it. The app says first what is left out.
+- **BPMN: lanes inside lanes.** Click **Lane**, then the middle of a lane, to make lanes in it. Drag a lane's lower right corner to give it another size, and drag it by its name to put it before or after another. Drop it on the middle of another lane, and it goes into that one. Delete a lane, and its steps stay. **Tidy** places such a process too.
+  [How, with a film](https://mlite-studio.github.io/guide/app-bpmn.html).
+- **BPMN: Tidy leads an arrow the short way,** and no longer far round the others only to cross fewer of them.
+- **SysML v2: say who does a step with the mouse.** With **Lanes** on, drag a step to the lane of another part. Or click the step and choose at *Performed by*. mlite writes it into the text.
+- **SysML v2: loops, conditions and values.** **While**, **For**, **If** and **Assign** are new in the palette of a diagram of steps. [How, with films](https://mlite-studio.github.io/guide/app-sysmlv2-behaviour.html).
+- **SysML v2: each tool has an icon of its own,** and an edit of a very large text no longer takes many seconds.
+- **From SysML to SysML v2, now with UML components.** Tick **UML components too** in **SysML v2 text from SysML v1...**. Components, their ports, parts and interfaces, and the diagrams that show them come along. Operations and behaviour (states, activities, sequences) are not in it. The app says first what is left out.
   [How](https://mlite-studio.github.io/guide/app-sysml.html#take-it-over-to-sysml-v2).
-- **Your own SysML v2 keywords have icons**, and a library of your team can make its own kinds of diagram, which show only what belongs there. [How](https://mlite-studio.github.io/guide/app-sysmlv2-keywords.html).
-- **SysML v2 in tours and in pages to send.** A step of a tour can stand on a SysML v2 diagram, and **Share as a page** takes these diagrams along. Such a page is about 1 MB larger.
-- **Boxes of a SysML v2 diagram stay where they are when you edit**, and a new one finds room beside them. States and steps, a Send too, can be dragged and keep their place. On a big diagram an edit no longer makes you wait.
-- **Tidy draws a BPMN process from left to right**, also one with lanes: each step stays in its lane. A use case diagram gets its actors at the two sides, a state machine goes from left to right. Names, roles and numbers on lines get free places. [How](https://mlite-studio.github.io/guide/app-layout.html).
-- **More of BPMN:** data stores, colours for steps, events, decisions, lanes and pools, and a double click on a call activity opens the process that it calls. [How](https://mlite-studio.github.io/guide/app-bpmn.html).
-- **A message of a sequence diagram moves up or down** when you drag it, and its answer goes along.
-- **Small things.** A second line between two boxes stands beside the first. A click on a box's name takes the box, also when a line ends there. Some names and widths are nearer to Modelio's.
+- **Plain words.** The app asks *Delete lane "Electrician"?* where it asked *Delete BpmnLane "Electrician"?*, and says it so in titles, menus and lists too. Some refusals still have the inner names.
+- **Nearer to Modelio's pictures.** A box has room for the icon of its stereotype. The colour of a node in a deployment diagram, and the widths of components on ArchiMate views and of information items, are as in Modelio.
+- **A box too small for its content hides what does not fit,** as Modelio does: a lane, a pool, a package, a collaboration. The line under the diagram names what is hidden. Nothing is lost: make the box larger and it is there again. Earlier versions drew it outside the box.
+- **A refused link leaves nothing behind.** Earlier, with **Generalization/Realization** clicked twice on one class, the app said no but kept a link that you did not see and that it could not save. And a refused link from a SysML v2 element to an attribute emptied **Redo**. Neither did harm in your project's files.
+- **Examples,** in the menu with three dots, opens a page of models with a guided tour, to look at or to download.
 
-Beside the app: [mlite for VS Code](https://mlite-studio.github.io/vscode/) and [Santa's workshop](https://mlite-studio.github.io/cli/#example), a model to try, are there to download. mlite for VS Code is older than this app and has none of the news above.
-
-**Do you send exchange files (`.json`)?** They go both ways between 0.14 and this version, but for one: a file with a BPMN data store needs 0.15, and 0.14 says so. They do not hold SysML v2 texts: for a project with links, send the `.zip`. App 0.12 refuses a file with a state invariant, a gate, a part decomposition, or a transaction, an ad hoc sub-process, a call activity or a business rule task.
+**Do you send exchange files (`.json`)?** They go both ways between 0.15 and this version. A file with a BPMN data store needs 0.15 or later, and 0.14 says so. They do not hold SysML v2 texts: for a project with links, send the `.zip`. App 0.12 refuses a file with a state invariant, a gate, a part decomposition, or a transaction, an ad hoc sub-process, a call activity or a business rule task.
 App 0.9 and the command line 0.2.0 do not open most files: they are too old.
+
+New in 0.15: what the things in a SysML v2 model do, in three more kinds of diagram: states, steps and messages ([more](https://mlite-studio.github.io/guide/app-sysmlv2-behaviour.html)); SysML written as SysML v2 text, one way; icons for your own SysML v2 keywords, and your own kinds of diagram ([more](https://mlite-studio.github.io/guide/app-sysmlv2-keywords.html));
+SysML v2 in tours and in pages to send; its boxes stay where they are when you edit; Tidy draws a BPMN process from left to right, also one with lanes, and use cases and state machines as one reads them ([more](https://mlite-studio.github.io/guide/app-layout.html)); data stores, colours and the way to a called process in BPMN; a message of a sequence diagram moves up or down.
 
 New in 0.14: links between SysML v2 and the rest of your model, with a table of what is linked, and **What is linked to this?** across both. Modelio does not know SysML v2, so the first link adds a profile `SysML v2` and a package `SysML v2 elements` to Modelio's model, with a class for each linked element ([more](https://mlite-studio.github.io/guide/app-sysmlv2.html#link-it-to-the-rest-of-the-model));
 your own keywords in SysML v2; a save that stopped is said by everybody; Tidy is quick on a crowded diagram.
@@ -130,9 +172,9 @@ Do this **before** you save the project in Modelio, and keep your copy or your G
 - A few changes are still left out of a save: hiding or deleting some boxes that hold others, moving some components drawn with their parts round them.
   The line at the bottom names them, and the rest is saved.
 - Class diagrams: an information flow on an association's line.
-- BPMN: a lane is not moved or resized by hand; Tidy does not place a process with a lane inside a lane; signals, errors and notes are made in Modelio.
-- SysML v2: the text is not typed in the app; interfaces and new keywords are written in the text; no diagram shows who does which action.
-- SysML: package and requirement diagrams and units are made in Modelio.
+- BPMN: Tidy does not place a diagram with pools; signals, errors and notes are made in Modelio.
+- SysML v2: the text is not typed in the app; interfaces and new keywords are written in the text.
+- SysML: units are made in Modelio, package diagrams in Modelio or with the command line. A requirement is made on an ArchiMate view.
 - BPMN elements, ports and parts are not moved in the tree.
 
 **The user guide**, one short page for each job, for the app and the command line: <https://mlite-studio.github.io/guide/>
