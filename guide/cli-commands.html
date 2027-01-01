@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Every command · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
 <h1 id="every-command">Every command</h1>
-<p>Each command is <code>mlite</code>, a verb, a project folder, and options. Names with spaces go between double quotes. <code>&lt;element&gt;</code> is an
-<a href="cli-look.html#a-path-instead-of-an-id">ID or a path</a>.</p>
+<p>Each command is <code>mlite</code>, a verb, a project folder, and options. Names with spaces go between double quotes. <code>&lt;element&gt;</code> is an <a href="cli-look.html#a-path-instead-of-an-id">ID or a path</a>.
+<b><code>save</code> and <code>link</code> change the project, at once.</b> The others read it, and write the files you name (<code>-o</code>, <code>--save</code>, <code>--journal</code>, <code>--pictures</code>), often over one that is there. <a href="safe.html">Is my project safe?</a></p>
 <div class="wide"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Main options</th></tr></thead>
 <tbody>
@@ -32,15 +32,15 @@
 <tr><td data-head="Command"><code>mlite doc &lt;project&gt; --html -o &lt;file&gt;.html</code></td><td data-head="What it does">the same as one page for a browser, a phone or paper</td><td data-head="Main options">the same, without <code>--split</code></td></tr>
 <tr><td data-head="Command"><code>mlite joins &lt;kind&gt; &lt;kind&gt;</code></td><td data-head="What it does">say which ArchiMate relationships may join two kinds of element, such as <code>Goal</code> and <code>Driver</code></td><td data-head="Main options"></td></tr>
 <tr><td data-head="Command"><code>mlite layout &lt;project&gt; &lt;diagram&gt;</code></td><td data-head="What it does">propose places for the boxes; print them as changes</td><td data-head="Main options"><code>--place &lt;ID&gt;,&lt;ID&gt;</code>, <code>--only &lt;ID&gt;,&lt;ID&gt;</code>, <code>--container &lt;ID&gt;</code>, <code>--spacing 40</code>, <code>-o &lt;file&gt;</code></td></tr>
-<tr><td data-head="Command"><code>mlite save &lt;project&gt; --apply &lt;file&gt;</code></td><td data-head="What it does">write changes into the project</td><td data-head="Main options"><code>--partial</code>: leave out what cannot be written</td></tr>
-<tr><td data-head="Command"><code>mlite link &lt;project&gt; &lt;from&gt; --refine &lt;to&gt;</code></td><td data-head="What it does">link an element of the model and one of the SysML v2 texts (<a href="cli-links.html">link SysML v2</a>)</td><td data-head="Main options"><code>--trace</code>, <code>--refine</code>, <code>--satisfy</code>, <code>--allocate</code>; <code>--is</code>: who a stand-in is</td></tr>
+<tr><td data-head="Command"><code>mlite save &lt;project&gt; --apply &lt;file&gt;</code></td><td data-head="What it does"><b>write changes into the project</b></td><td data-head="Main options"><code>--partial</code>: leave out what cannot be written</td></tr>
+<tr><td data-head="Command"><code>mlite link &lt;project&gt; &lt;from&gt; --refine &lt;to&gt;</code></td><td data-head="What it does"><b>link</b> an element of the model and one of the SysML v2 texts, <b>and save both at once</b> (<a href="cli-links.html">link SysML v2</a>)</td><td data-head="Main options"><code>--trace</code>, <code>--refine</code>, <code>--satisfy</code>, <code>--allocate</code>; <code>--is</code>: who a stand-in is</td></tr>
 <tr><td data-head="Command"><code>mlite links &lt;project&gt;</code></td><td data-head="What it does">every link to a SysML v2 element</td><td data-head="Main options"><code>--table</code>: what is linked and what is not, with <code>--kind K,...</code>, <code>--unlinked</code>, <code>--csv</code></td></tr>
 <tr><td data-head="Command"><code>mlite new &lt;folder&gt;</code></td><td data-head="What it does">make an empty project</td><td data-head="Main options"><code>--name &lt;name&gt;</code>, <code>--archimate</code></td></tr>
 <tr><td data-head="Command"><code>mlite import &lt;project&gt; --facts &lt;file&gt;</code></td><td data-head="What it does">turn a list of code parts into changes</td><td data-head="Main options"><code>--diagram &lt;name&gt;</code>, <code>--into &lt;element&gt;</code>, <code>--as package</code>, <code>-o &lt;file&gt;</code></td></tr>
 <tr><td data-head="Command"><code>mlite pack &lt;project&gt; -o &lt;file&gt;</code></td><td data-head="What it does">make one web page with the model</td><td data-head="Main options"><code>--tour</code>, <code>--title</code>, <code>--subtitle</code>, <code>--app &lt;file&gt;</code></td></tr>
-<tr><td data-head="Command"><code>mlite pack &lt;project&gt; -o &lt;name&gt;.zip</code></td><td data-head="What it does">put the whole project in one file, to send or for a phone; Modelio imports it, the other commands read it, only <code>save</code> does not</td><td data-head="Main options"><code>--without-modules</code></td></tr>
+<tr><td data-head="Command"><code>mlite pack &lt;project&gt; -o &lt;name&gt;.zip</code></td><td data-head="What it does">put the whole project in one file, to send or for a phone; Modelio imports it, the other commands read it, but for <code>save</code>, <code>link</code> and <code>pack</code></td><td data-head="Main options"><code>--without-modules</code></td></tr>
 <tr><td data-head="Command"><code>mlite export &lt;project&gt; -o &lt;file&gt;</code></td><td data-head="What it does">write the whole model as one JSON file, for other programs</td><td data-head="Main options"><code>--properties</code>: with the property values of the stereotypes and the tagged values</td></tr>
-<tr><td data-head="Command"><code>mlite export &lt;project&gt; --sysmlv2 -o &lt;folder&gt;</code></td><td data-head="What it does">write the blocks and the SysML diagrams of a project as SysML v2 text, and a list of what is not in it</td><td data-head="Main options"><code>--overwrite</code>: also over a file that you changed</td></tr>
+<tr><td data-head="Command"><code>mlite export &lt;project&gt; --sysmlv2 -o &lt;folder&gt;</code></td><td data-head="What it does">write the blocks and the SysML diagrams of a project as SysML v2 text, and a list of what is not in it</td><td data-head="Main options"><code>--components</code>: the UML components too; <code>--overwrite</code>: also over a file that you changed</td></tr>
 </tbody>
 </table></div>
 <p><code>mlite --help</code> prints the same list.</p>
@@ -50,7 +50,15 @@
 <li><code>&lt;project&gt;.sysml</code>: the packages, blocks, value types with their units, parts, ports, connectors, default values, constraints, requirements, notes and your own stereotypes as SysML v2 text. Every tool that reads SysML v2 can open it.</li>
 <li><code>&lt;project&gt;-&lt;diagram&gt;.places.json</code>, one for each block definition and internal block diagram: where its boxes and ports stand, and their colours. The diagram itself is a <code>view</code> in the text. mlite draws it with the boxes where they are in Modelio; other tools read the view and place the boxes themselves.</li>
 <li><code>icons/&lt;stereotype&gt;.png</code>: the icon of each stereotype of your own that the text uses. The text names the file, so mlite shows it on the boxes. The larger image that Modelio can draw in place of a box is <code>icons/&lt;stereotype&gt;-image.png</code>.</li>
-<li><code>&lt;project&gt;.not-exported.md</code>: each thing that is not in the text, and why. UML components, behaviour (states, activities, sequences), all other diagrams and the stereotypes of modules are not written, nor a picture over 32 KB or 512 pixels, and a default value such as <code>5 kg</code> is listed, because it is not a plain number.</li>
+<li><code>&lt;project&gt;.not-exported.md</code>: each thing that is not in the text, and why. UML components (but with <code>--components</code>, see below), behaviour (states, activities, sequences), all other diagrams and the stereotypes of modules are not written, nor a picture over 32 KB or 512 pixels, and a default value such as <code>5 kg</code> is listed, because it is not a plain number.</li>
+</ul>
+<p>Add <code>--components</code> to take the UML components along: <code>mlite export &lt;project&gt; --sysmlv2 --components -o &lt;folder&gt;</code>. This needs mlite 0.9.0 or newer.</p>
+<ul>
+<li>A component is a <code>part def</code>, with its parts, connectors, attributes and notes. A component inside another one is defined inside it.</li>
+<li>An interface is a <code>port def</code>. A port that provides it has it as its type, <code>port rides : Rides;</code>. A port that requires it has it turned round, <code>port money : ~Money;</code>.</li>
+<li>A class diagram that shows a component, and a composite structure diagram, are views too.</li>
+<li>A use, and an interface that a component provides without a port, are a plain <code>dependency</code>. Operations are not written. The list names them.</li>
+<li>Say <code>--components</code> again at the next export: without it the components go out of the text.</li>
 </ul>
 <p>The Modelio project is only read. It goes one way: a change in the text does not come back into the blocks.</p>
 <p>On a view made from a block definition diagram, a part stands as a box on the line that it was in Modelio, because SysML v2 has no line from one block to the other. mlite leads all lines anew: their bends are not kept.</p>
@@ -74,15 +82,15 @@ message names the one you probably meant: <code>unknown command "resize"; did yo
 <tr><td data-head="Option"><code>--log json</code></td><td data-head="What it does">print the progress lines as JSON, for a program</td></tr>
 </tbody>
 </table></div>
-<p><code>new</code> and <code>pack</code> do not take <code>--apply</code>: save first, then pack.</p>
+<p><code>new</code>, <code>pack</code>, <code>diff</code>, <code>joins</code> and <code>link</code> do not take <code>--apply</code>: save first, then pack or compare.</p>
 <h2 id="exit-codes">Exit codes</h2>
 <p>A program ends with a number. A script can read it; in a terminal, <code>echo $?</code> prints it.</p>
 <div class="wide"><table>
 <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td data-head="Code">0</td><td data-head="Meaning">done</td></tr>
-<tr><td data-head="Code">1</td><td data-head="Meaning"><code>check</code> found an error, or a change was refused. Nothing was written</td></tr>
-<tr><td data-head="Code">2</td><td data-head="Meaning">a wrong option, or a file cannot be read or written, or Modelio has the project open</td></tr>
+<tr><td data-head="Code">1</td><td data-head="Meaning"><code>check</code> found an error, or a change was refused: nothing was written. For <code>diff</code>: something is different</td></tr>
+<tr><td data-head="Code">2</td><td data-head="Meaning">a wrong option, a path that the model does not have, a file that cannot be read or written, or Modelio has the project open</td></tr>
 <tr><td data-head="Code">3</td><td data-head="Meaning"><code>save</code> cannot write one of the changes yet. Nothing was written</td></tr>
 </tbody>
 </table></div>
@@ -94,7 +102,7 @@ message names the one you probably meant: <code>unknown command "resize"; did yo
 diagram, and more. They need the program <code>jq</code>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-agent.html">← Use an AI agent</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-saved.html">What the command line can save →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

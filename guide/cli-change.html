@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Change a model and save it · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -45,8 +45,9 @@ written data/fragments/Santas Workshop/admin/stamp.dat</code></pre>
  6 files changed, 9 insertions(+), 9 deletions(-)</code></pre>
 <p><code>git -C santas-workshop diff</code> shows each change itself. The place of a box is packed in one long line that you cannot read.</p>
 <h2 id="5-keep-it-or-take-it-back">5. Keep it, or take it back</h2>
-<p>Keep it: <code>git -C santas-workshop commit -am "Recycled coal"</code>. Or take it back. This throws away everything you did not commit:</p>
-<pre><code>git -C santas-workshop restore .</code></pre>
+<p>Commit it, whether you keep it or not (<code>add -A</code> takes new files along):</p>
+<pre><code>git -C santas-workshop add -A &amp;&amp; git -C santas-workshop commit -q -m "Recycled coal"</code></pre>
+<p>To take it back, undo that commit: <code>git -C santas-workshop revert --no-edit HEAD</code>. <a href="cli-modelio-git.html#take-a-change-back">More on taking back</a>.</p>
 <h2 id="more-changes">More changes</h2>
 <ul>
 <li>Add, connect, show, hide, delete: <a href="cli-new.html">Start a new model</a> shows how.</li>
@@ -65,7 +66,7 @@ written data/fragments/Santas Workshop/admin/stamp.dat</code></pre>
 <li><b><code>line 2: ...</code></b>: the second line of your file has a mistake. Nothing was saved. Each change must be on one line.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-impact.html">← See what a change would hit</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-layout.html">Place boxes and highlight a group →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

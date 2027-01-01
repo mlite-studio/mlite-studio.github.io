@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Save, and go back to Modelio · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -11,8 +11,7 @@
 <p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
 <h1 id="save-and-go-back-to-modelio">Save, and go back to Modelio</h1>
 <p><b>What you get:</b> your changes in the project's own files. Modelio opens them as usual.</p>
-<p><b>Before you start:</b> use Chrome or Edge. Other browsers cannot write into a folder. Work on a copy of the project that is in Git, with nothing
-waiting to be committed (<a href="cli-modelio-git.html">why, and how</a>). Close the project in Modelio.</p>
+<p><b>Before you start:</b> use Chrome or Edge. Other browsers cannot write into a folder. Work on a copy of the project that is in Git, with nothing waiting to be committed (<a href="cli-modelio-git.html">how</a>). Close the project in Modelio. In short: <a href="safe.html">is my project safe?</a></p>
 <h2 id="1-see-what-will-be-saved">1. See what will be saved</h2>
 <p>The number beside the floppy disk says how many changes are not in the files yet. Click it: a list says in plain words what is different.</p>
 <p class="picture"><a href="img/app-changes.png"><img src="img/app-changes.png" alt="The list What will be saved: the class Lump of coal renamed, a new attribute, and two boxes moved on the diagram Letters and presents; at its foot the files that Save writes" width="800" height="496" loading="lazy"></a></p>
@@ -22,17 +21,16 @@ waiting to be committed (<a href="cli-modelio-git.html">why, and how</a>). Close
 <li><b>Something you deleted</b> has nothing to click. Its line says where it was. <b>"Also removed: 1 import held by TestMain, which mlite does not show"</b>: Save takes this out too, as Modelio does; it belongs to something mlite cannot show, such as a class whose package is missing. To keep it, undo before you save.</li>
 <li><b>Which files Save writes</b>, at the end, names each file. In a shared page, a new project or an exchange file it says what happens instead.</li>
 </ul>
-<p>To take something back, use Undo, also after you saved: save again, and the files are as they were before. You never have to open the list: Save works as before.</p>
+<p>To take something back, use Undo, also after you saved: save again, and the model in the files is as it was before (<code>stamp.dat</code> is new). Undo ends when you close the page, so it is no backup. You never have to open the list: Save works as before.</p>
 <h2 id="2-save">2. Save</h2>
 <p>Click the floppy disk at the top left, or press Ctrl+S (Cmd+S on a Mac). The first time, the browser asks if the app may
 change the folder: say yes.</p>
 <p class="picture"><a href="img/app-save.png"><img src="img/app-save.png" alt="After a save: the class is named Lump of recycled coal, and the line at the bottom says Saved 6 files into Santas Workshop" width="960" height="600" loading="lazy"></a></p>
 <p>The number, and a small red dot on the floppy disk, mean: there are changes that are not in the files. They go away when everything is saved, or when you undo back to
 what was saved.</p>
-<p>The bottom line says how many files were written. One new name can change several files, because Modelio writes a name in each file that uses it.</p>
+<p>The bottom line says how many files were written. One new name can change several files, because Modelio writes a name in each file that uses it. A change that mlite cannot write is left out and named there, and the rest is saved: <a href="safe.html#how-a-save-can-end">how a save can end</a>.</p>
 <h2 id="3-see-what-changed">3. See what changed</h2>
-<p>If you use Git, <code>git status</code> lists the files and <code>git diff</code> shows each change. Only what you changed is different, plus a
-file <code>stamp.dat</code>, which tells Modelio to read the project again. In words: <a href="app-compare.html">compare two versions</a> in the app, or <a href="cli-compare.html"><code>mlite diff</code></a> on the command line, which reads a commit too.</p>
+<p>If you use Git, <code>git status</code> lists the files and <code>git diff</code> shows each change: what you changed, what went with something you deleted, and a file <code>stamp.dat</code>, which tells Modelio to read the project again. In words: <a href="app-compare.html">compare two versions</a> in the app, or <a href="cli-compare.html"><code>mlite diff</code></a> on the command line, which reads a commit too.</p>
 <h2 id="4-open-it-in-modelio">4. Open it in Modelio</h2>
 <p>Open the project in Modelio 6.2. Your changes are there. The small preview picture of a diagram stays old until you save that diagram in Modelio.</p>
 <h2 id="save-as-another-folder">Save as: another folder</h2>
@@ -53,20 +51,20 @@ file <code>stamp.dat</code>, which tells Modelio to read the project again. In w
 <li>A new project that you never saved is offered when you start the app again.</li>
 <li>Not kept: changes to a <a href="app-tours.html">tour</a>, and an Undo of something you had already saved: save again before you close the page.</li>
 </ul>
-<p>This is a safety net, not a save: it is in this browser on this computer only, for 30 days at most, and up to 10 MB for a project. Nothing is sent.
+<p>This is a safety net, not a save: it is in this browser on this computer only, for 30 days at most, up to about 10 MB for a project, and for the 20 projects you changed last. Nothing is sent.
 <b>Keep nothing in this browser</b>, in the menu <b>More</b>, removes all of it, with the <a href="app-look.html#1-open-a-model">list of the last projects</a>, and keeps nothing from then on.</p>
 <h2 id="save-in-a-page-that-somebody-sent-you">Save in a page that somebody sent you</h2>
-<p>A shared page has no folder behind it. There, Save downloads a small file with your changes. Send it to the person who has
+<p>A shared page has no folder behind it. There, Save downloads your changes, as one small file or, with SysML v2, several. Send them to the person who has
 the project. Such a page keeps nothing in your browser. More: <a href="app-shared-page.html">read a shared page</a>.</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b>"Modelio has this project open"</b>: close it in Modelio, then save again. If it is closed, Modelio stopped without cleaning up: open
-and close the project once in Modelio, or delete the file <code>.runtime/lock.dat</code> in the project folder.</li>
+and close the project once in Modelio, or delete the file <code>.runtime/lock.dat</code> in the project folder. <b>"Nobody can say whether Modelio has this project open"</b>, or <b>"whether another save is running"</b>: the browser may not look at the file that the message names. Nothing was written. Check that you may read that file and its folder, open the folder again, and save.</li>
 <li><b>The floppy disk is grey</b>: what you opened has no project folder. Hold the pointer on it: it says why, and what to do instead. For an exchange file, choose
 <b>Export exchange file</b> in the menu <b>More</b>.</li>
-<li><b>"The folder ... is not empty"</b>: a new project and Save as need an empty folder. Nothing was written. Choose another one, or make one.</li>
+<li><b>"The folder ... is not empty"</b>: a new project and Save as need an empty folder. Nothing was written. Choose another one, or make one. <b>"... is not of the copy and stays"</b>: Save as stopped, for example because the disk is full, and took its own files away again. The file that the message names came from another program meanwhile, or another program changed it. Choose another empty folder.</li>
 <li><b>Save as is grey in the menu</b>: a shared page and an exchange file hold only the model, not its settings and documents, and a <code>.zip</code> is only read. Open the project's folder.</li>
-<li><b>Save says that a file changed on the disk</b>: another program changed the project after you opened it, or saved into it, in any file. Nothing was written. Open the folder again and make your changes again.</li>
+<li><b>Save says that a file changed on the disk</b>: another program changed a file that Save was going to replace, or saved into the project, after you opened it. Nothing was written, or the line says how many files were. Open the folder again: the app offers your changes. Save does not look at the project's other files, so open the folder again after a <code>git pull</code> too.</li>
 <li><b>"mlite saves only into format 3, Modelio 6.2's"</b>: an older Modelio made this project (or a newer one). You can look at it and export it. To save, open it once in Modelio 6.2, which brings it to its own format. Keep a copy first. Then open the folder here again.</li>
 <li><b>"Not saved: nothing written: read back before it was put in place"</b>: the app reads the new files again before it writes them, and one of them did not say
 what it should. This is a fault of mlite, not yours. Your project stays as it was. Please send us the message and what you changed.</li>
@@ -90,7 +88,7 @@ Undo these changes and save again. <a href="app-limits.html">Known cases</a>.</l
 does not have that any more, so the app asks first. Get the newer one at <a href="https://mlite-studio.github.io">https://mlite-studio.github.io</a>, or load that page again.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="kinds.html">← Kinds of diagram</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-compare.html">Compare two versions of a model, in the app →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

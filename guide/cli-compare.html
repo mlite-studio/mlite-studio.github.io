@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>See what changed · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -53,12 +53,12 @@ git -C santas-workshop stash pop -q</code></pre>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b><code>no difference</code></b>, but you changed something: did you save it? mlite reads the files, not what is open in Modelio.</li>
-<li><b><code>not a clone of Git</code></b>: the folder has no history. Compare two folders, as in step 3.</li>
+<li><b><code>not in a Git clone</code></b>: the folder has no history. Compare two folders, as in step 3. <code>git cannot be run from here</code>: the WebAssembly download starts no other program, so it compares two folders only.</li>
 <li><b>A part <code>not read by mlite</code></b>: something in Modelio's files changed that mlite does not know. It says which file and which value; Modelio shows it.</li>
 <li><b>An element is <code>removed</code> and one of the same name <code>added</code></b>: it was deleted and made again. For Modelio that is another element.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-modelio-git.html">← Modelio and Git</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-document.html">Write the model as a document →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

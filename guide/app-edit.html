@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Change a diagram · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -53,14 +53,14 @@ show it again, drag it from the tree to the diagram.</li>
 <p>After each change, the app looks for mistakes and lists them at the bottom right. Click one to go to its element. In the
 picture, two classes have the same name. A warning does not stop you. An error means that the model makes no sense, for example a
 class that is a kind of itself. <a href="cli-check.html">More about the checks</a>.</p>
-<p>One warning has a button that mends it: <a href="app-sequence.html#a-frame-saved-with-version-05">a frame whose parts were saved in the wrong order</a>.</p>
+<p>Two warnings have a button that mends them: <a href="app-sequence.html#a-frame-saved-with-version-05">a frame whose parts were saved in the wrong order</a> (<code>CHK-18</code>), and a copied class that lists the associations of the first one (<code>CHK-25</code>).</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b>Nothing happens when you click a box</b>: a tool is still active. Press Escape.</li>
 <li><b>The bottom line says "refused"</b>: the reason follows. <code>read-only</code> means that mlite cannot change this kind of diagram.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-impact.html">← See what is linked to an element, in the app</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-layout.html">Make a diagram easy to read →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

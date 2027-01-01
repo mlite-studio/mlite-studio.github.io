@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Share the model as a page · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -15,13 +15,22 @@
 <p><b>Before you start:</b> <a href="app-look.html">open the project's folder</a> in the app, or <a href="app-make.html">begin a new project</a>.</p>
 <blockquote><p><b>The whole model is in the page</b>, not only what a tour shows. Whoever has the file can read all of it. Look at
 what the model holds before you send it.</p></blockquote>
+<h2 id="is-a-page-what-you-need">Is a page what you need?</h2>
+<div class="wide"><table>
+<thead><tr><th>The other person wants to...</th><th>Send</th></tr></thead>
+<tbody>
+<tr><td data-head="The other person wants to...">see this one diagram, and nothing else of the model</td><td data-head="Send"><a href="app-look.html#copy-a-picture">a picture</a>: <b>Copy image</b>, then paste it into a message</td></tr>
+<tr><td data-head="The other person wants to...">look at the whole model, try changes and send them to you</td><td data-head="Send">a page, as below</td></tr>
+<tr><td data-head="The other person wants to...">go on working in Modelio or mlite</td><td data-head="Send"><a href="app-zip.html">the project as a <code>.zip</code></a></td></tr>
+</tbody>
+</table></div>
 <h2 id="1-make-the-page">1. Make the page</h2>
 <p>In the menu <b>More</b> (three dots), choose <b>Share as a page...</b> The window says how large the page will be and what is in it:</p>
 <p class="picture"><a href="img/share-page.png"><img src="img/share-page.png" alt="The window Share as a page: the size, that the whole model is in it, a field for the title, a tick for each tour, one change not saved yet, and the buttons Download and Cancel" width="488" height="388" loading="lazy"></a></p>
 <ul>
 <li><b>Title</b> is what the reader sees at the top of the page.</li>
 <li><b>Tours</b>: take the tick away from a tour you do not want in it. The page opens on the first one. No tour yet? <a href="app-tours.html">Make one</a>.</li>
-<li><b>Changes not saved yet</b> are in the page. Your folder stays as it is.</li>
+<li><b>Changes not saved yet</b> are in the page. Your folder stays as it is. Does the window say that some changes <i>cannot be in it</i>? Modelio's files cannot hold them yet: whoever gets the page does not see them.</li>
 <li><b>Files that name a home folder</b> show the name of a computer's user. Whoever gets the page can read it.</li>
 <li><b>SysML v2</b>: does the project have <a href="app-sysmlv2.html">SysML v2 texts</a>? They are in the page too, with the part of the app that draws them and the language's standard library. That makes the page about 1 MB larger.</li>
 </ul>
@@ -35,10 +44,10 @@ what the model holds before you send it.</p></blockquote>
 <li><b>Share as a page is grey</b>: no project folder is open. A page is made of a project's folder. Unzip a <code>.zip</code> first, and open its folder.</li>
 <li><b>"this is such a page already"</b>: you are in a shared page. Send its file.</li>
 <li><b>"Not possible"</b> beside a tour: a step names something that is not in the model any more. Mend the tour, then try again.</li>
-<li><b>You want somebody to work on the model</b>: a page is only to look at. <a href="app-zip.html">Send the whole project as a <code>.zip</code></a>.</li>
+<li><b>You want somebody to work on the model</b>: in a page they can make changes and <a href="app-shared-page.html#send-your-changes-back">send them back to you</a>, but not save them into a project. For that, <a href="app-zip.html">send the whole project as a <code>.zip</code></a>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-zip.html">← Send the whole project as one .zip file</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-shared-page.html">Follow a story: read a shared page →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

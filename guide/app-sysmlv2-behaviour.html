@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>States, actions and messages in SysML v2 · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -38,15 +38,18 @@
 <li><b>To delete</b>, click a box or a line and press the Delete key. If arrows go with a box, mlite names them first. One Undo brings all of it back.</li>
 </ul>
 <h2 id="wait-send-and-what-a-state-does">Wait, send, and what a state does</h2>
-<figure><video controls muted loop playsinline preload="none" width="960" height="319" poster="img/sysmlv2-does.jpg" aria-label="A door waits for a key and sends a light; then a state of a lamp says what it does when it begins, while it lasts and when it ends"><source src="img/sysmlv2-does.mp4" type="video/mp4"></video><figcaption>Film: A door waits for a key and sends a light; then a state of a lamp says what it does when it begins, while it lasts and when it ends.</figcaption></figure>
+<figure><video controls muted loop playsinline preload="none" width="960" height="319" poster="img/sysmlv2-does.jpg" aria-label="A door waits for a key, sends a light, and knocks in a loop; then a state of a lamp says what it does when it begins, while it lasts and when it ends"><source src="img/sysmlv2-does.mp4" type="video/mp4"></video><figcaption>Film: A door waits for a key, sends a light, and knocks in a loop; then a state of a lamp says what it does when it begins, while it lasts and when it ends.</figcaption></figure>
 <ol>
 <li><b>To wait for something</b>, click <b>Accept</b>, then a place, and type a name. Then type what it waits for: <code>key : Key</code>, or a time, <code>after 5 [min]</code>. Press Enter.</li>
 <li><b>To send something</b>, click <b>Send</b>, then a place, and type a name. Then type what goes to whom: <code>Light to door</code>.</li>
+<li><b>To repeat something</b>, click <b>While</b> or <b>For</b>, then a place, and type a name. A step that you click onto its box is done each time. On the right, type the condition: <code>rounds &lt; 3</code>. A <i>For</i> goes through a list: <code>(1, 2, 3)</code>.</li>
+<li><b>To do something only if</b>, click <b>If</b> in the same way. Click a step onto its box, and mlite asks whether it goes into <i>then</i> or <i>else</i>.</li>
+<li><b>To set a value</b>, click <b>Assign</b>, then a place, and type a name. Then type what gets which value: <code>rounds := rounds + 1</code>.</li>
 <li><b>To say what a state does</b>, click the state. On the right, type an action at <i>On entry</i>, <i>During</i> or <i>On exit</i>: one that is there, or a new name. To take it out, empty the field.</li>
 </ol>
 <ul>
 <li><b>To change it,</b> double-click the words in the box, or type on the right. <i>Type accepted</i> and <i>Type sent</i> offer what your text defines.</li>
-<li><b>A field that you cannot type in</b> says why, for example when the action has a body of its own. Change that in the text.</li>
+<li><b>A field that you cannot type in</b> says why, for example when the action has a body of its own. Change that in the text, and the order of the steps in a loop too.</li>
 </ul>
 <h2 id="see-the-steps-of-an-action">See the steps of an action</h2>
 <p>Does your text say what is done, and in which order? mlite draws that too.</p>
@@ -58,8 +61,11 @@
 </ol>
 <p>A thick bar is where several go on at the same time, or wait for each other. A diamond is where one way is chosen, or where ways meet. To make actions and arrows: <a href="#make-states-and-actions">the palette</a>.</p>
 <p><b>Who does which step?</b> Click <b>Lanes</b> above the diagram.</p>
-<figure><video controls muted loop playsinline preload="none" width="960" height="646" poster="img/sysmlv2-lanes.jpg" aria-label="The repair of a bike, first as steps, then with a lane for each part that does some of them"><source src="img/sysmlv2-lanes.mp4" type="video/mp4"></video><figcaption>Film: The repair of a bike, first as steps, then with a lane for each part that does some of them.</figcaption></figure>
-<p>Each part has a lane with its steps; the lane without a name has those that nobody does. A step of two stands in the lane of the first, and its box names the other. The text of a part says it: <code>perform repair.mend;</code>. While the lanes are there, mlite places the boxes; click <b>Lanes</b> again to have your own places back.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="646" poster="img/sysmlv2-lanes.jpg" aria-label="The repair of a bike, first as steps, then with a lane for each part that does some of them; one step is dragged to another lane"><source src="img/sysmlv2-lanes.mp4" type="video/mp4"></video><figcaption>Film: The repair of a bike, first as steps, then with a lane for each part that does some of them; one step is dragged to another lane.</figcaption></figure>
+<p>Each part has a lane with its steps; the lane without a name has those that nobody does. A step of two stands in the lane of the first, and its box names the other. While the lanes are there, mlite places the boxes; click <b>Lanes</b> again to have your own places back.</p>
+<ul>
+<li><b>To say who does a step</b>, drag it to another lane. Or click it and choose a part at <i>Performed by</i> on the right: this makes the first lane too. mlite writes <code>perform repair.mend;</code> into the text of that part. If it cannot, it says why: a step of two, for example, is changed on the right.</li>
+</ul>
 <h2 id="see-who-sends-what-to-whom">See who sends what to whom</h2>
 <p>Does your text have messages? Then mlite draws them from the top down, in the order that the text gives.</p>
 <figure><video controls muted loop playsinline preload="none" width="960" height="815" poster="img/sysmlv2-sequence.jpg" aria-label="A present on its way down a chimney as a sequence; one lifeline is moved to the side, and its messages go along"><source src="img/sysmlv2-sequence.mp4" type="video/mp4"></video><figcaption>Film: A present on its way down a chimney as a sequence; one lifeline is moved to the side, and its messages go along.</figcaption></figure>
@@ -81,17 +87,15 @@
 <li><b>The height is the time.</b> Between two messages, the new one goes between them in the text too. If you click the boxes at the top, it is the last one.</li>
 <li><b>To use a part that is there already</b>, click <b>Reference</b>, then a place, and type its name, for example <code>car.engine</code>.</li>
 <li><b>To mark a moment</b>, click <b>Event</b>, then a dashed line. <b>Then</b> says that one event comes after another: click the first, then the second. An event with no order stands above the messages, for the text does not say when it is.</li>
-<li><b>To delete</b>, click an arrow or a dot and press the Delete key. The lifelines stay.</li>
 </ul>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-<li><b>Under the diagram, a line says what it does not show.</b></li>
-<li><b>An example to open:</b> <a href="app-sysmlv2.html#an-example-to-open">Robo-Santa</a> has all three: under <i>Night</i> the row <b>States of Night</b>, under <i>DeliverPresent</i> the row <b>Actions of DeliverPresent</b>, under <i>Handover</i> the row <b>Sequence of Handover</b>.</li>
+<li><b>Under the diagram, a line says what it does not show.</b> An example to open: <a href="app-sysmlv2.html#an-example-to-open">Robo-Santa</a> has all three: under <i>Night</i> the row <b>States of Night</b>, under <i>DeliverPresent</i> the row <b>Actions of DeliverPresent</b>, under <i>Handover</i> the row <b>Sequence of Handover</b>.</li>
 <li><b>In the tree,</b> an arrow without a name says what it joins, <code>off → on</code>. All arrows of a diagram stand in one row, for example <b>5 lines</b>: click its triangle to see them.</li>
-<li><b>Not there yet:</b> a message moved up or down, loops and lanes made with the mouse, a sequence in a sequence, and time slices.</li>
+<li><b>Not there yet:</b> a message moved up or down, a sequence in a sequence, and time slices.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-sysmlv2.html">← Write a model in SysML v2</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysmlv2-keywords.html">Your own keywords in SysML v2 →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

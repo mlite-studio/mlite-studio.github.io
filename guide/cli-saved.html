@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>What the command line can save · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -11,16 +11,15 @@
 <p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · on the command line</p>
 <h1 id="what-the-command-line-can-save">What the command line can save</h1>
 <p><b>What you get:</b> a quick answer to "can mlite write this change into my project?"</p>
-<p><code>mlite save</code> writes all changes of your file or none. When it cannot write one of them, it says <code>not written ...</code> with the reason and ends
-with exit code 3. <code>--partial</code> leaves that change out and saves the rest. If one of several deletes cannot be written, all of them are left out.</p>
+<p><code>mlite save</code> writes all changes of your file or none. When it cannot write one of them, it says <code>not written ...</code> with the reason and ends with exit code 3. <code>--partial</code> leaves that change out and saves the rest, other deletes too. More: <a href="safe.html">is my project safe?</a></p>
 <h2 id="for-every-kind-marked-yes-in-kinds-of-diagramkindsmd">For every kind marked "yes" in <a href="kinds.html">kinds of diagram</a></h2>
 <ul>
 <li>Make a diagram. Make elements and links. Show them, hide them, delete them.</li>
 <li>Change names, descriptions and texts.</li>
 <li>Move and resize boxes. Bend lines. Move the text of a line.</li>
 <li>Change the colours and the path of one line.</li>
-<li>Change the colours and the font of one box, on class and deployment diagrams, ArchiMate views and BPMN diagrams. On the other kinds, the boxes take the
-colours of their diagram.</li>
+<li>Change the colours and the font of one box, on class, deployment, SysML and BPMN diagrams and ArchiMate views. On the other kinds, the boxes take the
+colours of their diagram, but for packages and notes.</li>
 <li><a href="cli-layout.html#put-a-colour-behind-some-boxes">Draw shapes</a> behind or over the boxes.</li>
 </ul>
 <h2 id="kind-by-kind">Kind by kind</h2>
@@ -34,7 +33,7 @@ colours of their diagram.</li>
 <tr><td data-head="Diagram">Activity</td><td data-head="Also saved">partitions, pins, objects, an arrow's name, guard and weight</td><td data-head="Not yet">structured nodes, time events</td></tr>
 <tr><td data-head="Diagram">Sequence</td><td data-head="Also saved">messages with their answers, a message moved up or down, frames with conditions, references, state invariants, gates, part decompositions</td><td data-head="Not yet">another lifeline for the end of a message: delete it and make it again; what a lifeline stands for</td></tr>
 <tr><td data-head="Diagram">ArchiMate view</td><td data-head="Also saved">all 60 kinds of element, boxes in boxes, notes, the strength of an influence</td><td data-head="Not yet">changes on a viewpoint diagram; another end for a relationship: delete it and make it again</td></tr>
-<tr><td data-head="Diagram">BPMN process</td><td data-head="Also saved">steps, transactions, ad hoc sub-processes, call activities, business rules, what a step calls, events, gateways, data, data stores, lanes and their size, and the arrows between them; data on an arrow between two steps, which moves with it; a step moved to another lane; an event on the border of a step, which moves and goes with it</td><td data-head="Not yet">a lane inside a lane, a lane put somewhere else; an event moved from one step to another: delete it and make a new one</td></tr>
+<tr><td data-head="Diagram">BPMN process</td><td data-head="Also saved">steps, transactions, ad hoc sub-processes, call activities, business rules, what a step calls, events, gateways, data, data stores, lanes, their size and their order, also a lane inside a lane, put into another one or taken out, and the arrows between them; data on an arrow between two steps, which moves with it; a step moved to another lane; an event on the border of a step, which moves and goes with it</td><td data-head="Not yet">an event moved from one step to another: delete it and make a new one</td></tr>
 <tr><td data-head="Diagram">BPMN sub-process</td><td data-head="Also saved">a step that holds steps of its own, made with its own diagram; what is in it</td><td data-head="Not yet">lanes in it; its steps on the diagram around it</td></tr>
 <tr><td data-head="Diagram">BPMN collaboration</td><td data-head="Also saved">pools, of a process or empty, and the messages between them; a process deleted leaves its pool</td><td data-head="Not yet">the steps a pool shows: change them on the process's own diagram</td></tr>
 <tr><td data-head="Diagram">SysML</td><td data-head="Also saved">blocks, constraint blocks, value types and flow specifications, their values and constraints, parts and ports, made, renamed, changed, shown, moved, hidden and deleted; connectors between ports and parts, made, shown, bent, hidden and deleted, with the item flows on them; block definition, internal block, parametric (values bound to a constraint's parameters) and package diagrams</td><td data-head="Not yet">an item flow on an association, or against the way of a one-way connector (Modelio would not show it: turn it); a connector's ends (delete it and connect again); a changed port in the parts made before (change each part's port too, or Modelio's audit reports the old type); another link than a connector to a part or a port</td></tr>
@@ -44,8 +43,7 @@ colours of their diagram.</li>
 </tbody>
 </table></div>
 <p>Viewpoint diagrams are read only.</p>
-<p>A new diagram has Modelio's plain style, <code>default</code>. Modelio itself gives a new one the style of the project, <code>Cobalt</code> in a new project: choose it in
-Modelio if you want those colours. Modelio 6.2 has opened files of each kind that mlite wrote.</p>
+<p>A new diagram has Modelio's plain style, <code>default</code>. Modelio itself gives a new one the style of the project, <code>Cobalt</code> in a new project: choose it in Modelio if you want those colours. Modelio 6.2 has opened files of each kind that mlite wrote.</p>
 <h2 id="more-than-one-element-at-a-time">More than one element at a time</h2>
 <ul>
 <li><b>Move an element to another package</b>, with all it holds: <code>{"cmd": "reparent", "id": "&lt;ID&gt;", "owner": "&lt;ID or path of the new package&gt;"}</code></li>
@@ -57,16 +55,16 @@ or <code>"after"</code>. <code>mlite show</code> lists what an element holds in 
 <code>data/fragments</code>. An element goes from one fragment to another with all it holds. Modelio 6.2 has opened a project
 saved so and read all of it. An element with an attached document stays in its fragment: the command is refused.</p>
 <h2 id="stereotypes">Stereotypes</h2>
-<p>A <b>stereotype</b> is a label that the project defines, such as «Attack». Put it on an element, a line or a diagram, set a value, take it off:</p>
+<p>A <b>stereotype</b> is a label that the project defines, such as «Attack». Put it on an element, a line or a diagram, and take it off. Set its values on an element; on a line or a diagram, Modelio sets them:</p>
 <pre><code>{"cmd": "add_stereotype", "id": "&lt;ID or path&gt;", "stereotype": "Need"}
 {"cmd": "set_property", "id": "&lt;ID or path&gt;", "table": "Need", "key": "Priority", "value": "High"}
 {"cmd": "remove_stereotype", "id": "&lt;ID or path&gt;", "stereotype": "Need"}</code></pre>
 <ul>
-<li>Make your own: a profile in <code>LocalModule</code>, then a stereotype, then its properties. One line each:
-<pre><code>{"cmd": "create", "id": "@p", "kind": "Profile", "owner": "Santa/LocalModule", "name": "Workshop"}
-{"cmd": "create", "id": "@g", "kind": "Stereotype", "owner": "Santa/LocalModule/Workshop", "name": "Gift", "for": "Class"}
-{"cmd": "create", "id": "@w", "kind": "PropertyDefinition", "owner": "Santa/LocalModule/Workshop/Gift", "name": "weight", "type": "Integer"}</code></pre></li>
-<li>An <b>icon</b> shows it on diagrams: <code>{"cmd": "set", "id": "Santa/LocalModule/Workshop/Gift", "icon": "gift.png"}</code>, a PNG file beside your edits,
+<li>Make your own: a profile in <code>LocalModule</code>, then a stereotype, then its properties. One line each. <code>@p</code> is a name of your choice for a new thing, used once in a project:
+<pre><code>{"cmd": "create", "id": "@p", "kind": "Profile", "owner": "Santas Workshop/LocalModule", "name": "Workshop"}
+{"cmd": "create", "id": "@g", "kind": "Stereotype", "owner": "Santas Workshop/LocalModule/Workshop", "name": "Gift", "for": "Class"}
+{"cmd": "create", "id": "@w", "kind": "PropertyDefinition", "owner": "Santas Workshop/LocalModule/Workshop/Gift", "name": "weight", "type": "Integer"}</code></pre></li>
+<li>An <b>icon</b> shows it on diagrams: <code>{"cmd": "set", "id": "Santas Workshop/LocalModule/Workshop/Gift", "icon": "gift.png"}</code>, a PNG file beside your edits,
 24 by 24 pixels at most. <code>image</code>, 48 by 48, is drawn in place of the box. <code>""</code> takes one off. <code>"for": "ClassDiagram"</code> makes <a href="app-own-diagrams.html#write-it-as-a-text">a kind of diagram</a>.</li>
 <li>A wrong name is refused, and the message lists the names that exist. If two stereotypes have one name, write the profile before it: <code>Shop.Need</code>.</li>
 <li>One that does not fit is refused too: <code>«Risk» is not for a Class: it may carry «AND», «Attack», ...</code>.</li>
@@ -82,7 +80,7 @@ Give them another type, then delete the class: one save does both (up to 0.3.0, 
 </ul>
 <p>How to write each change: <code>mlite help commands</code> lists them, and <code>mlite help move</code> explains one.</p>
 <h2 id="a-save-that-is-refused">A save that is refused</h2>
-<p>A save is all or nothing. When a file cannot be written, or the disk is full, your project stays as it was. The exit code is then 2.</p>
+<p>When a file cannot be written, or the disk is full, mlite puts back what it had written, and your project stays as it was. The exit code is then 2. Two cases are different, and a message below says each: mlite was stopped in the middle of a save, or a file could not be put back.</p>
 <ul>
 <li><b><code>mlite saves only into format 3, Modelio 6.2's</code></b>: an older Modelio made this project (or a newer one). mlite can read it, draw it and export it.
 To change it, open it once in Modelio 6.2, which brings it to its own format. Keep a copy first.</li>
@@ -93,11 +91,11 @@ should. This is a fault of mlite, not yours. Your project stays as it was. Pleas
 this tells Modelio to read the files again. The message also names other files the save left, with names that end in <code>.mlite-new</code>: delete these. The same message comes when two saves run at once: wait for the first, then save again.</li>
 <li><b><code>the project changed since it was read, by another save</code></b>: another save ended while mlite worked on yours. Nothing of yours was saved. Run the command again.</li>
 <li><b><code>ID ... has capital letters</code></b>, or <b><code>ID ... is already used</code></b>: a new element needs a new ID in small letters. The message gives the ID in small letters; <code>uuidgen | tr A-Z a-z</code> makes a new one.</li>
-<li><b><code>written and not put back: ...</code></b>: a file could not be written, and one before it could not be put back. Its old text is beside it, in a file whose name ends
-in <code>.mlite-new</code>. Give that file its old name again, or go back with Git.</li>
+<li><b><code>written and not put back: ...</code></b>: a file could not be written, and one before it could not be put back. The message says of each what is left: its old text
+beside it, in a file whose name ends in <code>.mlite-new</code> (give that file its old name again, or go back with Git); no whole copy, for example when the disk is full (go back with Git, or to your copy); or a new file, which you remove.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-commands.html">← Every command</a></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

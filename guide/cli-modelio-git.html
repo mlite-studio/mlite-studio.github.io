@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Modelio and Git · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -12,7 +12,7 @@
 <h1 id="modelio-and-git">Modelio and Git</h1>
 <p><b>What you get:</b> a safe way to work on one model with both Modelio and mlite.</p>
 <p><b>Before you start:</b> your model is a Modelio 6.2 project. mlite works on the same files as Modelio, so there is nothing to export or import.</p>
-<p><b>No Git?</b> Close the project in Modelio, copy its whole folder, and work in the copy. Looking changes nothing; only a save writes. To go back, delete
+<p><b>No Git?</b> Close the project in Modelio, copy its whole folder, and work in the copy. Looking changes nothing; <a href="safe.html">a save writes</a>. To go back, delete
 the copy and take the first folder again. With Git you also see what changed, and can take back one step: the rest of this page.</p>
 <p>The rule is simple: <b>one program at a time</b>, and <b>commit before you change the program</b>.</p>
 <h2 id="from-modelio-to-mlite">From Modelio to mlite</h2>
@@ -31,7 +31,7 @@ the copy and take the first folder again. With Git you also see what changed, an
 <pre><code>git -C santas-workshop status --short</code></pre>
 <pre class="out"><code> M "data/fragments/Santas Workshop/admin/stamp.dat"
 …</code></pre>
-<p><code>git -C santas-workshop diff</code> shows the changes in the files. <code>M</code> is a changed file, <code>D</code> a deleted one, and <code>??</code> a new one. mlite changes only the values you changed. The file <code>stamp.dat</code> always changes:
+<p><code>git -C santas-workshop diff</code> shows the changes in the files. <code>M</code> is a changed file, <code>D</code> a deleted one, and <code>??</code> a new one. mlite changes the values you changed, and takes out links that go with something you deleted. The file <code>stamp.dat</code> always changes:
 it tells Modelio to read the project again.</p>
 <h2 id="from-mlite-to-modelio">From mlite to Modelio</h2>
 <ol>
@@ -43,11 +43,15 @@ git -C santas-workshop commit -q -m "Recycled coal"</code></pre></li>
 <p>The small preview picture of a changed diagram stays old until you save that diagram in Modelio.</p>
 <h2 id="take-a-change-back">Take a change back</h2>
 <ul>
-<li><b>Not committed yet</b>, throw it all away: <code>git restore .</code> for changed files, then <code>git clean -n</code> to list the new ones and
-<code>git clean -f -d</code> to delete them. Be sure: Git cannot bring them back.</li>
-<li><b>Already committed</b>, make a new commit that undoes the last one:
+<li><b>You work in a copy:</b> delete the copy, and take the first folder again.</li>
+<li><b>With Git, nothing gets lost this way:</b> commit first, as above, also what you do not want to keep. Then make a new commit that undoes that one. Git has both:
 <pre><code>git -C santas-workshop revert --no-edit HEAD</code></pre></li>
+<li><b>One save that is not committed, file by file:</b> <code>mlite save</code> named each file after <code>written</code> or <code>removed</code>, and <code>git -C santas-workshop status --short -uall</code> lists them too.
+Marked <code>M</code> or <code>D</code> there: <code>git -C santas-workshop restore "&lt;file&gt;"</code> gets the last committed one back, without any change you made in it since. Marked <code>??</code>: the save made it, so delete it.
+A file that the save did not name is not its work: leave it.</li>
 </ul>
+<p>Do not use <code>git restore .</code> with <code>git clean</code>. They reach every file in the folder, also somebody else's work that is not committed, and Git cannot bring it back.
+<code>git clean -n</code> does not even list the new folders that <code>git clean -f -d</code> deletes.</p>
 <h2 id="what-not-to-put-in-git">What not to put in Git</h2>
 <p>Modelio makes some files again on each computer. Name them in a file <code>.gitignore</code> in the project folder. At least: <code>.runtime/</code></p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
@@ -58,7 +62,7 @@ Modelio, or delete the file <code>.runtime/lock.dat</code>.</li>
 <li><b>Two people changed the model at the same time</b>: Git may not be able to join the two versions. Share a model by taking turns.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-check.html">← Check a model</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-compare.html">See what changed →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

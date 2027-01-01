@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Check a model · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -59,7 +59,7 @@ pair. Write down both associations (<code>mlite show santas-workshop &lt;the ID&
 <li><b>An error <code>CHK-14</code></b>: mlite 0.1.1 left something in a diagram when it deleted an attribute or an operation. Hide the box of that class and save, then show it again and save.</li>
 <li><b>A warning <code>CHK-18 ... its operands stand as ...</code></b>: the app 0.5 could save the parts of a frame in another order than Modelio shows. If mlite draws them as you want them, save <code>{"cmd": "arrange", "id": "&lt;the ID in the line&gt;"}</code> (mlite 0.2.0 or newer).</li>
 <li><b>An error <code>CHK-19 ... Modelio's files have no place for it</code></b>: mlite 0.1.2 or earlier let you draw a line between two things that Modelio never joins, for example a generalization from a lifeline to a package. Modelio loses it when it saves. Delete the line with <code>{"cmd": "delete", "id": "&lt;the ID in the line&gt;"}</code>. The message says what you can join instead. An <code>InformationFlow</code> in this error keeps Modelio from opening its package: delete it too. A warning <code>CHK-19</code> is a line that Modelio keeps, but would not let you draw.</li>
-<li><b>An error <code>CHK-20 ... lists its note</code></b>: Modelio does not open this process. Delete the note and save, then write it again and save.</li>
+<li><b>An error <code>CHK-20 ... lists its note</code></b>: Modelio does not open this process. Delete the note and save, then write it again and save. <b>An error <code>CHK-30 ... has no region</code></b>: mlite 0.8.0 or earlier, or the app 0.15 or earlier, deleted the region of this state machine, and its states with it. Modelio needs the region. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>: the machine has a region again, an empty one. To have the states back, go back with Git to the state before that save. Your mlite must be 0.9.0 or newer. <b>An error <code>CHK-31 the lane ... lists the BpmnProcess ...</code></b>: mlite 0.8.0 or earlier put a whole process into this lane, and Modelio may not open the file. The command in <code>{ }</code> at the end of the line takes it out, in the same way; the process itself stays.</li>
 <li><b>An error <code>CHK-21 ... Modelio cannot load it</code></b>: do not open the project in Modelio yet: it would lose a part of this diagram, without a message. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code> (in the app: move a box of that diagram, save). Your mlite must be 0.2.0 or newer.</li>
 <li><b>An error <code>CHK-22 ... lists it as its own too</code></b>: mlite 0.1.1 or 0.1.2 copied an operation, and the copy has the activity of the first one instead of its own. Copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>. Your mlite must be 0.2.0 or newer.</li>
 <li><b>An error <code>CHK-23 ... stands inside the box of</code></b>: mlite 0.2.0 or earlier put a note into this box. With a note in a class's box, Modelio opens the whole diagram <b>empty</b>. Nothing is lost: copy the command in <code>{ }</code> at the end of the line into <code>mend.jsonl</code> and run <code>mlite save &lt;project&gt; --apply mend.jsonl</code>. The diagram opens again. The note is still in the model: <code>show</code> it without <code>parent</code>, in a second save. Your mlite must be 0.3.0 or newer.</li>
@@ -71,7 +71,7 @@ pair. Write down both associations (<code>mlite show santas-workshop &lt;the ID&
 <li><b><code>mlite save</code> did not stop at an error</b>: <code>save</code> does not run the checks. Always run <code>check</code> yourself first.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-links.html">← Link SysML v2 to the rest of a model</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-modelio-git.html">Modelio and Git →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

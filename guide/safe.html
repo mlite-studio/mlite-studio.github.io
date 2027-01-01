@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
+<title>Is my project safe? · mlite user guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
+<h1 id="is-my-project-safe">Is my project safe?</h1>
+<p><b>What you get:</b> what mlite writes into your files, when, and what to do if a save goes wrong.</p>
+<p><b>Before you start:</b> three habits keep you safe.</p>
+<ol>
+<li>Work in a <b>copy</b> of the project, or in <a href="cli-modelio-git.html">Git</a> with nothing waiting to be committed.</li>
+<li><b>Close the project in Modelio.</b> While Modelio has it open, mlite refuses to save. (VS Code still saves a SysML v2 text you type; Modelio does not read those.)</li>
+<li>After your first save, open the project in <b>Modelio 6.2</b> and look at your diagrams before you go on.</li>
+</ol>
+<p>To look without any risk, <a href="app-zip.html">open the project's <code>.zip</code></a>: mlite never writes into one that you open.</p>
+<h2 id="what-writes-into-your-project">What writes into your project</h2>
+<div class="wide"><table>
+<thead><tr><th>Where</th><th>This writes</th><th>This does not</th></tr></thead>
+<tbody>
+<tr><td data-head="Where">The app</td><td data-head="This writes"><b>Save</b></td><td data-head="This does not">opening, looking, editing. Changes you did not save <a href="app-save.html#changes-you-did-not-save">stay in this browser</a>. <b>Save as</b> writes into another, empty folder</td></tr>
+<tr><td data-head="Where">VS Code</td><td data-head="This writes">Cmd+S (Ctrl+S), and VS Code's <b>Auto Save</b> when it is on. A new SysML v2 text gets its file at once. <a href="vscode.html#what-one-save-writes">What one save writes</a></td><td data-head="This does not">opening, looking, editing</td></tr>
+<tr><td data-head="Where">Command line</td><td data-head="This writes"><code>mlite save</code> and <code>mlite link</code>, at once and without a question</td><td data-head="This does not">the other commands read the project. With <code>-o</code> they write the file you name, and most replace one that is there: name a file outside the project</td></tr>
+</tbody>
+</table></div>
+<h2 id="what-a-save-changes">What a save changes</h2>
+<ul>
+<li>The files of what you changed. One new name can change several files, because Modelio writes a name wherever it is used.</li>
+<li><b>When you delete something</b>, links to it that mlite does not show can go too, as in Modelio. They are named: <b>Also removed</b>, in <a href="app-save.html#1-see-what-will-be-saved">the list before you save</a>, or a line of <code>mlite save</code>.</li>
+<li><code>stamp.dat</code>, which tells Modelio to read the project again, and Modelio's own list of the elements (<code>.index</code>), which it makes again.</li>
+</ul>
+<p><b>Did somebody else change the project meanwhile?</b> A save looks at the files it is going to replace or delete, and at <code>stamp.dat</code>, which each save of Modelio
+and mlite changes. If they are not as mlite read them, it stops. It does not look at every file: after a <code>git pull</code>, open the project again.</p>
+<h2 id="how-a-save-can-end">How a save can end</h2>
+<div class="wide"><table>
+<thead><tr><th>It says</th><th>In your files</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td data-head="It says"><b>Saved</b>, or a line <code>written ...</code> for each file</td><td data-head="In your files">your changes</td><td data-head="Do this">look at them in Modelio, then commit</td></tr>
+<tr><td data-head="It says"><b>"... changes not saved yet"</b>, "... changes are not in the files yet", or <code>not written ...</code> with <code>--partial</code></td><td data-head="In your files">your changes, but not the ones it names</td><td data-head="Do this">undo those and make them in Modelio. Do not count on them once the project is closed</td></tr>
+<tr><td data-head="It says"><b>"Not saved"</b>, or an error, and no word of files written</td><td data-head="In your files">what was there before</td><td data-head="Do this">read the reason, then save again</td></tr>
+<tr><td data-head="It says"><b>"Not saved ... 3 of 8 files were written"</b>, "a save was stopped before its end", or "not put back"</td><td data-head="In your files">some new files, some old ones</td><td data-head="Do this">do not open it in Modelio yet. Follow the steps for <a href="app-save.html#if-it-does-not-work">the app</a> or <a href="cli-saved.html#a-save-that-is-refused">the command line</a></td></tr>
+</tbody>
+</table></div>
+<p>The app and VS Code save what they can and name the rest. The command line saves nothing when it cannot write one change, unless you say <code>--partial</code>.</p>
+<h2 id="what-is-not-a-backup">What is not a backup</h2>
+<ul>
+<li><b>Undo</b> goes back to how you opened the project, and is gone when you close it. To undo what you saved, undo and save again.</li>
+<li><b>What the browser keeps</b> is on this computer only, for a time, and can be lost.</li>
+</ul>
+<p>A copy, a <a href="app-zip.html"><code>.zip</code></a> or a commit is one. How to go back: <a href="cli-modelio-git.html#take-a-change-back">take a change back</a>.</p>
+<p>mlite sends your model nowhere. An <a href="cli-agent.html">AI agent</a> that uses it sends what it reads to the company that runs it.
+mlite is an experiment, and earlier versions had faults: <a href="https://mlite-studio.github.io/cli/#known-faults">see if one touches you</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-look.html">← Look around in the app</a></span><a href="index.html">All pages</a><span><a rel="next" href="example.html">Get the example, Santa&#x27;s workshop →</a></span></nav>
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
+<a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
+</body>
+</html>

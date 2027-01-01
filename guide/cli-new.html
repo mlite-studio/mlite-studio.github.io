@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Start a new model · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -41,7 +41,7 @@ package is a folder of the model. Its path is <code>Sleigh garage/sleigh garage<
 <li><code>style</code> with <code>CLASS_ATT_GROUPVISIBLE</code> shows the attributes in the box. A new box hides them.</li>
 </ul>
 <p><b>The IDs.</b> Every new thing needs an ID that nothing else has. The ones above are easy to read, and good for this exercise only. For
-your own model, make each one with <code>uuidgen | tr A-Z a-z</code>.</p>
+your own model, make each one with <code>uuidgen | tr A-Z a-z</code>. Or write a name of your choice with <code>@</code>, such as <code>"id": "@elf"</code>, and use it again on the next lines: mlite makes the ID from it.</p>
 <h2 id="3-check-save-and-draw">3. Check, save and draw</h2>
 <pre><code>mlite check garage --apply garage.jsonl
 mlite save garage --apply garage.jsonl
@@ -65,11 +65,11 @@ mlite render garage "Sleigh garage/sleigh garage/Garage" -o garage.svg</code></p
 <ul>
 <li><b><code>mlite new</code> says that the folder is not empty</b>: choose another name. It never writes over your files.</li>
 <li><b><code>ID not a UUID</code></b>: an ID must look like the ones above, with small letters.</li>
-<li><b><code>unknown ID or path</code></b>: a change cannot use the <i>path</i> of something made in the same file. Use its ID, as above.</li>
+<li><b><code>unknown ID or path</code></b>: a path starts with the name of the project, <code>Sleigh garage/...</code>. What it names must be there already, or be made on a line before.</li>
 <li><b>You ran <code>save</code> twice</b>: the second time, the IDs exist already and mlite refuses. That is right: the model is saved.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="install.html">← Install the command line</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-import.html">Import code →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

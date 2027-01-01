@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Place boxes and highlight a group · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -25,7 +25,7 @@ project in Git with nothing waiting to be committed.</p>
 <p><code>layout</code> changes nothing by itself. Without <code>--place</code>, it places all boxes of the diagram again. <code>--container &lt;ID&gt;</code> places only the
 boxes inside one box. <code>--only &lt;ID&gt;,&lt;ID&gt;</code> lays out only these boxes, where they are now, as <b>Tidy these</b> does in the app. <code>--spacing 40</code> is the room between two boxes. The answer <code>[]</code> means that there is nothing to change.</p>
 <p>A BPMN process is drawn from left to right, and a rectangle round some of its steps goes with them. When it cannot, the log line says <code>left=</code> and names the rectangle.</p>
-<p>It does not place the boxes of a sequence diagram, because their order has a meaning. The same is true for a diagram with partitions, or with a lane inside a lane. In a process with lanes each step stays in its lane, and the lanes get the height they need. Ports stay on the border of their box and turn to what they are joined to.</p>
+<p>It does not place the boxes of a sequence diagram, because their order has a meaning. The same is true for a diagram with pools, partitions, or a state with several regions. In a process with lanes each step stays in its lane, and the lanes get the height they need, lanes inside a lane too. Ports stay on the border of their box and turn to what they are joined to.</p>
 <h2 id="put-a-colour-behind-some-boxes">Put a colour behind some boxes</h2>
 <p>A <b>free drawing</b> is a shape that belongs to the picture, not to the model. Save this as <code>zone.jsonl</code>:</p>
 <pre><code>{"cmd": "draw", "diagram": "aabc3485-a693-4839-9ee0-d722a4b17538", "drawing": "zone", "kind": "Rectangle", "layer": "background", "x": 590, "y": 400, "width": 560, "height": 140, "text": "Under the tree", "style": {"FILLCOLOR": "255;240;200", "VALIGN": "Top"}}</code></pre>
@@ -40,7 +40,7 @@ mlite render santas-workshop aabc3485-a693-4839-9ee0-d722a4b17538 -o zone.svg</c
 <li><b>The zone hides the boxes</b>: write <code>"layer": "background"</code>.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="cli-change.html">← Change a model and save it</a></span><a href="index.html">All pages</a><span><a rel="next" href="cli-links.html">Link SysML v2 to the rest of a model →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

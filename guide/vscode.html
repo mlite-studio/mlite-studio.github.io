@@ -3,34 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Work in VS Code · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in VS Code</p>
 <h1 id="work-in-vs-code">Work in VS Code</h1>
-<p><b>What you get:</b> your Modelio project open in VS Code (Microsoft's free editor for text and code), with its diagrams to look at and to change, beside your other files.</p>
-<p><b>Before you start:</b> you need <a href="https://code.visualstudio.com">VS Code</a> 1.90 or later, and a Modelio 6.2 project folder. Take a copy, or a project that is in
-<a href="cli-modelio-git.html">Git</a>, and close it in Modelio. No project? Take <a href="example.html">Santa's workshop</a>.</p>
-<figure><video controls muted loop playsinline preload="none" width="960" height="540" poster="img/vscode.jpg" aria-label="Santa&#x27;s workshop opened in VS Code by a click on project.conf; the class Child gets the name Good child, Cmd+S saves, and Source Control shows which files changed"><source src="img/vscode.mp4" type="video/mp4"></video><figcaption>Film: Santa&#x27;s workshop opened in VS Code by a click on project.conf; the class Child gets the name Good child, Cmd+S saves, and Source Control shows which files changed.</figcaption></figure>
+<p><b>What you get:</b> your Modelio project open in VS Code (Microsoft's free editor for text and code), with its diagrams to look at and to change, beside your other files. And a model in SysML v2 as text, with its diagrams beside it.</p>
+<p><b>Before you start:</b> you need <a href="https://code.visualstudio.com">VS Code</a> 1.90 or later, and one of these:</p>
+<ul>
+<li><b>A Modelio 6.2 project folder.</b> Take a copy, or a project that is in <a href="cli-modelio-git.html">Git</a>, and close it in Modelio (<a href="safe.html">is my project safe?</a>). No project? Take <a href="example.html">Santa's workshop</a>.</li>
+<li><b>A folder with <code>.sysml</code> files</b>, or an empty one. You need no Modelio project: install mlite, then go to <a href="#write-sysml-v2-as-text-with-its-diagrams">SysML v2</a>.</li>
+</ul>
+<figure><video controls muted loop playsinline preload="none" width="960" height="540" poster="img/vscode.jpg" aria-label="Santa&#x27;s workshop in VS Code&#x27;s side bar; a diagram is opened from its tree; the class Child gets an attribute there and, on the diagram, the name Good child; Cmd+S saves, and Source Control shows which files changed"><source src="img/vscode.mp4" type="video/mp4"></video><figcaption>Film: Santa&#x27;s workshop in VS Code&#x27;s side bar; a diagram is opened from its tree; the class Child gets an attribute there and, on the diagram, the name Good child; Cmd+S saves, and Source Control shows which files changed.</figcaption></figure>
 <h2 id="install-it">Install it</h2>
 <ol>
-<li>Download the file <code>mlite-vscode-0.1.2.vsix</code> from <a href="https://mlite-studio.github.io/vscode/">https://mlite-studio.github.io/vscode/</a>.</li>
+<li>Download the file <code>mlite-vscode-0.2.0.vsix</code> from <a href="https://mlite-studio.github.io/vscode/">https://mlite-studio.github.io/vscode/</a>.</li>
 <li>In VS Code, open the view <b>Extensions</b>. Click the three dots at its top, then <b>Install from VSIX...</b>, and choose the file.</li>
 </ol>
 <p>It is not in VS Code's marketplace, so a search there does not find it.</p>
 <h2 id="open-and-change-a-model">Open and change a model</h2>
 <ol>
 <li><b>File</b>, <b>Open Folder...</b>: choose the folder that holds the file <code>project.conf</code>.</li>
-<li>Click <code>project.conf</code> in the Explorer, the list of files. The model opens: its tree, a diagram, and what you choose on the right.</li>
+<li>Click the sign <b>mlite</b> in the bar at the side. You see the models of the folder, each with the same tree as in the app. Click a diagram: it opens. Click an element: it is
+found on a diagram that shows it. A click on <code>project.conf</code> in the Explorer, the list of files, opens the model too.</li>
 <li>Double-click a box, type another name, press Enter. A dot on the tab says that it is not saved yet.</li>
-<li>Press Cmd+S (Ctrl+S on Windows and Linux). mlite writes only the files that changed. The view <b>Source Control</b> lists them when the folder is in Git.</li>
+<li>Or change it in the tree: the <b>+</b> at the end of a row adds to it, F2 renames it, Delete deletes it after a question. The model opens in a tab if it is not open yet. Cmd+Z takes the step back.</li>
+<li>Press Cmd+S (Ctrl+S on Windows and Linux), in the tree or in the model. mlite writes the files that changed (<a href="#what-one-save-writes">what one save writes</a>). The view <b>Source Control</b> lists them when the folder is in Git.</li>
 </ol>
+<h2 id="write-sysml-v2-as-text-with-its-diagrams">Write SysML v2 as text, with its diagrams</h2>
+<p>New in mlite for VS Code 0.2.0. <a href="app-sysmlv2.html">SysML v2</a> is a language of its own, and its models are text: files that end in <code>.sysml</code>. Here you type that text, which the app in the browser does not let you do.
+To try it, download <a href="app-sysmlv2.html#an-example-to-open">the example</a>, a robot in a few short files, unpack it, and open the folder <code>robo-santa</code> in VS Code.</p>
+<ol>
+<li>In the Explorer, open the folder <code>sysml</code> and click <code>battery.sysml</code>. A folder of your own can have its <code>.sysml</code> files anywhere; in a Modelio project they are in <code>sysml</code>. For a new one: the sign <b>mlite</b>, then the page with a plus above the tree, <b>New SysML v2 text</b>.</li>
+<li>Click the line <code>part def BatteryPack</code>, then <b>Diagram beside</b>, the small tree at the right end of the title bar. The field above the diagram chooses another one.</li>
+<li>Further down in <i>BatteryPack</i> is the line <code>bind charge = charger.input;</code>. Make a new line above it and type <code>part lamp : Guard;</code>. When the line is whole, the box is there. While it is half typed, the last picture stays, and a sentence says which line it waits for.</li>
+<li>Change the diagram: pull a box, press F2 for another name, take a tool of the palette at the side. The text follows. Cmd+Z takes the last step back, on whichever side it was.</li>
+<li>Press Cmd+S on the diagram: <a href="#what-one-save-writes">all texts of the folder are saved</a>. If you moved a box, a file that ends in <code>.places.json</code> is new or changed beside the text: it says where the boxes stand. Commit both.</li>
+</ol>
+<ul>
+<li><b>More diagrams:</b> in the tree, click a view to open it. Right-click a part or a package, then <b>New diagram...</b>, to make one.</li>
+<li><b>Find an element by its name:</b> click in the tree and press Cmd+T (Ctrl+T).</li>
+<li><b>IDs:</b> mlite writes an ID beside an element whose place you chose, and the editor does not show it. <b>Show the IDs in the text</b>, in the Command Palette, does.</li>
+<li><b>A library that several projects share</b>, with <a href="app-sysmlv2-keywords.html">keywords of your own</a>: name its folder in the setting <code>mliteSysmlv2.libraries</code>, whole or from the folder that is open, such as <code>../gadget-library</code>. VS Code must trust your folder, and reads the setting when it opens the window.</li>
+<li><b>Not on the diagram:</b> pulling a line to another end, and moving an element to another owner. Write that in the text.</li>
+</ul>
+<h2 id="what-one-save-writes">What one save writes</h2>
+<div class="wide"><table>
+<thead><tr><th>Cmd+S (Ctrl+S) in</th><th>Saves</th></tr></thead>
+<tbody>
+<tr><td data-head="Cmd+S (Ctrl+S) in">a SysML v2 text</td><td data-head="Saves">that text, and the files that your last changes on a diagram changed together with it</td></tr>
+<tr><td data-head="Cmd+S (Ctrl+S) in">a SysML v2 diagram, or its row in the tree</td><td data-head="Saves">all texts of the folder and the places of the boxes. Do they lie in a Modelio project? Then <b>that project comes first, with each change in it that is not saved yet</b></td></tr>
+<tr><td data-head="Cmd+S (Ctrl+S) in">a Modelio diagram, or its row in the tree</td><td data-head="Saves">the project, then the SysML v2 texts in its folder</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Before you save, look for dots on other tabs: they are changes that may go along. Undo what you only tried.</li>
+<li>When the project cannot be saved, its texts are not saved either. When one text cannot, a message names it, and the rest is saved.</li>
+<li>With VS Code's <b>Auto Save</b> on, VS Code saves without being asked, also what you only tried.</li>
+</ul>
 <h2 id="the-same-as-in-the-browser">The same as in the browser</h2>
 <p>It is the same app. The tree, the palettes, the <a href="app-edit.html#the-checks">checks</a>, <a href="app-tours.html">tours</a>, <a href="app-share.html">Share as a page</a>, <a href="app-document.html">Document</a> and
 <a href="app-compare.html">Compare</a> work as this guide says, and the <a href="app-limits.html">limits</a> are the same.</p>
-<p>mlite for VS Code 0.1.2 is older than the app 0.15, so some things in the app's pages are not in it yet, for example colours, data stores and <i>Tidy</i> with lanes in a BPMN process, and a message moved up or down in a sequence diagram. Do not drag a message there: it looks moved, and is not.</p>
 <h2 id="what-is-different">What is different</h2>
 <div class="wide"><table>
 <thead><tr><th>In the browser</th><th>In VS Code</th></tr></thead>
@@ -39,7 +74,9 @@
 <tr><td data-head="In the browser"><b>New project...</b>, <b>Save as...</b></td><td data-head="In VS Code">not there. A model is a folder: copy the folder</td></tr>
 <tr><td data-head="In the browser"><b>Export project as .zip...</b></td><td data-head="In VS Code">not there. You have the folder: make the <code>.zip</code> with your system</td></tr>
 <tr><td data-head="In the browser">changes you did not save are kept by the browser</td><td data-head="In VS Code">VS Code keeps them, and shows them after a restart</td></tr>
-<tr><td data-head="In the browser"><a href="app-sysmlv2.html">SysML v2</a> stands in the tree, with its diagrams</td><td data-head="In VS Code">not there. The folder <code>sysml</code> stays as it is</td></tr>
+<tr><td data-head="In the browser"><a href="app-sysmlv2.html">SysML v2</a> stands in the tree, and its diagrams open in the same window</td><td data-head="In VS Code">it stands in the side bar's tree, and its text and diagrams open in tabs of their own. <b>Share as a page</b> leaves the texts out, and <a href="app-sysmlv2.html#link-it-to-the-rest-of-the-model">links to the rest of the model</a> are made in the browser</td></tr>
+<tr><td data-head="In the browser">the tree stands beside the diagram</td><td data-head="In VS Code">it stands in VS Code's side bar, and the one beside the diagram folds away meanwhile; the handle at the left edge opens it. Moving a row to another place is only there</td></tr>
+<tr><td data-head="In the browser">the checks stand in the panel <b>Checks</b></td><td data-head="In VS Code">there too, and in VS Code's list <b>Problems</b> (menu <b>View</b>). A click shows the element</td></tr>
 <tr><td data-head="In the browser">the app's colours are light</td><td data-head="In VS Code">the frame takes the colours of your theme; the diagram stays as it is</td></tr>
 <tr><td data-head="In the browser">the newest version comes with the page</td><td data-head="In VS Code">you install a newer version by hand</td></tr>
 </tbody>
@@ -55,13 +92,16 @@
 <ul>
 <li><b>You can look, but not change anything</b>: the panel is narrower than 700 pixels. Hide the side bar, or close the editor beside it.</li>
 <li><b><code>project.conf</code> opens as text</b>: right-click the file, choose <b>Open With...</b>, then <b>mlite: the model</b>. To read its text again, choose <b>Text Editor</b> there.</li>
+<li><b>"mlite saves only into format 3, Modelio 6.2's"</b>: an older Modelio made this project. You can look at it here. To save, open it once in Modelio 6.2, which brings it to its own format. Keep a copy first.</li>
+<li><b>"Not all could be taken back, so these files are changed: ..."</b>: the save stopped, for example because the disk is full, and some files hold your change already. Mend the cause, then save again: that ends the save. Until then other windows do not save into this project.</li>
+<li><b>"All is saved, but the mark of this save could not be removed..."</b>: your work is in the files. A small file that keeps two saves apart is still there, for example because another program holds it, and other windows do not save into this project until it is gone. Save again here; or, when no save runs, delete the file that the message names.</li>
 <li><b>"changed on the disk since it was read: nothing written"</b>: another program, or Git, changed the project. <b>File</b>, <b>Revert File</b> reads it again; what you did not save is lost.</li>
 <li><b>After "Restart Extensions", mlite asks to load the window again</b>: do it. What you changed before the restart comes back.</li>
 <li><b>Edit &gt; Find does nothing</b>: press Cmd+F (Ctrl+F). It goes to the model's search field.</li>
 <li><b>On Windows or Linux</b>: we have not tried it there. Nothing in it is made for one system, so begin with a copy. It does not work in VS Code in a browser (vscode.dev).</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span></span><a href="index.html">All pages</a><span></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

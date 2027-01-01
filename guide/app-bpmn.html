@@ -3,30 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Make and change a BPMN process · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <p class="note"><a href="../">mlite studio</a> · <a href="index.html">user guide</a> · in the app</p>
 <h1 id="make-and-change-a-bpmn-process">Make and change a BPMN process</h1>
-<p><b>What you get:</b> a business process with new steps, decisions and arrows, for example how a letter becomes a present.</p>
-<p><b>Before you start:</b> open a model (<a href="app-look.html">how</a>). To start a new process, right-click a package in the tree, then <b>Create diagram</b>,
-<b>BPMN Process diagram</b>: the process is made with it. To change one you have, click its diagram in the tree.</p>
+<p><b>What you get:</b> a business process: who does what, in which order. The first one takes you from the empty app to a picture in a message.</p>
+<p><b>Before you start:</b> open <a href="https://mlite-studio.github.io">https://mlite-studio.github.io</a> in Chrome or Edge. It starts on an empty project, so you need no model and no Modelio. To change a process
+that you have, <a href="app-look.html">open its project</a> and click its diagram in the tree.</p>
 <figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/process.jpg" aria-label="A process with two lanes, Elves and Santa: a start event, the steps Wrap and Add straw, the decision Fragile and the step Fly are added and joined, then a timer on the border of Fly"><source src="img/process.mp4" type="video/mp4"></video><figcaption>Film: A process with two lanes, Elves and Santa: a start event, the steps Wrap and Add straw, the decision Fragile and the step Fly are added and joined, then a timer on the border of Fly.</figcaption></figure>
-<h2 id="steps">Steps</h2>
+<h2 id="your-first-process">Your first process</h2>
 <ol>
-<li>Click <b>Message Start Event</b> and click in a lane. Type <code>Letter read</code> and press Enter.</li>
-<li>Click <b>Manual</b> (a task done by hand), click to the right of the start, type <code>Wrap</code>.</li>
-<li>Click <b>Exclusive Gateway</b> and click further right: a decision. Type <code>Fragile?</code>.</li>
-<li>Click <b>Sequence Flow</b>, then the start, then <i>Wrap</i>: the order of the steps. Join <i>Wrap</i> and the decision in the same way.</li>
+<li><b>Begin.</b> In the tree on the left, right-click the yellow folder <i>new model</i>, then <b>Create diagram</b>, <b>BPMN Process diagram</b>. Type <code>A letter arrives</code>, press Enter, and click the new diagram in the tree. It is empty.</li>
+<li><b>Who does it.</b> Beside the diagram is the palette: hold the pointer on a tool to see its name. Click <b>Lane</b>, then the diagram. You get two lanes. Type <code>Elves</code> and press Enter.</li>
+<li><b>The steps.</b> Click <b>Message Start Event</b>, then the left part of the lane <i>Elves</i>. Type <code>Letter read</code> and press Enter. Go on to the right of it in the same way: <b>Manual</b> (a task done by hand)
+<code>Wrap</code>, <b>Exclusive Gateway</b> (a decision) <code>Fragile?</code>, <b>Task</b> <code>Fly</code>, <b>End Event</b> <code>Done</code>.</li>
+<li><b>The order.</b> Click <b>Sequence Flow</b>, then the start, then <i>Wrap</i>. Join the others in the same way, up to the end.</li>
+<li><b>Send it.</b> Click <b>Copy image</b> above the diagram, and paste the picture into your message. It shows this diagram and nothing else of your model. <a href="app-share.html#is-a-page-what-you-need">Other ways to send</a>.</li>
+<li><b>Keep it.</b> Click the floppy disk at the top left and choose an empty folder. Your process is now a Modelio project: open that folder the next time. In Safari and Firefox <a href="app-make.html#keep-it">it is a download</a>.</li>
 </ol>
 <p>A step belongs to the lane you click. Drag it to another lane, and it belongs to that one. It always stays whole inside a lane.</p>
 <h2 id="lanes-who-does-what">Lanes: who does what</h2>
 <p>Click <b>Lane</b>, then the diagram. The first time you get two lanes, and the steps that are there go in the first one. Type its name. Each
 further lane goes under the others. A step belongs to the lane it lies in.</p>
+<p>A lane can hold lanes. Click <b>Lane</b>, then the middle of a lane: you get two lanes in it, and its steps go in the first one. Click near
+the upper or lower edge of a lane instead, and the new lane goes under the lanes beside it. Delete a lane, and its steps stay: they go to
+the lane beside it, or to the lane round it when it was the last one there.</p>
+<figure><video controls muted loop playsinline preload="none" width="960" height="660" poster="img/lanes-in-lanes.jpg" aria-label="In the lane Workshop two lanes are made, Mechanic and Electrician, and a step is dragged into the second; the lane Store is added under them; Electrician is deleted, its step stays, and Undo brings the lane back; Tidy places it all"><source src="img/lanes-in-lanes.mp4" type="video/mp4"></video><figcaption>Film: In the lane Workshop two lanes are made, Mechanic and Electrician, and a step is dragged into the second; the lane Store is added under them; Electrician is deleted, its step stays, and Undo brings the lane back; Tidy places it all.</figcaption></figure>
+<p>To give a lane another size, click its name and drag its lower right corner. The lanes under it go along with their steps. In a lane
+that holds lanes, make one of those higher, and the lane round it grows too; make one lower, and the last one in that lane takes the room.
+To put a lane before or after another, drag it up or down by its name: a blue line shows where it goes, and its steps go with it.
+Drop it in the middle of a lane, and it goes into that one, which gets a blue frame while you drag. Drop an inner lane near the border of an outer one, and it comes out.</p>
 <h2 id="data-on-an-arrow">Data on an arrow</h2>
-<p>To show what goes from one step to the next, add a <b>Data Object</b> near the arrow. For data that is kept, such as a list of all orders, take a <b>Data Store</b>. Click <b>Data Association</b>, then the arrow, then the data object.</p>
+<p>To show what goes from one step to the next, add a <b>Data Object</b> near the arrow. Click <b>Data Association</b>, then the arrow, then the data object.
+A <i>data store</i>, for data that is kept, such as a list of all orders, is not in the palette, as in Modelio. The <a href="cli-saved.html#kind-by-kind">command line</a> makes one; here you can move, rename and join it.</p>
 <h2 id="who-talks-to-whom-pools-and-messages">Who talks to whom: pools and messages</h2>
 <figure><video controls muted loop playsinline preload="none" width="960" height="500" poster="img/collaboration.jpg" aria-label="A collaboration started from the tree: the pool Children, the pool Workshop made with its process, a step Read letter added on the process&#x27;s own diagram, and a message flow from Children to that step"><source src="img/collaboration.mp4" type="video/mp4"></video><figcaption>Film: A collaboration started from the tree: the pool Children, the pool Workshop made with its process, a step Read letter added on the process&#x27;s own diagram, and a message flow from Children to that step.</figcaption></figure>
 <ol>
@@ -61,14 +73,16 @@ no condition holds. If the condition lies on something, drag its text to another
 <li><b>"goes in a lane: click one"</b>: this process has lanes, and you clicked outside them.</li>
 <li><b>"are made on its own diagram"</b>: you clicked a sub-process, a transaction or an ad hoc sub-process. Open its diagram.</li>
 <li><b>"is shown by a pool"</b>: a pool only shows its steps. Right-click, <b>Open diagram</b>, and change them there.</li>
-<li><b>"The lane … is not moved or resized"</b>: a lane cannot be dragged yet. Add lanes in the order you want them. <i>Tidy</i> gives each the height it needs.</li>
-<li><b>Tidy cannot place these boxes</b>: the process has a lane inside a lane, or the diagram shows pools. Place the steps yourself.</li>
+<li><b>"The lane … is moved by its name alone"</b>: you dragged its ground. Take it where its name stands, at its left.</li>
+<li><b>"The lane … stays where it is"</b>: drop it near the border of another lane, to go before or after that one, or in the middle of one, to go into it.</li>
+<li><b>"make … lower"</b> or <b>"make … less wide"</b>: this lane fills the lane round it. Change the size of the one the message names.</li>
+<li><b>Tidy cannot place these boxes</b>: the diagram shows pools. Place the steps yourself.</li>
 <li><b>A long new name is cut into short lines</b>: somebody gave that name a narrow box in Modelio, and it is kept. Make the box wider in Modelio.</li>
 </ul>
 <h2 id="not-there-yet">Not there yet</h2>
-<p>Moving a lane, messages with a content of their own, notes, signals and errors. <a href="app-limits.html">All limits</a>.</p>
-<nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-archimate.html">← Make an ArchiMate view</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-sysml.html">Make and change SysML diagrams →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<p>Messages with a content of their own, notes, signals and errors. <a href="app-limits.html">All limits</a>.</p>
+<nav class="ways" aria-label="Pages"><span><a rel="prev" href="example.html">← Get the example, Santa&#x27;s workshop</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-make.html">Make a diagram →</a></span></nav>
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>

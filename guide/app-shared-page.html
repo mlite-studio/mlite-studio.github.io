@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="mlite-guide" content="app 0.15, command line 0.8.0, VS Code 0.1.2">
+<meta name="mlite-guide" content="app 0.16, command line 0.9.0, VS Code 0.2.0">
 <title>Follow a story: read a shared page · mlite user guide</title>
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -27,16 +27,17 @@ at the top, brings it back. <b>About this page</b> tells whose model it is and w
 <ol>
 <li>Make your changes (<a href="app-edit.html">how</a>).</li>
 <li>Click the floppy disk. Your browser downloads a small file, for example <code>Santas Workshop-changes-2026-12-23-2157.jsonl</code>.</li>
-<li>Send this file to the person who sent you the page.</li>
+<li>Send it to the person who sent you the page.</li>
 </ol>
-<p>Did you change a <a href="app-sysmlv2.html">SysML v2</a> diagram? Then the whole text comes as a file of its own, for example <code>robot.sysml</code>: send it too. It goes into the folder <code>sysml</code> of the project, in place of the one there.</p>
-<p>You saved more than once? Send only the newest file. It has all your changes.</p>
+<p>Did you change something in <a href="app-sysmlv2.html">SysML v2</a>? Then more files come: each text that changed, whole, for example <code>robot.sysml</code>, and the places of the boxes, whose names end in <code>.places.json</code>. <b>Send all of them</b>, with
+the words of the bottom line: it says where each one goes in the project, and which files to delete there.</p>
+<p>You saved more than once? Send the newest of each file. It has all your changes.</p>
 <p>While you have changes that are not in a downloaded file, the floppy disk has a red dot, and the browser asks before you close the page.</p>
 <h2 id="if-you-receive-such-a-file">If you receive such a file</h2>
 <p>Put it next to the project and give it to the <a href="cli-change.html#3-look-before-you-save">command line</a>, first to look, then to save:</p>
 <pre><code>mlite check santas-workshop --apply "Santas Workshop-changes-2026-12-23-2157.jsonl"
 mlite save santas-workshop --apply "Santas Workshop-changes-2026-12-23-2157.jsonl"</code></pre>
-<p>Use it once, on the project as it was when you made the page.</p>
+<p>Use it once, on the project as it was when you made the page. Did SysML v2 files come too? The sender's bottom line says where each goes, in place of the one that is there, and what to delete. Did you change those texts yourself since? Then compare first: the whole file is replaced.</p>
 <h2 id="if-it-does-not-work">If it does not work</h2>
 <ul>
 <li><b>There is no card</b>: the page was made without a tour, or the card is closed. Look for <b>Take the tour</b> at the top.</li>
@@ -44,7 +45,7 @@ mlite save santas-workshop --apply "Santas Workshop-changes-2026-12-23-2157.json
 <li><b>You want to make such a page</b>: <a href="app-share.html">share your model as a page</a>, with <a href="app-tours.html">a tour</a> if you like.</li>
 </ul>
 <nav class="ways" aria-label="Pages"><span><a rel="prev" href="app-share.html">← Share the model as a page</a></span><a href="index.html">All pages</a><span><a rel="next" href="app-tours.html">Make a tour, and present it →</a></span></nav>
-<footer class="note">For the app 0.15, the command line 0.8.0 and mlite for VS Code 0.1.2. mlite is a preview: an independent experiment, not a Modelio product.
+<footer class="note">For the app 0.16, the command line 0.9.0 and mlite for VS Code 0.2.0. mlite is a preview: an independent experiment, not a Modelio product.
 <a href="../">Open the app</a> · <a href="../vscode/">Get it for VS Code</a> · <a href="../cli/">Get the command line</a></footer>
 </body>
 </html>
